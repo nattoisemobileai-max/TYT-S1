@@ -67,6 +67,17 @@
     .brand-title { font-size: 1.25rem; font-weight: 900; color: var(--ink); line-height: 1.2; }
     .brand-sub { font-size: 0.84rem; font-weight: 700; color: var(--blue); }
 
+    .menu-toggle-btn {
+      font-family: inherit; font-size: 0.78rem; font-weight: 800;
+      padding: 5px 11px; border: 2px solid var(--ink); border-radius: 999px;
+      background: var(--amber); color: var(--ink); cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink); white-space: nowrap;
+    }
+    .topbar.minimized { padding: 8px 16px; }
+    .topbar.minimized .brand-sub,
+    .topbar.minimized .nav-tabs { display: none; }
+    .topbar.minimized .cat-logo { width: 34px; height: 34px; }
+    .topbar.minimized .brand-title { font-size: 1.05rem; }
     .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
     .tab-btn {
       font-family: inherit; font-size: 0.94rem; font-weight: 800;
@@ -87,14 +98,15 @@
     /* Study Cards */
     .poem-switcher {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+      gap: 8px; flex-wrap: nowrap; overflow-x: auto; margin-bottom: 16px;
+      padding-bottom: 4px; -webkit-overflow-scrolling: touch;
     }
-    .poem-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .poem-pills { display: flex; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
     .poem-pill {
-      font-family: inherit; font-size: 0.92rem; font-weight: 800;
-      padding: 8px 16px; border: 2.5px solid var(--ink); border-radius: 12px;
+      font-family: inherit; font-size: 0.85rem; font-weight: 800; white-space: nowrap;
+      padding: 6px 12px; border: 2px solid var(--ink); border-radius: 10px;
       background: #FFFFFF; color: var(--ink); cursor: pointer;
-      box-shadow: 3px 3px 0px var(--ink); transition: all 0.12s ease;
+      box-shadow: 2.5px 2.5px 0px var(--ink); transition: all 0.12s ease;
     }
     .poem-pill.active { background: var(--amber); }
     .poem-card { display: none; }
@@ -386,6 +398,7 @@
           <div class="brand-sub">中一中文 CAT2（P.61–62 精讀＋仿 CAT1 乙部填充試卷）</div>
         </div>
       </div>
+      <button id="toggleMenuBtn" class="menu-toggle-btn" type="button">▲ 收合選單</button>
 
       <div class="nav-tabs">
         <button class="tab-btn active" data-tab="study" type="button">📖 詩詞精讀</button>
@@ -399,12 +412,12 @@
     <section id="panel-study" class="section-panel active">
       <div class="poem-switcher">
         <div class="poem-pills">
-          <button type="button" class="poem-pill active" data-poem="7">第七首：《夜宿山寺》（李白）</button>
-          <button type="button" class="poem-pill" data-poem="8">第八首：《磧中作》（岑參）</button>
+          <button type="button" class="poem-pill active" data-poem="7">7. 夜宿山寺</button>
+          <button type="button" class="poem-pill" data-poem="8">8. 磧中作</button>
         </div>
         <div class="poem-pills">
-          <button type="button" class="ctrl-btn secondary" id="prevPoemBtn">← 上一首</button>
-          <button type="button" class="ctrl-btn" id="nextPoemBtn">下一首 →</button>
+          <button type="button" class="ctrl-btn secondary" style="padding:6px 10px;font-size:0.82rem;white-space:nowrap;" id="prevPoemBtn">← 上一首</button>
+          <button type="button" class="ctrl-btn" style="padding:6px 10px;font-size:0.82rem;white-space:nowrap;" id="nextPoemBtn">下一首 →</button>
         </div>
       </div>
       <!-- Poem 7 -->
@@ -705,24 +718,6 @@
       currentSetIdx = currentSetIdx === 0 ? 1 : 0;
       document.getElementById("swapSetBtn").textContent =
         currentSetIdx === 0 ? "🔀 切換第 2 套考卷（覆蓋其餘詩句）" : "🔀 切換第 1 套考卷（標準模擬）";
-  
-    // Single-poem view switcher
-    let currentPoemId = 7;
-    function showPoem(id) {
-      currentPoemId = id;
-      stopAudio();
-      document.querySelectorAll(".poem-card").forEach(c => c.classList.remove("active-poem"));
-      document.getElementById("poem-card-" + id).classList.add("active-poem");
-      document.querySelectorAll(".poem-pill").forEach(b => {
-        b.classList.toggle("active", parseInt(b.dataset.poem, 10) === id);
-      });
-    }
-    document.querySelectorAll(".poem-pill").forEach(b => {
-      b.addEventListener("click", () => showPoem(parseInt(b.dataset.poem, 10)));
-    });
-    document.getElementById("prevPoemBtn").addEventListener("click", () => showPoem(currentPoemId === 7 ? 8 : 7));
-    document.getElementById("nextPoemBtn").addEventListener("click", () => showPoem(currentPoemId === 7 ? 8 : 7));
-
     renderExam();
     });
 
@@ -766,6 +761,67 @@
         "建議返去「📖 詩詞精讀」聽多幾次粵語朗讀同睇清楚註釋！";
       document.getElementById("scoreSummary").classList.add("show");
     });
+
+
+    
+  
+    // Single-poem view switcher
+    let currentPoemId = 7;
+    function showPoem(id) {
+      currentPoemId = id;
+      stopAudio();
+      document.querySelectorAll(".poem-card").forEach(c => c.classList.remove("active-poem"));
+      document.getElementById("poem-card-" + id).classList.add("active-poem");
+      document.querySelectorAll(".poem-pill").forEach(b => {
+        b.classList.toggle("active", parseInt(b.dataset.poem, 10) === id);
+      });
+    }
+    document.querySelectorAll(".poem-pill").forEach(b => {
+      b.addEventListener("click", () => showPoem(parseInt(b.dataset.poem, 10)));
+    });
+    document.getElementById("prevPoemBtn").addEventListener("click", () => showPoem(currentPoemId === 7 ? 8 : 7));
+    document.getElementById("nextPoemBtn").addEventListener("click", () => showPoem(currentPoemId === 7 ? 8 : 7));
+
+    // Collapsible top menu (mobile-friendly, anti-flash lock)
+    let isMenuMin = false;
+    let lastScrollY = window.scrollY || 0;
+    let scrollLockUntil = 0;
+    let manualOverride = false;
+
+    function setMenuMin(min, isManual = false) {
+      if (isMenuMin === min) return;
+      isMenuMin = min;
+      if (isManual) manualOverride = min;
+      scrollLockUntil = Date.now() + 380;
+      const topbar = document.querySelector(".topbar");
+      const btn = document.getElementById("toggleMenuBtn");
+      topbar.classList.toggle("minimized", min);
+      btn.textContent = min ? "▼ 展開選單" : "▲ 收合選單";
+      requestAnimationFrame(() => {
+        lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      });
+    }
+
+    document.getElementById("toggleMenuBtn").addEventListener("click", () => {
+      setMenuMin(!isMenuMin, true);
+    });
+
+    window.addEventListener("scroll", () => {
+      const currY = window.scrollY || document.documentElement.scrollTop || 0;
+      if (Date.now() < scrollLockUntil) { lastScrollY = currY; return; }
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll < 140) { lastScrollY = currY; return; }
+      const delta = currY - lastScrollY;
+      if (currY <= 15) {
+        manualOverride = false;
+        setMenuMin(false);
+      } else if (!manualOverride && delta > 16 && currY > 120) {
+        setMenuMin(true);
+      } else if (!manualOverride && delta < -45) {
+        setMenuMin(false);
+      }
+      lastScrollY = currY;
+    }, { passive: true });
 
     renderExam();
   </script>
