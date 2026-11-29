@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAT2 乙部：詩詞選（《夜宿山寺》、《磧中作》）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #EFF6FF;
+      --bg-dot: #BFDBFE;
+      --ink: #1E293B;
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-light: #DBEAFE;
+      --orange: #F97316;
+      --orange-light: #FFEDD5;
+      --amber: #FCD34D;
+      --green: #16A34A;
+      --green-light: #DCFCE7;
+      --red: #DC2626;
+      --red-light: #FEE2E2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--bg-dot) 2.5px, transparent 2.5px);
+      background-size: 22px 22px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--ink);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 0 rgba(30, 41, 59, 0.1);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .cat-logo {
+      width: 46px; height: 46px; flex-shrink: 0;
+      filter: drop-shadow(2px 2px 0px #1E293B);
+      transition: transform 0.15s ease;
+    }
+    .cat-logo:hover { transform: scale(1.06); }
+    .brand-title { font-size: 1.25rem; font-weight: 900; color: var(--ink); line-height: 1.2; }
+    .brand-sub { font-size: 0.84rem; font-weight: 700; color: var(--blue); }
+
+    .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tab-btn {
+      font-family: inherit; font-size: 0.94rem; font-weight: 800;
+      padding: 8px 16px; border: 2.5px solid var(--ink); border-radius: 12px;
+      background: #FFFFFF; color: var(--ink); cursor: pointer;
+      box-shadow: 3px 3px 0px var(--ink); transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .tab-btn:hover { transform: translate(-1px, -2px); background: var(--blue-light); }
+    .tab-btn.active { background: var(--blue); color: #FFFFFF; }
+
+    .container {
+      max-width: 1080px; width: 100%; margin: 0 auto;
+      padding: 24px 18px 50px; flex: 1;
+    }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+
+    /* Study Cards */
+    .poem-switcher {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .poem-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .poem-pill {
+      font-family: inherit; font-size: 0.92rem; font-weight: 800;
+      padding: 8px 16px; border: 2.5px solid var(--ink); border-radius: 12px;
+      background: #FFFFFF; color: var(--ink); cursor: pointer;
+      box-shadow: 3px 3px 0px var(--ink); transition: all 0.12s ease;
+    }
+    .poem-pill.active { background: var(--amber); }
+    .poem-card { display: none; }
+    .poem-card.active-poem { display: block; }
+
+    .poem-card {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 5px 5px 0px var(--ink);
+      margin-bottom: 24px;
+    }
+    .poem-card.speaking { border-color: var(--blue); background: #F0F7FF; }
+
+    .poem-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      padding-bottom: 12px; margin-bottom: 16px;
+      border-bottom: 2.5px dashed #CBD5E1;
+    }
+
+    .poem-badge {
+      background: var(--amber); border: 2px solid var(--ink); border-radius: 10px;
+      padding: 4px 12px; font-weight: 900; font-size: 0.9rem;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .poem-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.5rem; font-weight: 900; color: var(--ink);
+    }
+
+    .poem-author { font-size: 1rem; font-weight: 800; color: var(--blue); }
+
+    .mini-audio { display: inline-flex; gap: 6px; }
+    .mini-btn {
+      font-family: inherit; font-size: 0.8rem; font-weight: 800;
+      padding: 5px 10px; border: 2px solid var(--ink); border-radius: 9px;
+      background: #FFFFFF; color: var(--ink); cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+    .mini-btn.play { background: var(--blue); color: #FFFFFF; }
+    .mini-btn.pause { background: var(--amber); }
+    .mini-btn.stop { background: #F1F5F9; }
+
+    .poem-lines {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.45rem; font-weight: 900; line-height: 2.1;
+      text-align: center; background: #F8FAFC;
+      border: 2px solid #CBD5E1; border-radius: 16px;
+      padding: 18px 16px; margin-bottom: 18px;
+    }
+
+    .note-word {
+      background: #FEF3C7; border-bottom: 2.5px solid var(--orange);
+      padding: 1px 4px; border-radius: 5px; cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .note-word:hover, .note-word.active-word {
+      background: var(--amber); color: #9A3412;
+    }
+
+    .study-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+
+    .sub-box {
+      background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .sub-box h4 {
+      font-size: 0.95rem; font-weight: 900; color: var(--blue-dark);
+      margin-bottom: 8px;
+    }
+    .sub-box p, .sub-box li {
+      font-size: 0.93rem; font-weight: 600; line-height: 1.65; color: #334155;
+    }
+
+    .note-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .note-item {
+      padding: 5px 9px; border-radius: 8px; transition: background 0.2s ease;
+    }
+    .note-item.highlight {
+      background: var(--amber); color: var(--ink); font-weight: 800;
+    }
+
+    .culture-box {
+      margin-top: 14px; background: var(--orange-light);
+      border: 2px solid var(--orange); border-radius: 14px; padding: 12px 16px;
+      font-size: 0.92rem; font-weight: 600; line-height: 1.65; color: #7C2D12;
+    }
+
+    /* Exam Paper (Exact P2.jpeg Format) */
+    .exam-paper {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .exam-top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      padding-bottom: 14px; margin-bottom: 18px;
+      border-bottom: 2.5px dashed #CBD5E1;
+    }
+
+    .exam-heading {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.35rem; font-weight: 900; color: var(--ink);
+    }
+    .exam-instr {
+      font-size: 0.96rem; font-weight: 700; color: #475569; margin-top: 4px;
+    }
+
+    .exam-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn {
+      font-family: inherit; font-size: 0.85rem; font-weight: 800;
+      padding: 7px 13px; border: 2px solid var(--ink); border-radius: 10px;
+      background: var(--amber); color: var(--ink); cursor: pointer;
+      box-shadow: 2.5px 2.5px 0px var(--ink);
+    }
+    .ctrl-btn.secondary { background: #F1F5F9; }
+
+    /* P2.jpeg Two-Column Passage Table */
+    .p2-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 22px;
+      font-family: 'Noto Serif TC', serif;
+    }
+    .p2-table th, .p2-table td {
+      border: 2px solid var(--ink);
+      padding: 14px 16px;
+      vertical-align: top;
+      width: 50%;
+    }
+    .p2-table th {
+      background: var(--blue-light);
+      font-size: 1.12rem;
+      font-weight: 900;
+      text-align: center;
+    }
+    .p2-table td {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.9;
+      background: #FFFFFF;
+    }
+    .blank-tag {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-weight: 900;
+      color: var(--blue-dark);
+      background: #EFF6FF;
+      border-bottom: 2px solid var(--blue);
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    /* P2.jpeg Two-Column Answer Grid */
+    .ans-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .ans-grid-table td {
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+      vertical-align: middle;
+    }
+    .ans-num {
+      width: 44px;
+      font-weight: 900;
+      text-align: center;
+      background: #F8FAFC;
+    }
+    .ans-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ans-input {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      border: none;
+      border-bottom: 2px solid #94A3B8;
+      background: transparent;
+      padding: 3px 6px;
+      width: 100%;
+      outline: none;
+    }
+    .ans-input:focus {
+      border-bottom-color: var(--orange);
+      background: #FFF7ED;
+    }
+    .ans-input.ok {
+      background: var(--green-light);
+      border-bottom-color: var(--green);
+      color: var(--green);
+    }
+    .ans-input.err {
+      background: var(--red-light);
+      border-bottom-color: var(--red);
+      color: var(--red);
+    }
+    .ans-mark {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #64748B;
+      white-space: nowrap;
+    }
+    .ans-fb {
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-top: 4px;
+      display: none;
+    }
+    .ans-fb.show { display: block; }
+    .ans-fb.ok { color: var(--green); }
+    .ans-fb.err { color: var(--red); }
+
+    .exam-actions {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+    .submit-btn {
+      font-family: inherit; font-size: 1.02rem; font-weight: 900;
+      padding: 11px 26px; border: 2.5px solid var(--ink); border-radius: 14px;
+      background: var(--blue); color: #FFFFFF; cursor: pointer;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+    .submit-btn:hover { background: var(--orange); }
+    .reset-btn {
+      font-family: inherit; font-size: 1.02rem; font-weight: 800;
+      padding: 11px 22px; border: 2.5px solid var(--ink); border-radius: 14px;
+      background: #FFFFFF; color: var(--ink); cursor: pointer;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .score-summary {
+      display: none; margin-top: 20px; padding: 18px 20px;
+      border: 3px solid var(--ink); border-radius: 16px;
+      background: var(--amber); box-shadow: 4px 4px 0px var(--ink);
+      text-align: center;
+    }
+    .score-summary.show { display: block; }
+    .score-big { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+    .score-msg { font-size: 0.96rem; font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .study-grid { grid-template-columns: 1fr; }
+      .p2-table, .p2-table tbody, .p2-table tr, .p2-table th, .p2-table td {
+        display: block; width: 100%;
+      }
+      .ans-grid-table, .ans-grid-table tbody, .ans-grid-table tr, .ans-grid-table td {
+        display: block; width: 100%;
+      }
+      .ans-num { width: 100%; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="CAT2-index.html" title="返回主頁" style="display:inline-flex; align-items:center; text-decoration:none; cursor:pointer;">
+          <svg class="cat-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="返回 CAT2 主頁">
+            <circle cx="32" cy="34" r="24" fill="#F97316" stroke="#1E293B" stroke-width="3.5"/>
+            <path d="M12 24L16 8L27 17" fill="#F97316" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M52 24L48 8L37 17" fill="#F97316" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M18 19C22 12 42 12 46 19L49 23H15L18 19Z" fill="#2563EB" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M46 21H57C58.5 21 59 24 56 24.5H45" fill="#1D4ED8" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="32" cy="39" rx="14" ry="11" fill="#FFEDD5"/>
+            <circle cx="24" cy="33" r="3" fill="#1E293B"/>
+            <circle cx="40" cy="33" r="3" fill="#1E293B"/>
+            <circle cx="25" cy="32" r="1" fill="#FFFFFF"/>
+            <circle cx="41" cy="32" r="1" fill="#FFFFFF"/>
+            <polygon points="32,37 29,40 35,40" fill="#1E293B"/>
+            <path d="M27 43C29 45.5 31 45.5 32 43C33 45.5 35 45.5 37 43" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 36H19M11 41H19M45 36H53M45 41H53" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <div>
+          <div class="brand-title">乙. 詩詞選《夜宿山寺》《磧中作》</div>
+          <div class="brand-sub">中一中文 CAT2（P.61–62 精讀＋仿 CAT1 乙部填充試卷）</div>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="study" type="button">📖 詩詞精讀</button>
+        <button class="tab-btn" data-tab="exam" type="button">📝 乙部模擬試卷 (6.5分)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STUDY PANEL -->
+    <section id="panel-study" class="section-panel active">
+      <div class="poem-switcher">
+        <div class="poem-pills">
+          <button type="button" class="poem-pill active" data-poem="7">第七首：《夜宿山寺》（李白）</button>
+          <button type="button" class="poem-pill" data-poem="8">第八首：《磧中作》（岑參）</button>
+        </div>
+        <div class="poem-pills">
+          <button type="button" class="ctrl-btn secondary" id="prevPoemBtn">← 上一首</button>
+          <button type="button" class="ctrl-btn" id="nextPoemBtn">下一首 →</button>
+        </div>
+      </div>
+      <!-- Poem 7 -->
+      <article class="poem-card active-poem" id="poem-card-7">
+        <div class="poem-head">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="poem-badge">第七首 · P.61</span>
+            <h2 class="poem-title">夜<span class="note-word" data-target="p7-n1">宿</span>山寺</h2>
+            <span class="poem-author">李白（「詩仙」）</span>
+          </div>
+          <div class="mini-audio">
+            <button class="mini-btn play" type="button" onclick="playPoem(7)">▶ 播放</button>
+            <button class="mini-btn pause" type="button" onclick="pauseAudio()">⏸ 暫停</button>
+            <button class="mini-btn stop" type="button" onclick="stopAudio()">⏹ 停止</button>
+          </div>
+        </div>
+
+        <div class="poem-lines">
+          <span class="note-word" data-target="p7-n2">危樓</span>高<span class="note-word" data-target="p7-n3">百尺</span>，手可摘星辰。<br/>
+          不敢高聲<span class="note-word" data-target="p7-n4">語</span>，恐驚<span class="note-word" data-target="p7-n5">天上人</span>。
+        </div>
+
+        <div class="study-grid">
+          <div class="sub-box">
+            <h4>📌 重點註釋（點擊詩中黃字連動）</h4>
+            <ul class="note-list">
+              <li class="note-item" id="p7-n1"><strong>1. 宿：</strong>住，過夜。</li>
+              <li class="note-item" id="p7-n2"><strong>2. 危樓：</strong>高樓，此處指建築在山頂的寺廟。</li>
+              <li class="note-item" id="p7-n3"><strong>3. 百尺：</strong>虛指，不是實數，此處指寺廟很高。</li>
+              <li class="note-item" id="p7-n4"><strong>4. 語：</strong>說話。</li>
+              <li class="note-item" id="p7-n5"><strong>5. 天上人：</strong>指住在天上的神仙。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>💬 語譯與賞析重點</h4>
+            <p style="margin-bottom:8px;"><strong>語譯：</strong>這間寺廟的塔樓有百尺高，（登上樓頂）好像伸手就能摘到天上的星星。（我）不敢大聲說話，恐怕會驚動天上的神仙。</p>
+            <p><strong>賞析：</strong>首兩句以「高」、「危」突顯山寺屹立山巔的氣勢，第二句用<strong>誇張想像</strong>表現山寺之高；三、四句借不敢大聲說話、怕驚動神仙，側面襯托山寺與天空距離之近，渲染宏偉建築。</p>
+          </div>
+        </div>
+
+        <div class="culture-box">
+          <strong>🏮 文化點滴（天上謫仙人）：</strong>李白詩風豪放飄逸，與「詩聖」杜甫齊名。賀知章讀〈蜀道難〉後讚賞李白為「謫仙人」，意思是因犯錯貶降人間的仙人。
+        </div>
+      </article>
+
+      <!-- Poem 8 -->
+      <article class="poem-card" id="poem-card-8">
+        <div class="poem-head">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="poem-badge">第八首 · P.62</span>
+            <h2 class="poem-title"><span class="note-word" data-target="p8-n1">磧</span>中作 <span style="font-size:0.85rem;color:#DC2626;">(讀：積)</span></h2>
+            <span class="poem-author">岑參（邊塞詩派代表）</span>
+          </div>
+          <div class="mini-audio">
+            <button class="mini-btn play" type="button" onclick="playPoem(8)">▶ 播放</button>
+            <button class="mini-btn pause" type="button" onclick="pauseAudio()">⏸ 暫停</button>
+            <button class="mini-btn stop" type="button" onclick="stopAudio()">⏹ 停止</button>
+          </div>
+        </div>
+
+        <div class="poem-lines">
+          <span class="note-word" data-target="p8-n2">走馬</span>西來欲到天，辭家<span class="note-word" data-target="p8-n3">見月兩回圓</span>。<br/>
+          今夜未知何處宿，<span class="note-word" data-target="p8-n4">平沙</span><span class="note-word" data-target="p8-n5">莽莽</span>絕人煙。
+        </div>
+
+        <div class="study-grid">
+          <div class="sub-box">
+            <h4>📌 重點註釋（點擊詩中黃字連動）</h4>
+            <ul class="note-list">
+              <li class="note-item" id="p8-n1"><strong>1. 磧：</strong>沙石地、沙漠，此處指銀山磧（今新疆庫木什附近）。</li>
+              <li class="note-item" id="p8-n2"><strong>2. 走馬：</strong>騎馬。</li>
+              <li class="note-item" id="p8-n3"><strong>3. 見月兩回圓：</strong>月亮每月十五就會月圓，此處表示兩個月。</li>
+              <li class="note-item" id="p8-n4"><strong>4. 平沙：</strong>平坦廣闊的沙漠。</li>
+              <li class="note-item" id="p8-n5"><strong>5. 莽莽：</strong>渺無邊際的樣子。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>💬 語譯與賞析重點</h4>
+            <p style="margin-bottom:8px;"><strong>語譯：</strong>騎馬向西走幾乎來到天邊，離家以後已經見過兩次月圓。今夜不知道到哪裡住宿，在廣闊的沙漠完全不見人煙。</p>
+            <p><strong>賞析：</strong>首句從<strong>空間</strong>落筆，「欲到天」點出邊塞離家之遠；次句從<strong>時間</strong>着眼，點出離家兩個月及月圓夜，隱含<strong>思鄉</strong>之情；三、四句寫不知何處宿營與荒涼大漠，說明戎馬生活艱苦，同時表現<strong>從軍邊塞的壯志豪情</strong>。</p>
+          </div>
+        </div>
+
+        <div class="culture-box">
+          <strong>🏮 文化點滴（唐代絲綢之路）：</strong>唐代邊塞詩盛行與絲綢之路息息相關。唐太宗打通絲路，首都長安匯合各國文化，為唐代詩人提供豐富的邊塞題材。
+        </div>
+      </article>
+    </section>
+
+    <!-- EXAM PANEL (Exact P2.jpeg Format) -->
+    <section id="panel-exam" class="section-panel">
+      <div class="exam-paper">
+        <div class="exam-top-bar">
+          <div>
+            <h2 class="exam-heading" id="examSetHeading">乙部、詩詞選（6.5 分）</h2>
+            <p class="exam-instr">填空題：請依下文內容填寫適當的答案。</p>
+          </div>
+          <div class="exam-controls">
+            <button class="ctrl-btn" id="swapSetBtn" type="button">🔀 切換第 2 套考卷（覆蓋其餘詩句）</button>
+            <button class="ctrl-btn secondary" id="showAnsBtn" type="button">👁️ 顯示標準答案</button>
+          </div>
+        </div>
+
+        <!-- Two-Column Passage Table (P2.jpeg style) -->
+        <table class="p2-table" id="passageTable"></table>
+
+        <!-- Two-Column Answer Grid (P2.jpeg style) -->
+        <table class="ans-grid-table" id="answerGrid"></table>
+
+        <div class="exam-actions">
+          <button class="submit-btn" id="submitExamBtn" type="button">✅ 交卷批改</button>
+          <button class="reset-btn" id="resetExamBtn" type="button">🔄 重新作答</button>
+        </div>
+
+        <div class="score-summary" id="scoreSummary">
+          <div class="score-big" id="scoreBig"></div>
+          <div class="score-msg" id="scoreMsg"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Study Panel: word-note highlight
+    document.querySelectorAll(".note-word").forEach(w => {
+      const link = () => {
+        document.querySelectorAll(".note-item").forEach(n => n.classList.remove("highlight"));
+        const target = document.getElementById(w.dataset.target);
+        if (target) {
+          target.classList.add("highlight");
+          target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      };
+      w.addEventListener("mouseenter", link);
+      w.addEventListener("click", link);
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        stopAudio();
+      });
+    });
+
+    // Cantonese TTS
+    const POEM_AUDIO = {
+      7: "第七首，夜宿山寺，李白。危樓高百尺，手可摘星辰。不敢高聲語，恐驚天上人。語譯：這間寺廟的塔樓有百尺高，好像伸手就能摘到天上的星星。我不敢大聲說話，恐怕會驚動天上的神仙。",
+      8: "第八首，磧中作，岑參。走馬西來欲到天，辭家見月兩回圓。今夜未知何處宿，平沙莽莽絕人煙。語譯：騎馬向西走幾乎來到天邊，離家以後已經見過兩次月圓。今夜不知道到哪裡住宿，在廣闊的沙漠完全不見人煙。"
+    };
+
+    let activePoemId = null;
+    function clearSpeak() {
+      document.querySelectorAll(".poem-card").forEach(c => c.classList.remove("speaking"));
+      activePoemId = null;
+    }
+
+    function playPoem(id) {
+      if (!("speechSynthesis" in window)) return;
+      if (window.speechSynthesis.paused && activePoemId === id) {
+        window.speechSynthesis.resume();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      clearSpeak();
+      const card = document.getElementById("poem-card-" + id);
+      if (card) card.classList.add("speaking");
+      activePoemId = id;
+
+      const u = new SpeechSynthesisUtterance(POEM_AUDIO[id]);
+      u.lang = "zh-HK";
+      u.rate = 0.92;
+      const v = window.speechSynthesis.getVoices().find(x => x.lang.toLowerCase().includes("zh-hk") || x.lang.toLowerCase().includes("yue"));
+      if (v) u.voice = v;
+      u.onend = clearSpeak;
+      u.onerror = clearSpeak;
+      window.speechSynthesis.speak(u);
+    }
+    function pauseAudio() {
+      if ("speechSynthesis" in window && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+      }
+    }
+    function stopAudio() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      clearSpeak();
+    }
+
+    // Two Exam Sets (Exact P2.jpeg 6.5-mark format)
+    const EXAM_SETS = [
+      {
+        heading: "乙部、詩詞選（6.5 分）— 第 1 套試卷",
+        leftHeader: "《夜宿山寺》李白",
+        rightHeader: "《磧中作》岑參",
+        leftHtml: `《夜宿山寺》詩中首兩句「<span class="blank-tag">(1)</span>，<span class="blank-tag">(2)</span>」（2 分），點出山寺建築之高聳，其中「<span class="blank-tag">(3)</span>」一字（0.5 分）解作「高」，而「百尺」則是<span class="blank-tag">(4)</span>（0.5 分）的寫法，並非實數。詩人又運用誇張想像，借不敢大聲說話，從側面襯托出寺廟與天空距離之近，渲染出山寺的<span class="blank-tag">(5)</span>（0.5 分）。`,
+        rightHtml: `《磧中作》中，首句從<span class="blank-tag">(6)</span>（0.5 分）落筆，點出邊塞離家之遠；次句則從時間着眼，暗示詩人離家已有兩個月，隱含詩人的<span class="blank-tag">(7)</span>（0.5 分）之情。最後在第三及第四句：「<span class="blank-tag">(8)</span>，<span class="blank-tag">(9)</span>」（2 分），表現出大漠荒涼無際，同時襯托詩人的壯志豪情。`,
+        items: [
+          { num: 1, ans: ["危樓高百尺"], marks: 1.0 },
+          { num: 2, ans: ["手可摘星辰"], marks: 1.0 },
+          { num: 3, ans: ["危"], marks: 0.5 },
+          { num: 4, ans: ["虛指"], marks: 0.5 },
+          { num: 5, ans: ["宏偉", "高聳", "高大"], marks: 0.5 },
+          { num: 6, ans: ["空間"], marks: 0.5 },
+          { num: 7, ans: ["思鄉"], marks: 0.5 },
+          { num: 8, ans: ["今夜未知何處宿"], marks: 1.0 },
+          { num: 9, ans: ["平沙莽莽絕人煙"], marks: 1.0 }
+        ]
+      },
+      {
+        heading: "乙部、詩詞選（6.5 分）— 第 2 套試卷（補充詩句及重點）",
+        leftHeader: "《夜宿山寺》李白",
+        rightHeader: "《磧中作》岑參",
+        leftHtml: `《夜宿山寺》作者李白後世稱之為「<span class="blank-tag">(1)</span>」（0.5 分），在詩壇上與「詩聖」杜甫齊名。詩中第三及第四句：「<span class="blank-tag">(2)</span>，<span class="blank-tag">(3)</span>」（2 分），寫出詩人夜臨高樓的感受，其中「語」解作說話，「天上人」則指住在天上的<span class="blank-tag">(4)</span>（0.5 分），「宿」的意思是<span class="blank-tag">(5)</span>（0.5 分）。`,
+        rightHtml: `《磧中作》作者岑參是唐代<span class="blank-tag">(6)</span>（0.5 分）詩派的代表，題目中的「磧」是指<span class="blank-tag">(7)</span>（0.5 分）。詩的首兩句：「<span class="blank-tag">(8)</span>，<span class="blank-tag">(9)</span>」（2 分），既寫出騎馬西行、野曠天低的壯闊氣象，亦點出當時正是月圓之夜。`,
+        items: [
+          { num: 1, ans: ["詩仙", "謫仙人"], marks: 0.5 },
+          { num: 2, ans: ["不敢高聲語"], marks: 1.0 },
+          { num: 3, ans: ["恐驚天上人"], marks: 1.0 },
+          { num: 4, ans: ["神仙"], marks: 0.5 },
+          { num: 5, ans: ["住", "過夜", "住，過夜"], marks: 0.5 },
+          { num: 6, ans: ["邊塞"], marks: 0.5 },
+          { num: 7, ans: ["沙漠", "沙石地"], marks: 0.5 },
+          { num: 8, ans: ["走馬西來欲到天"], marks: 1.0 },
+          { num: 9, ans: ["辭家見月兩回圓"], marks: 1.0 }
+        ]
+      }
+    ];
+
+    let currentSetIdx = 0;
+
+    function renderExam() {
+      const set = EXAM_SETS[currentSetIdx];
+      document.getElementById("examSetHeading").textContent = set.heading;
+      document.getElementById("scoreSummary").classList.remove("show");
+
+      document.getElementById("passageTable").innerHTML = `
+        <thead>
+          <tr>
+            <th>${set.leftHeader}</th>
+            <th>${set.rightHeader}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>${set.leftHtml}</td>
+            <td>${set.rightHtml}</td>
+          </tr>
+        </tbody>
+      `;
+
+      // Render P2.jpeg 2-column answer grid: (1)-(5) left, (6)-(9) right
+      const leftItems = set.items.slice(0, 5);
+      const rightItems = set.items.slice(5, 9);
+      let rowsHtml = "";
+      for (let r = 0; r < 5; r++) {
+        const L = leftItems[r];
+        const R = rightItems[r];
+        rowsHtml += "<tr>";
+        // Left pair
+        rowsHtml += `
+          <td class="ans-num">(${L.num})</td>
+          <td>
+            <div class="ans-cell">
+              <input class="ans-input" type="text" id="ans-${L.num}" placeholder="輸入第(${L.num})題答案" autocomplete="off" />
+              <span class="ans-mark">(${L.marks} 分)</span>
+            </div>
+            <div class="ans-fb" id="fb-${L.num}"></div>
+          </td>
+        `;
+        // Right pair (row 5 is greyed out like P2.jpeg!)
+        if (R) {
+          rowsHtml += `
+            <td class="ans-num">(${R.num})</td>
+            <td>
+              <div class="ans-cell">
+                <input class="ans-input" type="text" id="ans-${R.num}" placeholder="輸入第(${R.num})題答案" autocomplete="off" />
+                <span class="ans-mark">(${R.marks} 分)</span>
+              </div>
+              <div class="ans-fb" id="fb-${R.num}"></div>
+            </td>
+          `;
+        } else {
+          rowsHtml += `<td class="ans-num" style="background:#94A3B8;"></td><td style="background:#94A3B8;"></td>`;
+        }
+        rowsHtml += "</tr>";
+      }
+      document.getElementById("answerGrid").innerHTML = `<tbody>${rowsHtml}</tbody>`;
+    }
+
+    function norm(s) {
+      return s.replace(/[\s，。；、！？,.!?;:「」『』]/g, "").trim();
+    }
+
+    document.getElementById("swapSetBtn").addEventListener("click", () => {
+      currentSetIdx = currentSetIdx === 0 ? 1 : 0;
+      document.getElementById("swapSetBtn").textContent =
+        currentSetIdx === 0 ? "🔀 切換第 2 套考卷（覆蓋其餘詩句）" : "🔀 切換第 1 套考卷（標準模擬）";
+  
+    // Single-poem view switcher
+    let currentPoemId = 7;
+    function showPoem(id) {
+      currentPoemId = id;
+      stopAudio();
+      document.querySelectorAll(".poem-card").forEach(c => c.classList.remove("active-poem"));
+      document.getElementById("poem-card-" + id).classList.add("active-poem");
+      document.querySelectorAll(".poem-pill").forEach(b => {
+        b.classList.toggle("active", parseInt(b.dataset.poem, 10) === id);
+      });
+    }
+    document.querySelectorAll(".poem-pill").forEach(b => {
+      b.addEventListener("click", () => showPoem(parseInt(b.dataset.poem, 10)));
+    });
+    document.getElementById("prevPoemBtn").addEventListener("click", () => showPoem(currentPoemId === 7 ? 8 : 7));
+    document.getElementById("nextPoemBtn").addEventListener("click", () => showPoem(currentPoemId === 7 ? 8 : 7));
+
+    renderExam();
+    });
+
+    document.getElementById("showAnsBtn").addEventListener("click", () => {
+      const set = EXAM_SETS[currentSetIdx];
+      set.items.forEach(it => {
+        const inp = document.getElementById("ans-" + it.num);
+        if (inp) inp.value = it.ans[0];
+      });
+    });
+
+    document.getElementById("resetExamBtn").addEventListener("click", renderExam);
+
+    document.getElementById("submitExamBtn").addEventListener("click", () => {
+      const set = EXAM_SETS[currentSetIdx];
+      let score = 0;
+      let rightCnt = 0;
+      set.items.forEach(it => {
+        const inp = document.getElementById("ans-" + it.num);
+        const fb = document.getElementById("fb-" + it.num);
+        const val = norm(inp.value);
+        const ok = it.ans.some(a => norm(a) === val);
+        inp.classList.remove("ok", "err");
+        if (ok) {
+          score += it.marks;
+          rightCnt++;
+          inp.classList.add("ok");
+          fb.className = "ans-fb show ok";
+          fb.textContent = `✔ 答對 (+${it.marks} 分)`;
+        } else {
+          inp.classList.add("err");
+          fb.className = "ans-fb show err";
+          fb.textContent = `✘ 正解：${it.ans.join(" / ")}`;
+        }
+      });
+
+      document.getElementById("scoreBig").textContent = `總分：${score.toFixed(1)} / 6.5 分（答對 ${rightCnt} / 9 題）`;
+      document.getElementById("scoreMsg").textContent =
+        score === 6.5 ? "滿分 6.5！兩首詩嘅背誦同賞析重點全部掌握晒！" :
+        score >= 4.0 ? "做得唔錯！睇返紅字正確答案，再切換第 2 套考卷試埋！" :
+        "建議返去「📖 詩詞精讀」聽多幾次粵語朗讀同睇清楚註釋！";
+      document.getElementById("scoreSummary").classList.add("show");
+    });
+
+    renderExam();
+  </script>
+</body>
+</html>
