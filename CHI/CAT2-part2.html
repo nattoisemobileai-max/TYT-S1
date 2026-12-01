@@ -53,35 +53,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
     .cat-logo {
-      width: 46px; height: 46px; flex-shrink: 0;
+      width: 42px; height: 42px; flex-shrink: 0;
       filter: drop-shadow(2px 2px 0px #1E293B);
       transition: transform 0.15s ease;
     }
     .cat-logo:hover { transform: scale(1.06); }
-    .brand-title { font-size: 1.25rem; font-weight: 900; color: var(--ink); line-height: 1.2; }
-    .brand-sub { font-size: 0.84rem; font-weight: 700; color: var(--blue); }
+    .brand-title { font-size: 1.15rem; font-weight: 900; color: var(--ink); line-height: 1.2; }
+    .brand-sub { font-size: 0.8rem; font-weight: 700; color: var(--blue); }
 
     .menu-toggle-btn {
-      font-family: inherit; font-size: 0.78rem; font-weight: 800;
-      padding: 5px 11px; border: 2px solid var(--ink); border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 800;
+      padding: 5px 10px; border: 2px solid var(--ink); border-radius: 999px;
       background: var(--amber); color: var(--ink); cursor: pointer;
-      box-shadow: 2px 2px 0px var(--ink); white-space: nowrap;
+      box-shadow: 2px 2px 0px var(--ink); white-space: nowrap; flex-shrink: 0;
     }
     .topbar.minimized { padding: 8px 16px; }
     .topbar.minimized .brand-sub,
     .topbar.minimized .nav-tabs { display: none; }
-    .topbar.minimized .cat-logo { width: 34px; height: 34px; }
-    .topbar.minimized .brand-title { font-size: 1.05rem; }
-    .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .topbar.minimized .cat-logo { width: 32px; height: 32px; }
+    .topbar.minimized .brand-title { font-size: 1rem; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: nowrap; width: 100%; }
     .tab-btn {
-      font-family: inherit; font-size: 0.94rem; font-weight: 800;
-      padding: 8px 16px; border: 2.5px solid var(--ink); border-radius: 12px;
+      font-family: inherit; font-size: 0.88rem; font-weight: 800; white-space: nowrap;
+      padding: 7px 13px; border: 2.5px solid var(--ink); border-radius: 12px;
       background: #FFFFFF; color: var(--ink); cursor: pointer;
       box-shadow: 3px 3px 0px var(--ink); transition: transform 0.12s ease, background 0.15s ease;
     }
@@ -205,29 +205,29 @@
       background: #FFFFFF;
       border: 3px solid var(--ink);
       border-radius: 20px;
-      padding: 26px 28px;
+      padding: 20px 22px;
       box-shadow: 6px 6px 0px var(--ink);
     }
 
     .exam-top-bar {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 10px;
-      padding-bottom: 14px; margin-bottom: 18px;
+      padding-bottom: 12px; margin-bottom: 16px;
       border-bottom: 2.5px dashed #CBD5E1;
     }
 
     .exam-heading {
       font-family: 'Noto Serif TC', serif;
-      font-size: 1.35rem; font-weight: 900; color: var(--ink);
+      font-size: 1.25rem; font-weight: 900; color: var(--ink);
     }
     .exam-instr {
-      font-size: 0.96rem; font-weight: 700; color: #475569; margin-top: 4px;
+      font-size: 0.92rem; font-weight: 700; color: #475569; margin-top: 3px;
     }
 
-    .exam-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .exam-controls { display: flex; gap: 8px; flex-wrap: nowrap; align-items: center; }
     .ctrl-btn {
-      font-family: inherit; font-size: 0.85rem; font-weight: 800;
-      padding: 7px 13px; border: 2px solid var(--ink); border-radius: 10px;
+      font-family: inherit; font-size: 0.82rem; font-weight: 800; white-space: nowrap;
+      padding: 6px 11px; border: 2px solid var(--ink); border-radius: 10px;
       background: var(--amber); color: var(--ink); cursor: pointer;
       box-shadow: 2.5px 2.5px 0px var(--ink);
     }
@@ -237,25 +237,25 @@
     .p2-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       font-family: 'Noto Serif TC', serif;
     }
     .p2-table th, .p2-table td {
       border: 2px solid var(--ink);
-      padding: 14px 16px;
+      padding: 12px 14px;
       vertical-align: top;
       width: 50%;
     }
     .p2-table th {
       background: var(--blue-light);
-      font-size: 1.12rem;
+      font-size: 1.05rem;
       font-weight: 900;
       text-align: center;
     }
     .p2-table td {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
-      line-height: 1.9;
+      line-height: 1.85;
       background: #FFFFFF;
     }
     .blank-tag {
@@ -263,44 +263,119 @@
       font-weight: 900;
       color: var(--blue-dark);
       background: #EFF6FF;
-      border-bottom: 2px solid var(--blue);
-      padding: 0 6px;
-      border-radius: 4px;
+      border: 1.5px solid var(--blue);
+      padding: 1px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.12s ease;
+    }
+    .blank-tag:hover, .blank-tag.active-blank {
+      background: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .blank-tag.ok-blank {
+      background: var(--green-light);
+      color: var(--green);
+      border-color: var(--green);
+    }
+    .blank-tag.err-blank {
+      background: var(--red-light);
+      color: var(--red);
+      border-color: var(--red);
     }
 
-    /* P2.jpeg Two-Column Answer Grid */
-    .ans-grid-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-    }
-    .ans-grid-table td {
+    .exam-poem-box {
       border: 2px solid var(--ink);
-      padding: 10px 12px;
-      vertical-align: middle;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #FFFFFF;
+      font-family: 'Noto Serif TC', serif;
     }
-    .ans-num {
-      width: 44px;
+    .exam-poem-box-head {
+      background: var(--blue-light);
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 14px;
+      font-size: 1.05rem;
       font-weight: 900;
       text-align: center;
+    }
+    .exam-poem-box-body {
+      padding: 14px 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.9;
+    }
+    .ans-list {
+      display: flex;
+      flex-direction: column;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #FFFFFF;
+    }
+    /* Sequential Two-Column Answer Grid (Desktop 2 cols, Mobile 1-9 sequential) */
+    .ans-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #FFFFFF;
+    }
+    .ans-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .ans-col:first-child {
+      border-right: 2px solid var(--ink);
+    }
+    .ans-row {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1.5px solid #CBD5E1;
+      transition: background 0.15s ease;
+    }
+    .ans-row:last-child { border-bottom: none; }
+    .ans-row.active-row { background: #FFFBEB; }
+    .ans-num {
+      width: 44px;
+      flex-shrink: 0;
+      font-weight: 900;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: #F8FAFC;
+      border-right: 1.5px solid #CBD5E1;
+      padding: 8px 4px;
+    }
+    .ans-body {
+      flex: 1;
+      padding: 8px 10px;
+      min-width: 0;
     }
     .ans-cell {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
     .ans-input {
       font-family: 'Noto Serif TC', serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--blue-dark);
       border: none;
       border-bottom: 2px solid #94A3B8;
       background: transparent;
-      padding: 3px 6px;
+      padding: 3px 5px;
       width: 100%;
+      min-width: 0;
       outline: none;
     }
     .ans-input:focus {
@@ -318,11 +393,26 @@
       color: var(--red);
     }
     .ans-mark {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #64748B;
       white-space: nowrap;
+      flex-shrink: 0;
     }
+    .chk-one-btn {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 7px;
+      background: #EFF6FF;
+      color: var(--blue-dark);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chk-one-btn:hover { background: var(--amber); color: var(--ink); }
     .ans-fb {
       font-size: 0.8rem;
       font-weight: 800;
@@ -332,43 +422,50 @@
     .ans-fb.show { display: block; }
     .ans-fb.ok { color: var(--green); }
     .ans-fb.err { color: var(--red); }
+    .ans-filler {
+      flex: 1;
+      background: #94A3B8;
+      min-height: 44px;
+    }
 
     .exam-actions {
-      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      display: flex; justify-content: center; gap: 10px; flex-wrap: nowrap;
     }
     .submit-btn {
-      font-family: inherit; font-size: 1.02rem; font-weight: 900;
-      padding: 11px 26px; border: 2.5px solid var(--ink); border-radius: 14px;
+      font-family: inherit; font-size: 0.96rem; font-weight: 900; white-space: nowrap;
+      padding: 10px 20px; border: 2.5px solid var(--ink); border-radius: 14px;
       background: var(--blue); color: #FFFFFF; cursor: pointer;
       box-shadow: 4px 4px 0px var(--ink);
     }
     .submit-btn:hover { background: var(--orange); }
     .reset-btn {
-      font-family: inherit; font-size: 1.02rem; font-weight: 800;
-      padding: 11px 22px; border: 2.5px solid var(--ink); border-radius: 14px;
+      font-family: inherit; font-size: 0.96rem; font-weight: 800; white-space: nowrap;
+      padding: 10px 18px; border: 2.5px solid var(--ink); border-radius: 14px;
       background: #FFFFFF; color: var(--ink); cursor: pointer;
       box-shadow: 4px 4px 0px var(--ink);
     }
 
     .score-summary {
-      display: none; margin-top: 20px; padding: 18px 20px;
+      display: none; margin-top: 18px; padding: 16px 18px;
       border: 3px solid var(--ink); border-radius: 16px;
       background: var(--amber); box-shadow: 4px 4px 0px var(--ink);
       text-align: center;
     }
     .score-summary.show { display: block; }
-    .score-big { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
-    .score-msg { font-size: 0.96rem; font-weight: 700; }
+    .score-big { font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+    .score-msg { font-size: 0.94rem; font-weight: 700; }
 
     @media (max-width: 780px) {
       .study-grid { grid-template-columns: 1fr; }
-      .p2-table, .p2-table tbody, .p2-table tr, .p2-table th, .p2-table td {
+      .exam-paper { padding: 16px 14px; }
+      .p2-table, .p2-table tbody, .p2-table thead, .p2-table tr, .p2-table th, .p2-table td {
         display: block; width: 100%;
       }
-      .ans-grid-table, .ans-grid-table tbody, .ans-grid-table tr, .ans-grid-table td {
-        display: block; width: 100%;
-      }
-      .ans-num { width: 100%; text-align: left; }
+      .ans-columns { grid-template-columns: 1fr; }
+      .ans-col:first-child { border-right: none; border-bottom: 2px solid var(--ink); }
+      .ans-filler { display: none; }
+      .tab-btn { font-size: 0.82rem; padding: 7px 10px; }
+      .ctrl-btn { font-size: 0.78rem; padding: 6px 9px; }
     }
   </style>
 </head>
@@ -516,16 +613,24 @@
             <p class="exam-instr">填空題：請依下文內容填寫適當的答案。</p>
           </div>
           <div class="exam-controls">
-            <button class="ctrl-btn" id="swapSetBtn" type="button">🔀 切換第 2 套考卷（覆蓋其餘詩句）</button>
-            <button class="ctrl-btn secondary" id="showAnsBtn" type="button">👁️ 顯示標準答案</button>
+            <button class="ctrl-btn" id="swapSetBtn" type="button">🔀 切換第 2 套</button>
+            <button class="ctrl-btn secondary" id="showAnsBtn" type="button">👁️ 顯示答案</button>
           </div>
         </div>
 
-        <!-- Two-Column Passage Table (P2.jpeg style) -->
-        <table class="p2-table" id="passageTable"></table>
+        <!-- Single-Line Exam Poem Switcher -->
+        <div class="poem-switcher" id="examPoemSwitcher" style="margin-bottom:14px;">
+          <div class="poem-pills">
+            <button type="button" class="poem-pill exam-poem-pill active" data-exampoem="left">7. 《夜宿山寺》李白 (3.5分)</button>
+            <button type="button" class="poem-pill exam-poem-pill" data-exampoem="right">8. 《磧中作》岑參 (3分)</button>
+          </div>
+        </div>
 
-        <!-- Two-Column Answer Grid (P2.jpeg style) -->
-        <table class="ans-grid-table" id="answerGrid"></table>
+        <!-- Single-Poem Passage Card -->
+        <div class="exam-poem-box" id="examPassageBox"></div>
+
+        <!-- Sequential Single-Column Question List (fill & check one by one) -->
+        <div class="ans-list" id="answerGrid"></div>
 
         <div class="exam-actions">
           <button class="submit-btn" id="submitExamBtn" type="button">✅ 交卷批改</button>
@@ -622,7 +727,7 @@
           { num: 2, ans: ["手可摘星辰"], marks: 1.0 },
           { num: 3, ans: ["危"], marks: 0.5 },
           { num: 4, ans: ["虛指"], marks: 0.5 },
-          { num: 5, ans: ["宏偉", "高聳", "高大"], marks: 0.5 },
+          { num: 5, ans: ["宏偉", "高聳", "高大", "宏偉建築", "氣勢"], marks: 0.5 },
           { num: 6, ans: ["空間"], marks: 0.5 },
           { num: 7, ans: ["思鄉"], marks: 0.5 },
           { num: 8, ans: ["今夜未知何處宿"], marks: 1.0 },
@@ -642,7 +747,7 @@
           { num: 4, ans: ["神仙"], marks: 0.5 },
           { num: 5, ans: ["住", "過夜", "住，過夜"], marks: 0.5 },
           { num: 6, ans: ["邊塞"], marks: 0.5 },
-          { num: 7, ans: ["沙漠", "沙石地"], marks: 0.5 },
+          { num: 7, ans: ["沙漠", "沙石地", "沙石地沙漠", "銀山磧"], marks: 0.5 },
           { num: 8, ans: ["走馬西來欲到天"], marks: 1.0 },
           { num: 9, ans: ["辭家見月兩回圓"], marks: 1.0 }
         ]
@@ -650,121 +755,211 @@
     ];
 
     let currentSetIdx = 0;
+    let currentExamPoem = "left"; // "left" = 夜宿山寺 (1-5), "right" = 磧中作 (6-9)
+    let showingAns = false;
+    // Preserve typed answers & checked states per set
+    const examUserState = [ {}, {} ];
+
+    function norm(s) {
+      return (s || "").replace(/[\s，。；、！？,.!?;:「」『』（）()]/g, "").trim();
+    }
+
+    function renderRowHtml(it, st) {
+      const val = st && st.val !== undefined ? st.val : "";
+      const status = st && st.status ? st.status : "";
+      const fbText = st && st.fbText ? st.fbText : "";
+      const inpCls = status === "ok" ? "ans-input ok" : status === "err" ? "ans-input err" : "ans-input";
+      const fbCls = status ? `ans-fb show ${status}` : "ans-fb";
+      return `
+        <div class="ans-row" id="row-${it.num}" data-num="${it.num}">
+          <div class="ans-num">(${it.num})</div>
+          <div class="ans-body">
+            <div class="ans-cell">
+              <input class="${inpCls}" type="text" id="ans-${it.num}" data-num="${it.num}" value="${val.replace(/"/g, '&quot;')}" placeholder="填寫第 (${it.num}) 題答案" autocomplete="off" />
+              <span class="ans-mark">(${it.marks}分)</span>
+              <button class="chk-one-btn" type="button" data-num="${it.num}">核對</button>
+            </div>
+            <div class="${fbCls}" id="fb-${it.num}">${fbText}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveCurrentInputs() {
+      const state = examUserState[currentSetIdx];
+      document.querySelectorAll(".ans-input").forEach(inp => {
+        const n = parseInt(inp.dataset.num, 10);
+        if (!state[n]) state[n] = {};
+        state[n].val = inp.value;
+      });
+    }
+
+    function checkItemData(setIdx, num) {
+      const set = EXAM_SETS[setIdx];
+      const it = set.items.find(x => x.num === num);
+      if (!it) return false;
+      const state = examUserState[setIdx];
+      if (!state[num]) state[num] = { val: "" };
+      const inp = document.getElementById("ans-" + num);
+      if (inp) state[num].val = inp.value;
+      const val = norm(state[num].val);
+      const ok = val.length > 0 && it.ans.some(a => norm(a) === val);
+      state[num].status = ok ? "ok" : "err";
+      state[num].fbText = ok ? `✔ 答對 (+${it.marks} 分)` : `✘ 正解：${it.ans.join(" / ")}`;
+
+      const fb = document.getElementById("fb-" + num);
+      const tag = document.querySelector(`.blank-tag[data-num="${num}"]`);
+      if (inp) {
+        inp.classList.remove("ok", "err");
+        inp.classList.add(state[num].status);
+      }
+      if (tag) {
+        tag.classList.remove("ok-blank", "err-blank");
+        tag.classList.add(ok ? "ok-blank" : "err-blank");
+      }
+      if (fb) {
+        fb.className = `ans-fb show ${state[num].status}`;
+        fb.textContent = state[num].fbText;
+      }
+      return ok;
+    }
+
+    function focusQuestion(num) {
+      document.querySelectorAll(".blank-tag").forEach(t => t.classList.remove("active-blank"));
+      document.querySelectorAll(".ans-row").forEach(r => r.classList.remove("active-row"));
+      const tag = document.querySelector(`.blank-tag[data-num="${num}"]`);
+      const row = document.getElementById("row-" + num);
+      const inp = document.getElementById("ans-" + num);
+      if (tag) tag.classList.add("active-blank");
+      if (row) row.classList.add("active-row");
+      if (inp) {
+        inp.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => inp.focus(), 120);
+      }
+    }
 
     function renderExam() {
       const set = EXAM_SETS[currentSetIdx];
+      const state = examUserState[currentSetIdx];
+      document.getElementById("showAnsBtn").textContent = showingAns ? "🙈 隱藏答案" : "👁️ 顯示答案";
       document.getElementById("examSetHeading").textContent = set.heading;
-      document.getElementById("scoreSummary").classList.remove("show");
 
-      document.getElementById("passageTable").innerHTML = `
-        <thead>
-          <tr>
-            <th>${set.leftHeader}</th>
-            <th>${set.rightHeader}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>${set.leftHtml}</td>
-            <td>${set.rightHtml}</td>
-          </tr>
-        </tbody>
+      document.querySelectorAll(".exam-poem-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.exampoem === currentExamPoem);
+      });
+
+      const addDataNum = (h) => h.replace(/<span class="blank-tag">\((\d+)\)<\/span>/g, (_, n) => {
+        const st = state[parseInt(n, 10)];
+        const cls = st && st.status === "ok" ? "blank-tag ok-blank" : st && st.status === "err" ? "blank-tag err-blank" : "blank-tag";
+        return `<span class="${cls}" data-num="${n}" title="點擊填寫第(${n})題">(${n})</span>`;
+      });
+
+      const isLeft = currentExamPoem === "left";
+      const header = isLeft ? set.leftHeader : set.rightHeader;
+      const bodyHtml = isLeft ? set.leftHtml : set.rightHtml;
+      const items = isLeft ? set.items.slice(0, 5) : set.items.slice(5, 9);
+
+      document.getElementById("examPassageBox").innerHTML = `
+        <div class="exam-poem-box-head">${header}</div>
+        <div class="exam-poem-box-body">${addDataNum(bodyHtml)}</div>
       `;
 
-      // Render P2.jpeg 2-column answer grid: (1)-(5) left, (6)-(9) right
-      const leftItems = set.items.slice(0, 5);
-      const rightItems = set.items.slice(5, 9);
-      let rowsHtml = "";
-      for (let r = 0; r < 5; r++) {
-        const L = leftItems[r];
-        const R = rightItems[r];
-        rowsHtml += "<tr>";
-        // Left pair
-        rowsHtml += `
-          <td class="ans-num">(${L.num})</td>
-          <td>
-            <div class="ans-cell">
-              <input class="ans-input" type="text" id="ans-${L.num}" placeholder="輸入第(${L.num})題答案" autocomplete="off" />
-              <span class="ans-mark">(${L.marks} 分)</span>
-            </div>
-            <div class="ans-fb" id="fb-${L.num}"></div>
-          </td>
-        `;
-        // Right pair (row 5 is greyed out like P2.jpeg!)
-        if (R) {
-          rowsHtml += `
-            <td class="ans-num">(${R.num})</td>
-            <td>
-              <div class="ans-cell">
-                <input class="ans-input" type="text" id="ans-${R.num}" placeholder="輸入第(${R.num})題答案" autocomplete="off" />
-                <span class="ans-mark">(${R.marks} 分)</span>
-              </div>
-              <div class="ans-fb" id="fb-${R.num}"></div>
-            </td>
-          `;
-        } else {
-          rowsHtml += `<td class="ans-num" style="background:#94A3B8;"></td><td style="background:#94A3B8;"></td>`;
-        }
-        rowsHtml += "</tr>";
-      }
-      document.getElementById("answerGrid").innerHTML = `<tbody>${rowsHtml}</tbody>`;
+      document.getElementById("answerGrid").innerHTML = items.map(it => renderRowHtml(it, state[it.num])).join("");
+
+      document.querySelectorAll(".blank-tag").forEach(tag => {
+        tag.addEventListener("click", () => focusQuestion(parseInt(tag.dataset.num, 10)));
+      });
+
+      document.querySelectorAll(".chk-one-btn").forEach(btn => {
+        btn.addEventListener("click", () => checkItemData(currentSetIdx, parseInt(btn.dataset.num, 10)));
+      });
+
+      document.querySelectorAll(".ans-input").forEach(inp => {
+        const n = parseInt(inp.dataset.num, 10);
+        inp.addEventListener("input", () => {
+          if (!state[n]) state[n] = {};
+          state[n].val = inp.value;
+        });
+        inp.addEventListener("focus", () => {
+          document.querySelectorAll(".blank-tag").forEach(t => t.classList.remove("active-blank"));
+          document.querySelectorAll(".ans-row").forEach(r => r.classList.remove("active-row"));
+          const tag = document.querySelector(`.blank-tag[data-num="${n}"]`);
+          const row = document.getElementById("row-" + n);
+          if (tag) tag.classList.add("active-blank");
+          if (row) row.classList.add("active-row");
+        });
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkItemData(currentSetIdx, n);
+          }
+        });
+      });
     }
 
-    function norm(s) {
-      return s.replace(/[\s，。；、！？,.!?;:「」『』]/g, "").trim();
-    }
+    document.querySelectorAll(".exam-poem-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        saveCurrentInputs();
+        currentExamPoem = btn.dataset.exampoem;
+        renderExam();
+      });
+    });
 
     document.getElementById("swapSetBtn").addEventListener("click", () => {
+      saveCurrentInputs();
       currentSetIdx = currentSetIdx === 0 ? 1 : 0;
+      showingAns = false;
+      document.getElementById("scoreSummary").classList.remove("show");
       document.getElementById("swapSetBtn").textContent =
-        currentSetIdx === 0 ? "🔀 切換第 2 套考卷（覆蓋其餘詩句）" : "🔀 切換第 1 套考卷（標準模擬）";
-    renderExam();
+        currentSetIdx === 0 ? "🔀 切換第 2 套" : "🔀 切換第 1 套";
+      renderExam();
     });
 
     document.getElementById("showAnsBtn").addEventListener("click", () => {
       const set = EXAM_SETS[currentSetIdx];
-      set.items.forEach(it => {
-        const inp = document.getElementById("ans-" + it.num);
-        if (inp) inp.value = it.ans[0];
-      });
+      showingAns = !showingAns;
+      if (showingAns) {
+        set.items.forEach(it => {
+          examUserState[currentSetIdx][it.num] = {
+            val: it.ans[0],
+            status: "ok",
+            fbText: `✔ 標準答案（+${it.marks} 分）`
+          };
+        });
+      } else {
+        examUserState[currentSetIdx] = {};
+        document.getElementById("scoreSummary").classList.remove("show");
+      }
+      renderExam();
     });
 
-    document.getElementById("resetExamBtn").addEventListener("click", renderExam);
+    document.getElementById("resetExamBtn").addEventListener("click", () => {
+      showingAns = false;
+      examUserState[currentSetIdx] = {};
+      document.getElementById("scoreSummary").classList.remove("show");
+      renderExam();
+    });
 
     document.getElementById("submitExamBtn").addEventListener("click", () => {
+      saveCurrentInputs();
       const set = EXAM_SETS[currentSetIdx];
       let score = 0;
       let rightCnt = 0;
       set.items.forEach(it => {
-        const inp = document.getElementById("ans-" + it.num);
-        const fb = document.getElementById("fb-" + it.num);
-        const val = norm(inp.value);
-        const ok = it.ans.some(a => norm(a) === val);
-        inp.classList.remove("ok", "err");
-        if (ok) {
+        if (checkItemData(currentSetIdx, it.num)) {
           score += it.marks;
           rightCnt++;
-          inp.classList.add("ok");
-          fb.className = "ans-fb show ok";
-          fb.textContent = `✔ 答對 (+${it.marks} 分)`;
-        } else {
-          inp.classList.add("err");
-          fb.className = "ans-fb show err";
-          fb.textContent = `✘ 正解：${it.ans.join(" / ")}`;
         }
       });
 
-      document.getElementById("scoreBig").textContent = `總分：${score.toFixed(1)} / 6.5 分（答對 ${rightCnt} / 9 題）`;
+      document.getElementById("scoreBig").textContent = `全卷總分：${score.toFixed(1)} / 6.5 分（答對 ${rightCnt} / 9 題）`;
       document.getElementById("scoreMsg").textContent =
         score === 6.5 ? "滿分 6.5！兩首詩嘅背誦同賞析重點全部掌握晒！" :
-        score >= 4.0 ? "做得唔錯！睇返紅字正確答案，再切換第 2 套考卷試埋！" :
+        score >= 4.0 ? "做得唔錯！可切換上面兩首詩檢查錯題，再試埋第 2 套考卷！" :
         "建議返去「📖 詩詞精讀」聽多幾次粵語朗讀同睇清楚註釋！";
       document.getElementById("scoreSummary").classList.add("show");
     });
 
-
-    
-  
     // Single-poem view switcher
     let currentPoemId = 7;
     function showPoem(id) {
