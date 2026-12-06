@@ -1,0 +1,3541 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Oral Exam &amp; Shadowing Studio — A dream comes true</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            charcoal: {
+              950: '#191614',
+              900: '#1C1816',
+              850: '#211D1A',
+              800: '#24201D',
+              750: '#282320',
+              700: '#302A26',
+              600: '#3B342F',
+              500: '#473E38',
+              400: '#5C5149',
+            },
+            stonewarm: {
+              100: '#F5F0EA',
+              200: '#E5DDD5',
+              300: '#B5AAA0',
+              400: '#8C8177',
+            },
+            bronze: {
+              400: '#E3A864',
+              500: '#D69A56',
+              600: '#BA8040',
+            },
+            copper: {
+              500: '#B86B4B',
+              600: '#9E583B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Hide scrollbar on single-line global controls bar while keeping smooth touch scrolling */
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* 3D Flashcard Flip Utilities */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom warm dark scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1C1816;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3D3530;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5C5149;
+    }
+
+    /* =====================================================================
+       DUAL THEME SYSTEM: DARK (Warm Charcoal) & BRIGHT (Warm Ivory)
+       ===================================================================== */
+    :root {
+      --bg-page: #191614;
+      --bg-header: #201C19;
+      --bg-card: #24201D;
+      --bg-elevated: #2E2925;
+      --border-main: #3D3530;
+      --text-primary: #F5F0EA;
+      --text-secondary: #BDB3A8;
+      --text-muted: #8E847A;
+      --accent-gold: #D69A56;
+      --accent-copper: #B86B4B;
+    }
+
+    [data-theme="bright"] {
+      --bg-page: #F7F4EF;
+      --bg-header: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F2ECE4;
+      --border-main: #E2D9CE;
+      --text-primary: #221D1A;
+      --text-secondary: #5C524A;
+      --text-muted: #82766C;
+      --accent-gold: #B87333;
+      --accent-copper: #A35739;
+    }
+
+    body, header, section, article, footer, nav, button, input, textarea {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* =====================================================================
+       GLOBAL FONT ENLARGEMENT (+25% TO +35% ACROSS ALL UI & MODALS)
+       ===================================================================== */
+    body {
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    /* Eliminate tiny micro-text (10px-12px) everywhere */
+    .text-\[10px\],
+    .text-\[11px\],
+    .text-xs {
+      font-size: 0.9375rem !important; /* 15px */
+      line-height: 1.45 !important;
+    }
+
+    .text-sm {
+      font-size: 1.0625rem !important; /* 17px */
+      line-height: 1.55 !important;
+    }
+
+    .text-base {
+      font-size: 1.125rem !important; /* 18px */
+      line-height: 1.65 !important;
+    }
+
+    /* Passage Reading Text (Paragraphs 1-7) */
+    .para-passage-text {
+      font-size: clamp(1.3125rem, 2.4vw, 1.5rem) !important; /* 21px - 24px */
+      line-height: 1.9 !important;
+    }
+
+    /* Passage Title ("A dream comes true") */
+    #sent-0-0 {
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem) !important;
+      line-height: 1.2 !important;
+    }
+
+    /* Section A Single-Line Heading */
+    #sec-a-heading {
+      font-size: clamp(1.15rem, 3.8vw, 1.85rem) !important;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    /* Comfortable touch targets & button text */
+    button:not(#theme-toggle-btn):not(#lightbox-close):not(#finetune-close):not(#vocab-close):not(#fc-close):not(#cp-close):not(#drill-close):not(.vocab-word) {
+      min-height: 42px;
+    }
+
+    /* Bright Mode Scrollbars */
+    [data-theme="bright"] ::-webkit-scrollbar-track { background: #F2ECE4; }
+    [data-theme="bright"] ::-webkit-scrollbar-thumb { background: #CFC5B9; }
+    [data-theme="bright"] ::-webkit-scrollbar-thumb:hover { background: #B5A89A; }
+
+    /* Bright Mode Surface Overrides */
+    [data-theme="bright"] body,
+    [data-theme="bright"] .bg-\[\#191614\] { background-color: #F7F4EF !important; }
+    [data-theme="bright"] .bg-\[\#211D1A\],
+    [data-theme="bright"] .bg-\[\#211D1A\]\/95 { background-color: rgba(255, 255, 255, 0.96) !important; }
+    [data-theme="bright"] .bg-\[\#24201D\],
+    [data-theme="bright"] .bg-\[\#282320\] { background-color: #FFFFFF !important; }
+    [data-theme="bright"] .bg-\[\#1C1816\] { background-color: #F2ECE4 !important; }
+    [data-theme="bright"] .bg-\[\#302A26\] { background-color: #EFE9E0 !important; }
+    [data-theme="bright"] .hover\:bg-\[\#3B342F\]:hover,
+    [data-theme="bright"] .hover\:bg-\[\#282320\]:hover { background-color: #E5DDD3 !important; }
+
+    /* Highlighted Section A Unit 3 Text 2 Card in Bright Mode */
+    [data-theme="bright"] .from-\[\#302A26\] {
+      background-image: linear-gradient(to bottom right, #FFF9EE, #FBF3E4, #F5E6CC) !important;
+    }
+
+    /* Bright Mode Borders */
+    [data-theme="bright"] .border-\[\#3D3530\],
+    [data-theme="bright"] .border-\[\#3A322D\],
+    [data-theme="bright"] .border-\[\#473E38\] { border-color: #E2D9CE !important; }
+
+    /* Bright Mode Text */
+    [data-theme="bright"] .text-\[\#F5F0EA\] { color: #221D1A !important; }
+    [data-theme="bright"] .text-\[\#E5DDD5\] { color: #362F2A !important; }
+    [data-theme="bright"] .text-\[\#B5AAA0\] { color: #5C524A !important; }
+    [data-theme="bright"] .text-\[\#8C8177\] { color: #82766C !important; }
+    [data-theme="bright"] .text-\[\#D69A56\] { color: #B87333 !important; }
+    [data-theme="bright"] .text-\[\#E3A864\] { color: #A35739 !important; }
+
+    /* Bright Mode Primary Gold Buttons (Keep Crisp Contrast) */
+    [data-theme="bright"] .bg-\[\#D69A56\] {
+      background-color: #C27D38 !important;
+      color: #FFFFFF !important;
+    }
+    [data-theme="bright"] .bg-\[\#D69A56\]:hover,
+    [data-theme="bright"] .hover\:bg-\[\#E3A864\]:hover {
+      background-color: #A96A2B !important;
+    }
+    [data-theme="bright"] .bg-\[\#B86B4B\] {
+      background-color: #A35739 !important;
+      color: #FFFFFF !important;
+    }
+    [data-theme="bright"] .bg-\[\#D69A56\]\/15,
+    [data-theme="bright"] .bg-\[\#D69A56\]\/20 {
+      background-color: #FEF3C7 !important;
+    }
+
+    /* Bright Mode Highlighted Vocabulary Pills */
+    [data-theme="bright"] .vocab-word {
+      background-color: #FEF3C7 !important;
+      color: #92400E !important;
+      border-bottom-color: #D97706 !important;
+    }
+    [data-theme="bright"] .vocab-word:hover {
+      background-color: #FDE68A !important;
+    }
+
+    /* Bright Mode Status Badges (Emerald / Rose) */
+    [data-theme="bright"] .bg-emerald-950\/60,
+    [data-theme="bright"] .bg-emerald-950\/80,
+    [data-theme="bright"] .bg-emerald-950\/40,
+    [data-theme="bright"] .bg-emerald-950\/50,
+    [data-theme="bright"] .bg-emerald-950\/70,
+    [data-theme="bright"] .bg-emerald-900\/40 {
+      background-color: #ECFDF5 !important;
+      border-color: #A7F3D0 !important;
+    }
+    [data-theme="bright"] .text-emerald-300,
+    [data-theme="bright"] .text-emerald-400 {
+      color: #047857 !important;
+    }
+    [data-theme="bright"] .bg-rose-950\/50 {
+      background-color: #FFF1F2 !important;
+      border-color: #FECDD3 !important;
+    }
+    [data-theme="bright"] .text-rose-300,
+    [data-theme="bright"] .text-rose-200 {
+      color: #BE123C !important;
+    }
+  </style>
+</head>
+<body class="bg-[#191614] text-[#F5F0EA] font-sans antialiased selection:bg-[#D69A56]/30 selection:text-[#F5F0EA] min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (No alert/confirm used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       MODAL 1: LIGHTBOX FOR ZOOMING TEXTBOOK PARAGRAPH CAPTURES
+       ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="relative bg-[#24201D] rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden border border-[#3D3530]">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-[#211D1A] border-b border-[#3D3530]">
+        <h3 id="lightbox-title" class="text-sm font-bold text-[#F5F0EA]">Paragraph Capture Preview</h3>
+        <button id="lightbox-close" type="button" class="p-2 rounded-lg text-[#B5AAA0] hover:text-[#F5F0EA] hover:bg-[#302A26] transition" aria-label="Close preview">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 sm:p-6 bg-[#191614] flex items-center justify-center max-h-[80vh] overflow-auto">
+        <img id="lightbox-img" src="" alt="Zoomed paragraph capture" class="max-w-full h-auto rounded-xl shadow-lg border border-[#3D3530] bg-white" />
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: FINE-TUNE EXACT TIMESTAMPS (MM:SS.d) + TAP-TO-SYNC
+       ===================================================================== -->
+  <div id="finetune-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="finetune-title">
+    <div class="bg-[#24201D] rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-[#3D3530]">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 id="finetune-title" class="text-base sm:text-lg font-extrabold text-[#F5F0EA] flex items-center gap-2">
+            <span>⏱️</span>
+            <span>Fine-Tune Exact Audio Timestamps (MM:SS.d)</span>
+          </h3>
+          <p class="text-xs text-[#B5AAA0] mt-0.5">Adjust sentence start/end times to 0.1s precision, auto-snap to silence, or use Live Tap-to-Sync.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-[#302A26] border border-[#473E38] text-xs font-mono font-bold text-[#D69A56]">
+            Now: <span id="finetune-now-time">00:00.0</span>
+          </span>
+          <button id="finetune-close" type="button" class="p-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] transition" aria-label="Close fine-tuner">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="px-5 py-3 bg-[#1C1816] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="tap-sync-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs font-extrabold shadow-sm transition">
+            <span>🎯</span>
+            <span id="tap-sync-toggle-label">Start Live Tap-to-Sync</span>
+          </button>
+          <button id="modal-auto-snap-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-semibold transition">
+            <span>✨ Auto-Snap to Silence</span>
+          </button>
+          <button id="modal-reset-ts-btn" type="button" class="px-3 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] border border-[#473E38] text-xs font-semibold transition">
+            Reset Default
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="export-ts-btn" type="button" class="px-3 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] border border-[#473E38] text-xs font-semibold transition">
+            Export JSON
+          </button>
+          <label class="px-3 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] border border-[#473E38] text-xs font-semibold cursor-pointer transition">
+            <span>Import JSON</span>
+            <input id="import-ts-input" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Live Tap-to-Sync Active Banner -->
+      <div id="tap-sync-banner" class="hidden px-5 py-3 bg-[#D69A56]/15 border-b border-[#D69A56]/40 flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-[#D69A56] text-[#1A1512] text-[10px] font-extrabold uppercase">Live Tap-to-Sync</span>
+            <span id="tap-sync-progress" class="text-xs font-mono font-bold text-[#D69A56]">0 / 23</span>
+          </div>
+          <p id="tap-sync-next-text" class="text-xs sm:text-sm font-semibold text-[#F5F0EA] mt-1 truncate">Press Spacebar or tap the button when the next sentence starts.</p>
+        </div>
+        <button id="tap-sync-mark-btn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs sm:text-sm font-extrabold shadow-md transition">
+          Mark Boundary (Space)
+        </button>
+      </div>
+
+      <!-- Rows List -->
+      <div id="finetune-rows-container" class="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-2.5 bg-[#191614]"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: CAMBRIDGE DICTIONARY VOCABULARY POPOVER
+       ===================================================================== -->
+  <div id="vocab-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="vocab-word-title">
+    <div class="bg-[#24201D] rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-[#473E38]">
+      <div class="px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="vocab-word-title" class="text-[26px] sm:text-[30px] font-extrabold text-[#F5F0EA] tracking-tight leading-tight">word</h3>
+            <span id="vocab-pos" class="px-2.5 py-0.5 rounded-md bg-[#302A26] border border-[#473E38] text-[#D69A56] text-[14px] font-bold">n</span>
+            <span id="vocab-cefr" class="px-2.5 py-0.5 rounded-md bg-[#B86B4B]/20 border border-[#B86B4B]/40 text-[#E3A864] text-[14px] font-bold">B2</span>
+          </div>
+          <div class="flex items-center gap-2.5 mt-2">
+            <span id="vocab-ipa" class="text-[18px] font-mono text-[#B5AAA0]">UK /wɜːd/</span>
+            <button id="vocab-speak-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#D69A56]/15 hover:bg-[#D69A56]/25 text-[#D69A56] border border-[#D69A56]/40 text-[15px] font-bold transition">
+              <span>🔊 UK Audio</span>
+            </button>
+          </div>
+        </div>
+        <button id="vocab-close" type="button" class="p-2 rounded-lg text-[#B5AAA0] hover:text-[#F5F0EA] hover:bg-[#302A26] transition" aria-label="Close dictionary">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 flex flex-col gap-4">
+        <div class="p-4 rounded-xl bg-[#302A26] border border-[#473E38]">
+          <span class="text-[14px] font-bold uppercase tracking-wider text-[#D69A56]">Traditional Chinese (繁體中文)</span>
+          <p id="vocab-zh" class="text-[19px] font-bold text-[#F5F0EA] mt-1"></p>
+        </div>
+
+        <div>
+          <span class="text-[14px] font-bold uppercase tracking-wider text-[#8C8177]">English Definition (Cambridge)</span>
+          <p id="vocab-en" class="text-[18px] text-[#E5DDD5] mt-1 leading-relaxed"></p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#1C1816] border border-[#3D3530]">
+          <span class="text-[14px] font-bold uppercase tracking-wider text-[#8C8177]">Example Sentence</span>
+          <p id="vocab-example" class="text-[16px] sm:text-[17px] italic text-[#B5AAA0] mt-1 leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#3D3530]">
+          <a id="vocab-cambridge-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] border border-[#473E38] text-[15px] font-semibold transition">
+            <span>Cambridge Dictionary ↗</span>
+          </a>
+          <button id="vocab-flashcard-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-[15px] font-extrabold shadow-sm transition">
+            + Add to Flashcards
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: INTERACTIVE 3D FLASHCARD DECK
+       ===================================================================== -->
+  <div id="flashcard-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="fc-modal-title">
+    <div class="bg-[#24201D] rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-[#3D3530]">
+      <!-- Header -->
+      <div class="px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 id="fc-modal-title" class="text-base sm:text-lg font-extrabold text-[#F5F0EA] flex items-center gap-2">
+            <span>🃏</span>
+            <span>British Vocabulary Flashcards</span>
+          </h3>
+          <p class="text-xs text-[#B5AAA0] mt-0.5">Click the card to flip • Practice UK pronunciation &amp; track mastery</p>
+        </div>
+        <button id="fc-close" type="button" class="p-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] transition" aria-label="Close flashcards">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Filter & Actions Bar -->
+      <div class="px-5 py-3 bg-[#1C1816] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center bg-[#24201D] border border-[#3D3530] p-1 rounded-xl text-xs">
+          <button type="button" data-fc-filter="all" class="fc-filter-btn px-2.5 py-1 rounded-lg bg-[#302A26] text-[#D69A56] font-bold shadow-sm transition">
+            All (<span id="fc-count-all">0</span>)
+          </button>
+          <button type="button" data-fc-filter="practice" class="fc-filter-btn px-2.5 py-1 rounded-lg text-[#B5AAA0] hover:text-[#F5F0EA] font-semibold transition">
+            Practice (<span id="fc-count-practice">0</span>)
+          </button>
+          <button type="button" data-fc-filter="mastered" class="fc-filter-btn px-2.5 py-1 rounded-lg text-[#B5AAA0] hover:text-[#F5F0EA] font-semibold transition">
+            Mastered (<span id="fc-count-mastered">0</span>)
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="fc-add-all-btn" type="button" class="px-3 py-1.5 rounded-xl bg-[#D69A56]/15 hover:bg-[#D69A56]/25 text-[#D69A56] border border-[#D69A56]/40 text-xs font-bold transition">
+            + All 30 Passage Words
+          </button>
+          <button id="fc-toggle-custom-btn" type="button" class="px-3 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-semibold transition">
+            + Custom Word
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Word Creator (Collapsible) -->
+      <div id="fc-custom-form-wrap" class="hidden px-5 py-4 bg-[#1C1816] border-b border-[#3D3530]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-extrabold text-[#D69A56]">Add Custom Vocabulary Word</span>
+          <button id="fc-ai-autofill-btn" type="button" class="px-3 py-1 rounded-lg bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs font-extrabold transition">
+            Auto-Fill with AI ✨
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-2">
+          <input id="custom-word" type="text" placeholder="Word / Phrase *" class="px-3 py-2 rounded-xl bg-[#24201D] border border-[#473E38] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]" />
+          <input id="custom-pos" type="text" placeholder="Part of speech (n/v/adj)" class="px-3 py-2 rounded-xl bg-[#24201D] border border-[#473E38] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]" />
+          <input id="custom-ipa" type="text" placeholder="UK IPA (e.g. /ˈvɪk.tər.i/)" class="px-3 py-2 rounded-xl bg-[#24201D] border border-[#473E38] text-xs font-mono text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+          <input id="custom-zh" type="text" placeholder="Traditional Chinese (繁體中文) *" class="px-3 py-2 rounded-xl bg-[#24201D] border border-[#473E38] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]" />
+          <input id="custom-en" type="text" placeholder="English definition *" class="px-3 py-2 rounded-xl bg-[#24201D] border border-[#473E38] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]" />
+        </div>
+        <input id="custom-example" type="text" placeholder="Example sentence (optional)" class="w-full px-3 py-2 rounded-xl bg-[#24201D] border border-[#473E38] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56] mb-3" />
+        <div class="flex justify-end gap-2">
+          <button id="fc-custom-cancel" type="button" class="px-3 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] text-xs font-semibold transition">Cancel</button>
+          <button id="fc-custom-save" type="button" class="px-4 py-1.5 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs font-extrabold transition">Save to Deck</button>
+        </div>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div class="flex-1 overflow-y-auto p-5 bg-[#191614] flex flex-col items-center justify-center">
+        <!-- Empty State -->
+        <div id="fc-empty-state" class="text-center py-8 max-w-sm">
+          <div class="text-4xl mb-2">🃏</div>
+          <h4 class="text-sm font-bold text-[#F5F0EA]">No flashcards in this view yet</h4>
+          <p class="text-xs text-[#B5AAA0] mt-1">Click amber-highlighted words in the passage or click <strong>+ All 30 Passage Words</strong> above to build your study deck.</p>
+        </div>
+
+        <!-- Active 3D Card Stage -->
+        <div id="fc-stage" class="hidden w-full max-w-lg flex flex-col gap-4">
+          <div class="flex items-center justify-between text-xs">
+            <span id="fc-index-label" class="font-mono font-bold text-[#B5AAA0]">Card 1 of 1</span>
+            <span id="fc-status-pill" class="px-2.5 py-0.5 rounded-full bg-[#D69A56]/20 text-[#D69A56] font-bold">Need Practice</span>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div id="fc-card-wrapper" class="perspective-1000 w-full h-80 sm:h-84 cursor-pointer select-none">
+            <div id="fc-card-inner" class="relative w-full h-full transition-transform duration-500 preserve-3d">
+              <!-- Front Face -->
+              <div class="absolute inset-0 backface-hidden bg-[#24201D] border-2 border-[#473E38] hover:border-[#D69A56]/70 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                <span id="fc-front-pos" class="px-3 py-1 rounded-full bg-[#302A26] text-[#D69A56] text-[14px] font-bold uppercase tracking-wider mb-3">n • B2</span>
+                <h4 id="fc-front-word" class="text-[32px] sm:text-[38px] font-extrabold text-[#F5F0EA] tracking-tight leading-tight">word</h4>
+                <p id="fc-front-ipa" class="text-[20px] font-mono text-[#B5AAA0] mt-2">UK /wɜːd/</p>
+                <button id="fc-front-speak" type="button" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D69A56]/15 hover:bg-[#D69A56]/25 text-[#D69A56] border border-[#D69A56]/40 text-[16px] font-bold transition">
+                  <span>🔊 Listen (UK)</span>
+                </button>
+                <span class="text-[14px] text-[#8C8177] mt-auto pt-2">Tap card to reveal meaning</span>
+              </div>
+
+              <!-- Back Face -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-[#282320] border-2 border-[#D69A56]/70 rounded-2xl p-6 flex flex-col justify-between shadow-lg overflow-y-auto">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="fc-back-word" class="text-[18px] font-extrabold text-[#D69A56]">word</span>
+                    <a id="fc-back-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-[#B5AAA0] hover:text-[#F5F0EA] underline">Cambridge ↗</a>
+                  </div>
+                  <p id="fc-back-zh" class="text-[22px] font-extrabold text-[#F5F0EA] mt-2"></p>
+                  <p id="fc-back-en" class="text-[19px] text-[#E5DDD5] mt-2 leading-relaxed"></p>
+                </div>
+                <p id="fc-back-example" class="text-[16px] italic text-[#B5AAA0] bg-[#1C1816] border border-[#3D3530] rounded-xl p-3 mt-3"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation & Mastery Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="fc-prev-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-bold transition">← Prev</button>
+              <button id="fc-next-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-bold transition">Next →</button>
+              <button id="fc-shuffle-btn" type="button" class="px-3 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] border border-[#473E38] text-xs font-semibold transition">🔀 Shuffle</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="fc-mark-practice" type="button" class="px-3 py-2 rounded-xl bg-[#B86B4B]/20 hover:bg-[#B86B4B]/30 text-[#E3A864] border border-[#B86B4B]/40 text-xs font-bold transition">Need Practice</button>
+              <button id="fc-mark-mastered" type="button" class="px-3 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-700/50 text-xs font-bold transition">✓ Mastered</button>
+              <button id="fc-remove-btn" type="button" class="px-2.5 py-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 text-xs font-semibold transition" title="Remove card">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: SECTION A — SETUP / ADD TEXT FOR OTHER 5 PASSAGES
+       ===================================================================== -->
+  <div id="custom-passage-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cp-modal-title">
+    <div class="bg-[#24201D] rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-[#3D3530] flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] flex items-center justify-between gap-3">
+        <div>
+          <span id="cp-modal-unit" class="text-[11px] font-bold uppercase tracking-wider text-[#D69A56]">LE Edge Unit 1 Text 1</span>
+          <h3 id="cp-modal-title" class="text-base sm:text-lg font-extrabold text-[#F5F0EA] tracking-tight">Setup Passage Text</h3>
+        </div>
+        <button id="cp-close" type="button" class="p-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col gap-3 overflow-y-auto">
+        <p class="text-xs text-[#B5AAA0]">Paste the paragraphs of this exam passage below (separate paragraphs with a blank line). Your text is saved automatically in your browser so you can listen with a British voice and practise reading.</p>
+        <textarea id="cp-textarea" rows="8" placeholder="Paste passage paragraphs here..." class="w-full p-3.5 rounded-xl bg-[#1C1816] border border-[#473E38] text-sm text-[#F5F0EA] placeholder-[#8C8177] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#D69A56]"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button id="cp-read-uk-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D69A56]/15 hover:bg-[#D69A56]/25 text-[#D69A56] border border-[#D69A56]/40 text-xs font-bold transition">
+            <span>🔊 Listen (UK Voice)</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="cp-cancel" type="button" class="px-3.5 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] text-xs font-semibold transition">Cancel</button>
+            <button id="cp-save" type="button" class="px-4 py-2 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs font-extrabold shadow-sm transition">Save Passage Text</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 6: SECTION B — 10-WORD MOCK READING DRILL
+       ===================================================================== -->
+  <div id="word-drill-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="drill-modal-title">
+    <div class="bg-[#24201D] rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-[#3D3530]">
+      <div class="px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] flex items-center justify-between gap-3">
+        <div>
+          <h3 id="drill-modal-title" class="text-base sm:text-lg font-extrabold text-[#F5F0EA] tracking-tight flex items-center gap-2">
+            <span>🎲</span>
+            <span>Section B: 10-Word Mock Reading Drill</span>
+          </h3>
+          <p class="text-xs text-[#B5AAA0] mt-0.5">Practise reading 10 randomised words/phrases with UK pronunciation &amp; 3-minute prep timer.</p>
+        </div>
+        <button id="drill-close" type="button" class="p-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] hover:text-[#F5F0EA] transition" aria-label="Close drill">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 3-Minute Prep Timer Bar -->
+      <div class="px-5 py-3 bg-[#1C1816] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#B5AAA0]">3-Min Prep Timer:</span>
+          <span id="drill-timer-display" class="font-mono text-lg font-extrabold text-[#D69A56] bg-[#24201D] px-3 py-0.5 rounded-lg border border-[#473E38]">03:00</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="drill-timer-start" type="button" class="px-3 py-1.5 rounded-lg bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs font-extrabold transition">Start</button>
+          <button id="drill-timer-reset" type="button" class="px-3 py-1.5 rounded-lg bg-[#302A26] hover:bg-[#3B342F] border border-[#473E38] text-[#B5AAA0] text-xs font-semibold transition">Reset</button>
+          <button id="drill-reroll-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[#B86B4B] hover:bg-[#9E583B] text-[#F5F0EA] text-xs font-bold shadow-sm transition">🎲 New 10 Words</button>
+        </div>
+      </div>
+
+      <!-- 10 Words Grid -->
+      <div id="drill-words-grid" class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#191614]"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PERSISTENT TOP NAVIGATION HEADER (WARM CHARCOAL-BASALT, 2 BUTTONS ONLY)
+       ===================================================================== -->
+  <header class="bg-[#211D1A] border-b border-[#3A322D] text-[#F5F0EA] shadow-md z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#D69A56] text-[#1A1512] font-extrabold flex items-center justify-center text-xl shadow-sm shrink-0">🇬🇧</div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F5F0EA] leading-tight">English Oral Exam &amp; Shadowing Studio</h1>
+        </div>
+      </div>
+      <!-- Navigation Buttons Side-by-Side + Tiny Theme Swap Button -->
+      <nav class="flex items-center gap-2 flex-nowrap" aria-label="Main navigation">
+        <button id="nav-tab-index" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D69A56] text-[#1A1512] text-[15px] sm:text-[16px] font-extrabold shadow-sm transition">
+          <span>🏠</span>
+          <span>Exam Index</span>
+        </button>
+        <button id="open-flashcards-btn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-[15px] sm:text-[16px] font-bold shadow-sm transition">
+          <span>🃏 Flashcards</span>
+          <span id="header-fc-badge" class="px-2 py-0.5 rounded-full bg-[#D69A56] text-[#1A1512] text-[14px] font-extrabold">0</span>
+        </button>
+        <button id="theme-toggle-btn" type="button" title="Switch to Bright theme" aria-label="Switch to Bright theme" class="shrink-0 w-[38px] h-[38px] rounded-full bg-[#302A26] hover:bg-[#3B342F] border border-[#473E38] inline-flex items-center justify-center text-base shadow-sm transition">
+          <span id="theme-toggle-icon" aria-hidden="true">☀️</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: EXAM INDEX / HOME PAGE (STARTS IMMEDIATELY WITH SECTION A)
+       ===================================================================== -->
+  <div id="view-index" class="flex-1 flex flex-col">
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col gap-6">
+
+      <!-- SECTION A: PASSAGE READING (10 MARKS) — STRICT SINGLE-LINE HEADING + 6 UNIT BUTTONS -->
+      <section class="bg-[#24201D] rounded-2xl border border-[#3D3530] shadow-lg overflow-hidden">
+        <div class="px-4 sm:px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] overflow-x-auto no-scrollbar">
+          <h2 id="sec-a-heading" class="whitespace-nowrap font-extrabold tracking-tight text-[#F5F0EA]">Section A: Passage Reading (10 marks)</h2>
+        </div>
+
+        <div id="sec-a-passages-list" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- SECTION B: READING OF WORDS (10 MARKS) -->
+      <section class="bg-[#24201D] rounded-2xl border border-[#3D3530] shadow-lg overflow-hidden">
+        <div class="px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-lg bg-[#D69A56] text-[#1A1512] text-[15px] font-extrabold">Section B</span>
+            <h3 class="text-[22px] sm:text-[26px] font-extrabold text-[#F5F0EA]">Reading of Words</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#302A26] text-[#D69A56] border border-[#473E38] text-[15px] font-bold">10 marks</span>
+          </div>
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex-1">
+            <p class="text-xs sm:text-sm text-[#B5AAA0]">Students will be given <strong class="text-[#F5F0EA]">10 words or phrases</strong> to read, using the preparation time to practise. Words and phrases are drawn from:</p>
+            <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-[#E5DDD5] font-medium">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#D69A56]"></span>LE Vocabulary Booster 1A Units 1, 3–4</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#D69A56]"></span>Pilot Vocabulary Unit 1 (selected words for Term 1 GE Exam)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#D69A56]"></span>English Phonics</li>
+            </ul>
+          </div>
+          <div class="flex flex-col sm:items-end gap-2 shrink-0">
+            <button id="idx-open-fc-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs sm:text-sm font-extrabold shadow-sm transition">
+              <span>🃏 Practice Vocabulary Flashcards</span>
+            </button>
+            <button id="idx-open-drill-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs sm:text-sm font-bold shadow-sm transition">
+              <span>🎲 10-Word Mock Reading Drill</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION C & SECTION D SIDE-BY-SIDE -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- SECTION C: INDIVIDUAL PRESENTATION (10 MARKS) -->
+        <section class="bg-[#24201D] rounded-2xl border border-[#3D3530] shadow-lg overflow-hidden flex flex-col">
+          <div class="px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-lg bg-[#B86B4B] text-[#F5F0EA] text-[15px] font-extrabold">Section C</span>
+            <h3 class="text-[22px] sm:text-[26px] font-extrabold text-[#F5F0EA]">Individual Presentation</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#302A26] text-[#E3A864] border border-[#473E38] text-[15px] font-bold">10 marks</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col gap-4">
+            <p class="text-[17px] text-[#B5AAA0] leading-relaxed">Prepare a <strong class="text-[#F5F0EA]">1-minute presentation</strong> on a given topic. A mind map will be shown on the exam paper; students may use the <strong class="text-[#F5F0EA]">3-minute preparation time</strong> to jot notes on the mind map and may add or change details.</p>
+
+            <!-- Dual Timers -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-[#1C1816] border border-[#3D3530] flex flex-col items-center gap-2">
+                <span class="text-[14px] font-bold uppercase tracking-wider text-[#B5AAA0]">3:00 Prep Timer</span>
+                <span id="sec-c-prep-display" class="font-mono text-[36px] sm:text-[42px] leading-none font-extrabold text-[#D69A56]">03:00</span>
+                <div class="flex items-center gap-2">
+                  <button id="sec-c-prep-toggle" type="button" class="px-3 py-1.5 rounded-lg bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-[15px] font-extrabold transition">Start</button>
+                  <button id="sec-c-prep-reset" type="button" class="px-3 py-1.5 rounded-lg bg-[#302A26] hover:bg-[#3B342F] border border-[#473E38] text-[#B5AAA0] text-[15px] font-semibold transition">Reset</button>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#1C1816] border border-[#3D3530] flex flex-col items-center gap-2">
+                <span class="text-[14px] font-bold uppercase tracking-wider text-[#B5AAA0]">1:00 Speaking Timer</span>
+                <span id="sec-c-speak-display" class="font-mono text-[36px] sm:text-[42px] leading-none font-extrabold text-[#E3A864]">01:00</span>
+                <div class="flex items-center gap-2">
+                  <button id="sec-c-speak-toggle" type="button" class="px-3 py-1.5 rounded-lg bg-[#B86B4B] hover:bg-[#9E583B] text-[#F5F0EA] text-[15px] font-bold transition">Start</button>
+                  <button id="sec-c-speak-reset" type="button" class="px-3 py-1.5 rounded-lg bg-[#302A26] hover:bg-[#3B342F] border border-[#473E38] text-[#B5AAA0] text-[15px] font-semibold transition">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Mind Map Note Jotter -->
+            <div class="bg-[#1C1816] rounded-xl border border-[#3D3530] p-3.5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-[#F5F0EA]">🧠 Quick Mind Map Note Jotter</span>
+                <span class="text-[10px] font-semibold text-[#D69A56]">Auto-saved</span>
+              </div>
+              <input id="sec-c-topic" type="text" placeholder="Central Topic (e.g., My favourite sport / hobby)" class="w-full px-3 py-2 rounded-lg border border-[#473E38] bg-[#24201D] text-xs font-semibold text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <textarea id="sec-c-b1" rows="2" placeholder="Branch 1: What / Who?" class="p-2.5 rounded-lg border border-[#3D3530] bg-[#24201D] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]"></textarea>
+                <textarea id="sec-c-b2" rows="2" placeholder="Branch 2: When / Where?" class="p-2.5 rounded-lg border border-[#3D3530] bg-[#24201D] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]"></textarea>
+                <textarea id="sec-c-b3" rows="2" placeholder="Branch 3: Why / Reasons?" class="p-2.5 rounded-lg border border-[#3D3530] bg-[#24201D] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]"></textarea>
+                <textarea id="sec-c-b4" rows="2" placeholder="Branch 4: Extra details / Feelings" class="p-2.5 rounded-lg border border-[#3D3530] bg-[#24201D] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION D: BOOK REPORT (10 MARKS) -->
+        <section class="bg-[#24201D] rounded-2xl border border-[#3D3530] shadow-lg overflow-hidden flex flex-col">
+          <div class="px-5 py-4 bg-[#211D1A] border-b border-[#3D3530] flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-lg bg-[#D69A56] text-[#1A1512] text-[15px] font-extrabold">Section D</span>
+            <h3 class="text-[22px] sm:text-[26px] font-extrabold text-[#F5F0EA]">Book Report</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#302A26] text-[#D69A56] border border-[#473E38] text-[15px] font-bold">10 marks</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col gap-4">
+            <p class="text-[17px] text-[#B5AAA0] leading-relaxed">Give a <strong class="text-[#F5F0EA]">1.5-minute individual oral presentation</strong> on a book you have read to the subject teacher. The book will be chosen by your English teacher from the <strong class="text-[#F5F0EA]">Reading Card</strong>.</p>
+
+            <!-- 1:30 Speaking Timer -->
+            <div class="p-4 rounded-xl bg-[#1C1816] border border-[#3D3530] flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-[14px] font-bold uppercase tracking-wider text-[#B5AAA0] block">1:30 Speaking Timer</span>
+                <span id="sec-d-speak-display" class="font-mono text-[38px] sm:text-[44px] leading-none font-extrabold text-[#D69A56]">01:30</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="sec-d-speak-toggle" type="button" class="px-4 py-2 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-[15px] font-extrabold shadow-sm transition">Start</button>
+                <button id="sec-d-speak-reset" type="button" class="px-3.5 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] border border-[#473E38] text-[#B5AAA0] text-[15px] font-semibold transition">Reset</button>
+              </div>
+            </div>
+
+            <!-- Book Report Outline Builder -->
+            <div class="bg-[#1C1816] rounded-xl border border-[#3D3530] p-3.5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-[#F5F0EA]">📚 Book Report Outline Builder</span>
+                <span class="text-[10px] font-semibold text-[#D69A56]">Auto-saved</span>
+              </div>
+              <input id="sec-d-title" type="text" placeholder="Book Title &amp; Author" class="w-full px-3 py-2 rounded-lg border border-[#3D3530] bg-[#24201D] text-xs font-semibold text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]" />
+              <textarea id="sec-d-chars" rows="2" placeholder="Main Characters &amp; Setting" class="w-full p-2.5 rounded-lg border border-[#3D3530] bg-[#24201D] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]"></textarea>
+              <textarea id="sec-d-plot" rows="2" placeholder="Key Plot / Story Summary" class="w-full p-2.5 rounded-lg border border-[#3D3530] bg-[#24201D] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]"></textarea>
+              <textarea id="sec-d-fav" rows="2" placeholder="Favourite Part &amp; Takeaway / Recommendation" class="w-full p-2.5 rounded-lg border border-[#3D3530] bg-[#24201D] text-xs text-[#F5F0EA] placeholder-[#8C8177] focus:outline-none focus:ring-2 focus:ring-[#D69A56]"></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 2: UNIT 3 TEXT 2 ("A dream comes true") SHADOWING STUDIO
+       ===================================================================== -->
+  <div id="view-studio" class="hidden flex-1 flex-col">
+    <!-- Studio Breadcrumb / Sub-header -->
+    <div class="bg-[#24201D] text-[#F5F0EA] border-b border-[#3D3530]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="studio-back-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] text-xs font-bold border border-[#473E38] transition">
+            <span>← Back to Exam Index</span>
+          </button>
+          <div class="text-xs sm:text-sm font-bold text-[#B5AAA0]">
+            <span class="hidden sm:inline">Section A • LE Edge Unit 3 Text 2 (P.60–61): </span>
+            <span class="text-[#D69A56] font-extrabold">A dream comes true</span>
+          </div>
+        </div>
+        <button id="toggle-all-images-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] text-xs font-semibold border border-[#473E38] transition">
+          <svg class="w-4 h-4 text-[#D69A56]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span id="toggle-all-images-label">Hide Captures</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         STICKY GLOBAL CONTROLS BAR (ALL 4 GROUPS STRICTLY ON ONE SINGLE LINE)
+         ===================================================================== -->
+    <div class="sticky top-0 z-30 bg-[#211D1A]/95 backdrop-blur-md border-b border-[#3D3530] shadow-md">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-2">
+        <!-- Row 1: Single Horizontal Line of All 4 Control Groups -->
+        <div class="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Group 1: Play All + Stop -->
+          <div class="flex flex-nowrap items-center gap-1.5 shrink-0">
+            <button id="global-play-btn" type="button" class="shrink-0 whitespace-nowrap min-h-[42px] inline-flex items-center gap-1.5 px-4 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-[15px] font-extrabold shadow-sm transition">
+              <svg id="global-play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="global-pause-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              <span id="global-play-label">Play All</span>
+            </button>
+            <button id="global-stop-btn" type="button" disabled class="shrink-0 min-h-[42px] w-[42px] inline-flex items-center justify-center rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] transition disabled:opacity-40" title="Stop playback" aria-label="Stop playback">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+            </button>
+          </div>
+
+          <!-- Group 2: Speed Pills -->
+          <div class="flex flex-nowrap items-center bg-[#191614] border border-[#3D3530] p-1 rounded-xl shrink-0 min-h-[42px]">
+            <button type="button" data-speed="0.7" class="speed-btn shrink-0 whitespace-nowrap px-3 h-8 rounded-lg text-[15px] font-bold text-[#B5AAA0] hover:text-[#F5F0EA] transition">0.7x</button>
+            <button type="button" data-speed="0.85" class="speed-btn shrink-0 whitespace-nowrap px-3 h-8 rounded-lg text-[15px] font-bold text-[#B5AAA0] hover:text-[#F5F0EA] transition">0.85x</button>
+            <button type="button" data-speed="1.0" class="speed-btn shrink-0 whitespace-nowrap px-3 h-8 rounded-lg text-[15px] font-extrabold bg-[#302A26] text-[#D69A56] shadow-sm transition">1.0x</button>
+            <button type="button" data-speed="1.15" class="speed-btn shrink-0 whitespace-nowrap px-3 h-8 rounded-lg text-[15px] font-bold text-[#B5AAA0] hover:text-[#F5F0EA] transition">1.15x</button>
+          </div>
+
+          <!-- Group 3: Normal vs Shadowing Repeat Toggle -->
+          <div class="flex flex-nowrap items-center bg-[#191614] border border-[#3D3530] p-1 rounded-xl shrink-0 min-h-[42px]">
+            <button id="mode-normal-btn" type="button" class="shrink-0 whitespace-nowrap px-3 h-8 rounded-lg text-[15px] font-extrabold bg-[#302A26] text-[#D69A56] shadow-sm transition">Normal</button>
+            <button id="mode-shadow-btn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 h-8 rounded-lg text-[15px] font-bold text-[#B5AAA0] hover:text-[#F5F0EA] transition">
+              <span>Shadowing</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#D69A56]/20 text-[#D69A56] text-[13px] font-extrabold">Repeat</span>
+            </button>
+          </div>
+
+          <!-- Group 4: Fine-Tune Timestamps Button -->
+          <button id="open-finetune-btn" type="button" class="shrink-0 whitespace-nowrap min-h-[42px] inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#D69A56] border border-[#D69A56]/40 text-[15px] font-bold transition">
+            <span>⏱️</span>
+            <span>Fine-Tune Timestamps (MM:SS)</span>
+          </button>
+        </div>
+
+        <!-- Slim Sub-Bar: Shadowing Pause Duration Selector (Shown Only When Shadowing Mode is Active) -->
+        <div id="pause-config-wrap" class="hidden flex-nowrap items-center justify-between gap-2 bg-[#1C1816] border border-[#473E38] rounded-xl px-3 py-1.5 text-xs">
+          <span class="font-semibold text-[#D69A56] whitespace-nowrap">Shadowing Repeat Pause:</span>
+          <div class="flex flex-nowrap items-center gap-1 shrink-0">
+            <button type="button" data-pause="2" class="pause-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg font-semibold bg-[#24201D] text-[#B5AAA0] hover:text-[#F5F0EA] border border-[#3D3530] transition">2s</button>
+            <button type="button" data-pause="4" class="pause-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg font-semibold bg-[#24201D] text-[#B5AAA0] hover:text-[#F5F0EA] border border-[#3D3530] transition">4s</button>
+            <button type="button" data-pause="auto" class="pause-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg font-bold bg-[#D69A56]/20 text-[#D69A56] ring-1 ring-[#D69A56]/50 transition">Auto</button>
+          </div>
+        </div>
+
+        <!-- Row 2: Live Shadowing Countdown Bar -->
+        <div id="shadow-countdown-wrap" class="hidden items-center gap-3 bg-[#D69A56]/15 border border-[#D69A56]/50 rounded-xl px-3.5 py-2 shadow-inner">
+          <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F5F0EA] whitespace-nowrap">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#D69A56] animate-ping"></span>
+            <span>Your Turn — Repeat Now!</span>
+          </span>
+          <div class="flex-1 h-2.5 bg-[#302A26] rounded-full overflow-hidden">
+            <div id="shadow-countdown-bar" class="h-full bg-[#D69A56] rounded-full transition-all duration-75" style="width: 100%"></div>
+          </div>
+          <span id="shadow-countdown-sec" class="text-xs font-mono font-bold text-[#D69A56] w-10 text-right">3.0s</span>
+        </div>
+
+        <!-- Row 3: Interactive Full-Audio Waveform Progress Bar with Warm Paragraph Markers -->
+        <div id="waveform-bar-wrap" class="hidden flex-col gap-1 pt-1.5 border-t border-[#3D3530]">
+          <div class="flex items-center justify-between text-[11px] font-medium text-[#B5AAA0]">
+            <span id="waveform-segment-label" class="truncate text-[#D69A56] font-semibold">Full Passage (00:00.0 – 02:51.5)</span>
+            <span class="font-mono font-bold text-[#F5F0EA] shrink-0"><span id="time-current">00:00.0</span> / <span id="time-total">00:00.0</span></span>
+          </div>
+          <div id="waveform-container" class="relative w-full h-12 bg-[#191614] rounded-xl border border-[#3D3530] overflow-hidden cursor-pointer select-none">
+            <canvas id="waveform-canvas" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         STUDIO MAIN CONTENT
+         ===================================================================== -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col gap-5">
+
+      <!-- 1. TOP AUDIO LOADER BANNER -->
+      <section id="audio-loader-banner" class="bg-[#24201D] rounded-2xl border-2 border-dashed border-[#D69A56]/50 shadow-sm p-6 sm:p-8 text-center transition-all">
+        <div class="max-w-lg mx-auto flex flex-col items-center gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-[#302A26] border border-[#473E38] flex items-center justify-center text-[#D69A56]">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[#F5F0EA]">Load Your British English Passage Audio</h2>
+            <p class="text-xs sm:text-sm text-[#B5AAA0] mt-1">Drag and drop <code class="px-1.5 py-0.5 rounded bg-[#1C1816] text-[#D69A56] font-mono text-xs">Edge_2E_HF_1AU3_Reading2.mp3</code> (or any MP3/WAV/M4A) here. Saved automatically in IndexedDB.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-sm font-extrabold shadow-sm cursor-pointer transition mt-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span>Load Passage Audio (.mp3, .wav, .m4a, .ogg)</span>
+            <input id="audio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="hidden" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Compact Loaded Audio Bar -->
+      <section id="audio-loaded-bar" class="hidden bg-[#24201D] rounded-2xl border border-[#3D3530] shadow-sm px-4 py-3 flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-950/60 border border-emerald-700/50 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="loaded-audio-name" class="text-xs sm:text-sm font-bold text-[#F5F0EA] truncate">audio.mp3</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 text-[10px] font-bold uppercase shrink-0">Saved in IndexedDB</span>
+            </div>
+            <p id="loaded-audio-meta" class="text-[11px] text-[#B5AAA0]">Ready for shadowing</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-semibold cursor-pointer transition">
+            <span>Change Audio</span>
+            <input id="audio-change-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="hidden" />
+          </label>
+          <button id="audio-remove-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 text-xs font-semibold transition">
+            <span>Remove</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. COLLAPSIBLE UPLOAD ORIGINAL TEXTBOOK PAGES (PAGE 60 & 61) -->
+      <details class="bg-[#24201D] rounded-2xl border border-[#3D3530] shadow-sm overflow-hidden group">
+        <summary class="px-4 sm:px-5 py-3.5 flex items-center justify-between cursor-pointer select-none list-none hover:bg-[#282320] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[#302A26] border border-[#473E38] flex items-center justify-center text-[#D69A56] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <span class="text-xs sm:text-sm font-bold text-[#F5F0EA]">Upload Original Textbook Pages (Page 60 &amp; Page 61)</span>
+              <span class="hidden sm:inline text-xs text-[#8C8177] ml-2">Optional — auto-crops real textbook photos into each paragraph card</span>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#8C8177] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-[#3D3530] flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-[#B5AAA0]">Built-in high-DPI textbook scan captures are displayed by default. Upload Page 60 (Paras 1–4) or Page 61 (Paras 5–7) to replace them.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-semibold cursor-pointer transition">
+              <span id="p60-status">Page 60 (Paras 1–4)</span>
+              <input id="upload-p60" type="file" accept="image/*" class="hidden" />
+            </label>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-semibold cursor-pointer transition">
+              <span id="p61-status">Page 61 (Paras 5–7)</span>
+              <input id="upload-p61" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="reset-captures-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#D69A56] text-xs font-semibold transition">Reset to Built-in</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. PASSAGE TITLE CARD -->
+      <section id="title-card" class="bg-[#24201D] rounded-2xl border border-[#3D3530] shadow-sm px-5 py-4 flex flex-wrap items-center justify-between gap-3 transition-all">
+        <div class="flex items-center gap-3">
+          <span class="w-1.5 h-8 rounded-full bg-[#D69A56]"></span>
+          <button id="title-play-trigger" type="button" class="text-left group">
+            <h2 id="sent-0-0" class="sentence-span text-xl sm:text-2xl font-extrabold text-[#F5F0EA] tracking-tight group-hover:text-[#D69A56] transition">A dream comes true</h2>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="title-time-badge" class="text-xs font-mono font-semibold text-[#B5AAA0] bg-[#1C1816] border border-[#3D3530] px-2.5 py-1 rounded-full">00:00.0 – 00:03.2</span>
+          <span class="text-xs font-semibold text-[#D69A56] bg-[#D69A56]/15 border border-[#D69A56]/40 px-2.5 py-1 rounded-full">Click amber words for Cambridge Dictionary</span>
+        </div>
+      </section>
+
+      <!-- 4. PARAGRAPH CARDS CONTAINER (Paragraphs 1–7) -->
+      <div id="paragraphs-container" class="flex flex-col gap-5"></div>
+
+    </main>
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-[#3D3530] bg-[#211D1A] mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8C8177]">
+      <span>British English Oral Exam &amp; Shadowing Studio — "A dream comes true"</span>
+      <span>Click any sentence to play • Click highlighted words for Cambridge Dictionary &amp; Flashcards</span>
+    </div>
+  </footer>
+
+  <!-- Hidden HTML5 Audio Element -->
+  <audio id="main-audio" preload="auto"></audio>
+
+  <script>
+    /*************************************************************************
+     * 1. DEFAULT PASSAGE, EXACT TIMESTAMPS & 30 CAMBRIDGE VOCABULARY ITEMS
+     *************************************************************************/
+    const DEFAULT_TITLE = {
+      id: 0,
+      text: "A dream comes true",
+      start: 0.0,
+      end: 3.2
+    };
+
+    const DEFAULT_PASSAGE = [
+      {
+        id: 1,
+        page: 60,
+        color: '#D69A56',
+        text: "Edgar Cheung Ka-long's historic victory in fencing at the 2020 Tokyo Olympic Games didn't just earn him a gold medal — it also rocketed him to athletic stardom! Since taking up the sport at around the age of ten, he dreamt of becoming a world champion. It seemed like an impossible dream, but with fifteen years of hard work, it finally came true.",
+        sentences: [
+          { text: "Edgar Cheung Ka-long's historic victory in fencing at the 2020 Tokyo Olympic Games didn't just earn him a gold medal — it also rocketed him to athletic stardom!", start: 3.2, end: 15.8 },
+          { text: "Since taking up the sport at around the age of ten, he dreamt of becoming a world champion.", start: 15.8, end: 23.3 },
+          { text: "It seemed like an impossible dream, but with fifteen years of hard work, it finally came true.", start: 23.3, end: 30.8 }
+        ],
+        lineNumbers: { 4: 5 },
+        crop: { x: 0.43, y: 0.31, w: 0.57, h: 0.145 }
+      },
+      {
+        id: 2,
+        page: 60,
+        color: '#B86B4B',
+        text: "Cheung inherited his love of sport from his parents, who were top basketball players in Hong Kong in the 1980s. When Cheung was in primary school, basketball practices were suspended during the summer holidays, so he tried fencing. After placing third in an inter-school competition, he decided to continue training. Who would have imagined that a summer pastime would turn out to be a major life achievement?",
+        sentences: [
+          { text: "Cheung inherited his love of sport from his parents, who were top basketball players in Hong Kong in the 1980s.", start: 31.5, end: 40.2 },
+          { text: "When Cheung was in primary school, basketball practices were suspended during the summer holidays, so he tried fencing.", start: 40.2, end: 48.5 },
+          { text: "After placing third in an inter-school competition, he decided to continue training.", start: 48.5, end: 54.2 },
+          { text: "Who would have imagined that a summer pastime would turn out to be a major life achievement?", start: 54.2, end: 61.2 }
+        ],
+        lineNumbers: { 3: 10 },
+        crop: { x: 0.26, y: 0.445, w: 0.74, h: 0.145 }
+      },
+      {
+        id: 3,
+        page: 60,
+        color: '#C78A4E',
+        text: "When Cheung was in Secondary 4, he made up his mind to become a full-time athlete. However, his mother insisted that he had to produce results within two years — if not, he had to go back to school. He gave his all, day after day, to achieve his fencing goals, which led to more medals and titles. This also proved to his parents that he could do it.",
+        sentences: [
+          { text: "When Cheung was in Secondary 4, he made up his mind to become a full-time athlete.", start: 62.0, end: 68.5 },
+          { text: "However, his mother insisted that he had to produce results within two years — if not, he had to go back to school.", start: 68.5, end: 78.2 },
+          { text: "He gave his all, day after day, to achieve his fencing goals, which led to more medals and titles.", start: 78.2, end: 86.0 },
+          { text: "This also proved to his parents that he could do it.", start: 86.0, end: 90.5 }
+        ],
+        lineNumbers: { 2: 15 },
+        crop: { x: 0.08, y: 0.585, w: 0.91, h: 0.105 }
+      },
+      {
+        id: 4,
+        page: 60,
+        color: '#A97455',
+        text: "Like most athletes, the left-handed fencer has had ups and downs in his career. Cheung's world ranking dropped from 5th to 19th before the Tokyo Olympics. Fortunately, with the guidance and support of his coach, he managed to regain his confidence.",
+        sentences: [
+          { text: "Like most athletes, the left-handed fencer has had ups and downs in his career.", start: 91.2, end: 97.5 },
+          { text: "Cheung's world ranking dropped from 5th to 19th before the Tokyo Olympics.", start: 97.5, end: 103.5 },
+          { text: "Fortunately, with the guidance and support of his coach, he managed to regain his confidence.", start: 103.5, end: 110.5 }
+        ],
+        lineNumbers: {},
+        crop: { x: 0.09, y: 0.685, w: 0.91, h: 0.08 }
+      },
+      {
+        id: 5,
+        page: 61,
+        color: '#C87856',
+        text: "In the Olympic final, huge crowds of supporters gathered to watch the nail-biting match. In the picture on the right, his supporters are watching it live on an enormous screen in a shopping centre. Everyone marvelled at how Cheung fought back from trailing to eventually winning the gold medal. Just like that, he became a household name in Hong Kong.",
+        sentences: [
+          { text: "In the Olympic final, huge crowds of supporters gathered to watch the nail-biting match.", start: 111.2, end: 117.5 },
+          { text: "In the picture on the right, his supporters are watching it live on an enormous screen in a shopping centre.", start: 117.5, end: 125.8 },
+          { text: "Everyone marvelled at how Cheung fought back from trailing to eventually winning the gold medal.", start: 125.8, end: 132.5 },
+          { text: "Just like that, he became a household name in Hong Kong.", start: 132.5, end: 137.2 }
+        ],
+        lineNumbers: { 0: 20, 4: 25 },
+        crop: { x: 0.01, y: 0.105, w: 0.53, h: 0.16 }
+      },
+      {
+        id: 6,
+        page: 61,
+        color: '#9F8262',
+        text: "Cheung's success is a result of his intense training regime, which includes six hours of training a day, six days a week. He is known for his graceful footwork and lightning-fast reflexes, which allow him to outmanoeuvre his opponents and strike with precision.",
+        sentences: [
+          { text: "Cheung's success is a result of his intense training regime, which includes six hours of training a day, six days a week.", start: 138.0, end: 147.5 },
+          { text: "He is known for his graceful footwork and lightning-fast reflexes, which allow him to outmanoeuvre his opponents and strike with precision.", start: 147.5, end: 157.2 }
+        ],
+        lineNumbers: { 2: 30 },
+        crop: { x: 0.01, y: 0.265, w: 0.53, h: 0.12 }
+      },
+      {
+        id: 7,
+        page: 61,
+        color: '#E3A864',
+        text: "'It has always been my dream to win an Olympic gold medal,' Cheung said. 'If you work hard and don't give up, becoming an Olympic champion is not just a dream.'",
+        sentences: [
+          { text: "'It has always been my dream to win an Olympic gold medal,' Cheung said.", start: 158.0, end: 164.2 },
+          { text: "'If you work hard and don't give up, becoming an Olympic champion is not just a dream.'", start: 164.2, end: 171.5 }
+        ],
+        lineNumbers: {},
+        crop: { x: 0.01, y: 0.385, w: 0.53, h: 0.085 }
+      }
+    ];
+
+    const VOCAB_BANK = [
+      { word: "historic", slug: "historic", pos: "adj", cefr: "B2", ipa: "/hɪˈstɒr.ɪk/", zh: "歷史性的；歷史上著名的", en: "Important or likely to be important in history.", example: "Edgar Cheung's historic victory inspired young athletes across Hong Kong." },
+      { word: "victory", slug: "victory", pos: "n", cefr: "B1", ipa: "/ˈvɪk.tər.i/", zh: "勝利；成功", en: "An occasion when you win a game, competition, election, war, etc.", example: "The team celebrated their hard-earned victory in the final." },
+      { word: "rocketed", slug: "rocket", pos: "v", cefr: "C1", ipa: "/ˈrɒk.ɪt/", zh: "迅速竄紅；急劇上升", en: "To rise or increase extremely quickly to a very high level.", example: "Winning the gold medal rocketed him to athletic stardom overnight." },
+      { word: "stardom", slug: "stardom", pos: "n", cefr: "C1", ipa: "/ˈstɑː.dəm/", zh: "明星地位；成名", en: "The state of being very famous, especially as an entertainer or sports star.", example: "Despite his sudden stardom, he remained humble and focused." },
+      { word: "world champion", slug: "world-champion", pos: "n", cefr: "B1", ipa: "/ˌwɜːld ˈtʃæm.pi.ən/", zh: "世界冠軍", en: "A person or team that has won the highest international competition in a sport.", example: "Since childhood, he had dreamt of becoming a world champion." },
+      { word: "inherited", slug: "inherit", pos: "v", cefr: "B2", ipa: "/ɪnˈher.ɪt/", zh: "遺傳；繼承", en: "To be born with the same physical or mental characteristics as one of your parents or grandparents.", example: "She inherited her musical talent from her mother." },
+      { word: "suspended", slug: "suspend", pos: "v", cefr: "B2", ipa: "/səˈspend/", zh: "暫停；中止", en: "To stop something from being active, either temporarily or permanently.", example: "Outdoor sports practices were suspended during the typhoon." },
+      { word: "inter-school", slug: "inter-school", pos: "adj", cefr: "B1", ipa: "/ˌɪn.təˈskuːl/", zh: "校際的", en: "Happening or taking place between different schools.", example: "He won his first medal in an inter-school fencing competition." },
+      { word: "pastime", slug: "pastime", pos: "n", cefr: "C1", ipa: "/ˈpɑːs.taɪm/", zh: "消遣；娛樂活動", en: "An activity that is done for enjoyment in your free time.", example: "What began as a summer pastime soon became his lifelong passion." },
+      { word: "achievement", slug: "achievement", pos: "n", cefr: "B1", ipa: "/əˈtʃiːv.mənt/", zh: "成就；功績", en: "Something very good and difficult that you have succeeded in doing.", example: "Winning an Olympic gold medal is a remarkable life achievement." },
+      { word: "made up his mind", slug: "make-up-your-mind", pos: "idiom", cefr: "B1", ipa: "/meɪd ʌp hɪz maɪnd/", zh: "下定決心", en: "To decide firmly to do something.", example: "He made up his mind to train as a full-time athlete in Secondary 4." },
+      { word: "full-time", slug: "full-time", pos: "adj", cefr: "B1", ipa: "/ˌfʊlˈtaɪm/", zh: "全職的", en: "Done for the whole of a working week rather than just part of it.", example: "Becoming a full-time athlete requires tremendous dedication." },
+      { word: "insisted", slug: "insist", pos: "v", cefr: "B2", ipa: "/ɪnˈsɪst/", zh: "堅持要求；堅稱", en: "To say firmly or demand forcefully that something must happen.", example: "His mother insisted that he had to produce results within two years." },
+      { word: "gave his all", slug: "give-it-your-all", pos: "idiom", cefr: "B2", ipa: "/ɡeɪv hɪz ɔːl/", zh: "全力以赴", en: "To make the greatest possible effort to achieve something.", example: "He gave his all in every single training session." },
+      { word: "ups and downs", slug: "ups-and-downs", pos: "idiom", cefr: "B2", ipa: "/ˌʌps ən ˈdaʊnz/", zh: "起起落落；盛衰", en: "A mixture of good and bad things that happen in life or a career.", example: "Every professional athlete experiences ups and downs in their career." },
+      { word: "world ranking", slug: "ranking", pos: "n", cefr: "B2", ipa: "/ˌwɜːld ˈræŋ.kɪŋ/", zh: "世界排名", en: "A position on an official international list showing how good a player or team is.", example: "His world ranking climbed back to number one after the Olympics." },
+      { word: "fortunately", slug: "fortunately", pos: "adv", cefr: "B1", ipa: "/ˈfɔː.tʃən.ət.li/", zh: "幸運地", en: "Happening because of good luck.", example: "Fortunately, he recovered from the setback with his coach's help." },
+      { word: "guidance", slug: "guidance", pos: "n", cefr: "B2", ipa: "/ˈɡaɪ.dəns/", zh: "指導；引導", en: "Help and advice about how to do something or deal with a problem.", example: "Under the guidance of his coach, he improved his technique rapidly." },
+      { word: "regain", slug: "regain", pos: "v", cefr: "C1", ipa: "/rɪˈɡeɪn/", zh: "重拾；重新獲得", en: "To take or get possession of something again after losing it.", example: "A string of strong performances helped him regain his confidence." },
+      { word: "nail-biting", slug: "nail-biting", pos: "adj", cefr: "C1", ipa: "/ˈneɪlˌbaɪ.tɪŋ/", zh: "扣人心弦的；令人緊張的", en: "Causing great excitement and anxiety because you do not know what will happen.", example: "Supporters watched the nail-biting final on a giant screen." },
+      { word: "enormous", slug: "enormous", pos: "adj", cefr: "B1", ipa: "/ɪˈnɔː.məs/", zh: "巨大的；龐大的", en: "Extremely large in size or amount.", example: "Crowds gathered in front of an enormous screen in the shopping centre." },
+      { word: "marvelled", slug: "marvel", pos: "v", cefr: "C1", ipa: "/ˈmɑː.vəl/", zh: "驚嘆；感到驚奇", en: "To show or experience great surprise or admiration.", example: "Spectators marvelled at his calmness under intense pressure." },
+      { word: "trailing", slug: "trail", pos: "v", cefr: "C1", ipa: "/ˈtreɪ.lɪŋ/", zh: "落後", en: "To have a lower score than your opponent in a game or competition.", example: "Even when trailing by several points, he refused to give up." },
+      { word: "household name", slug: "household-name", pos: "n", cefr: "C1", ipa: "/ˌhaʊs.həʊld ˈneɪm/", zh: "家喻戶曉的人物", en: "A famous person or thing that almost everyone knows.", example: "After Tokyo 2020, Edgar Cheung became a household name in Hong Kong." },
+      { word: "intense", slug: "intense", pos: "adj", cefr: "B2", ipa: "/ɪnˈtens/", zh: "高強度的；劇烈的", en: "Extreme and forceful, or very strong in degree.", example: "His success came from years of intense daily training." },
+      { word: "regime", slug: "regime", pos: "n", cefr: "C1", ipa: "/reɪˈʒiːm/", zh: "訓練制度；養生法", en: "A particular way of operating or organizing a system, especially a strict exercise or diet plan.", example: "He follows a strict training regime six days a week." },
+      { word: "graceful", slug: "graceful", pos: "adj", cefr: "B2", ipa: "/ˈɡreɪs.fəl/", zh: "優雅的；優美的", en: "Moving in a smooth, relaxed, attractive way.", example: "Fencing requires both graceful footwork and explosive speed." },
+      { word: "reflexes", slug: "reflex", pos: "n", cefr: "C1", ipa: "/ˈriː.flek.sɪz/", zh: "反應能力；反射動作", en: "The ability to react very quickly without having to think.", example: "Lightning-fast reflexes allow top fencers to parry sudden attacks." },
+      { word: "outmanoeuvre", slug: "outmanoeuvre", pos: "v", cefr: "C2", ipa: "/ˌaʊt.məˈnuː.vər/", zh: "以智取勝；以靈活戰術擊敗", en: "To use clever tactics or skilful movement to gain an advantage over an opponent.", example: "He used clever feints to outmanoeuvre his opponents on the piste." },
+      { word: "precision", slug: "precision", pos: "n", cefr: "C1", ipa: "/prɪˈsɪʒ.ən/", zh: "精準；準確性", en: "The quality of being exact and accurate.", example: "Every lunge was executed with remarkable speed and precision." }
+    ];
+
+    const TIMESTAMPS_STORAGE_KEY = 'shadowing_exact_ts_v2';
+    const FLASHCARDS_STORAGE_KEY = 'shadowing_flashcards_v1';
+    const IDB_NAME = 'ShadowingAudioDB';
+    const IDB_STORE = 'audioFiles';
+    const IDB_KEY = 'passageAudio';
+
+    /*************************************************************************
+     * 2. APPLICATION STATE
+     *************************************************************************/
+    const state = {
+      titleData: JSON.parse(JSON.stringify(DEFAULT_TITLE)),
+      passage: JSON.parse(JSON.stringify(DEFAULT_PASSAGE)),
+
+      audioLoaded: false,
+      audioUrl: null,
+      audioFileName: '',
+      audioDuration: 0,
+      audioBuffer: null,
+      waveformPeaks: [],
+
+      speed: 1.0,
+      shadowingMode: false,
+      pauseSetting: 'auto',
+      showAllImages: true,
+      hasCustomUploads: { 60: false, 61: false },
+      captureImages: {},
+
+      isPlaying: false,
+      isPaused: false,
+      isInShadowPause: false,
+      playScope: null,
+      activeParaId: null,
+      activeSentenceIdx: null,
+      loopParaId: null,
+      segmentStart: 0,
+      segmentEnd: 171.5,
+      rafId: null,
+      countdownTimer: null,
+      countdownRemainingMs: 0,
+      countdownTotalMs: 0,
+
+      tapSyncActive: false,
+      tapSyncIndex: 0,
+
+      mediaRecorder: null,
+      recordingParaId: null,
+      recordingChunks: [],
+      recordingTimer: null,
+      recordingSeconds: 0,
+      recordings: {},
+      aiFeedback: {},
+
+      currentVocabItem: null,
+      flashcards: [],
+      fcFilter: 'all',
+      fcIndex: 0,
+      fcFlipped: false
+    };
+
+    const audioEl = document.getElementById('main-audio');
+
+    /*************************************************************************
+     * 3. EXACT MM:SS.d FORMATTING & HELPERS
+     *************************************************************************/
+    function formatMMSSd(sec) {
+      if (!Number.isFinite(sec) || sec < 0) sec = 0;
+      const totalTenths = Math.round(sec * 10);
+      const tenths = totalTenths % 10;
+      const totalSec = Math.floor(totalTenths / 10);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
+    }
+
+    function parseMMSSd(str) {
+      if (typeof str === 'number') return Math.max(0, Math.round(str * 10) / 10);
+      const clean = String(str || '').trim();
+      if (!clean) return 0;
+      if (clean.includes(':')) {
+        const parts = clean.split(':');
+        const m = parseInt(parts[0], 10) || 0;
+        const s = parseFloat(parts[1]) || 0;
+        return Math.max(0, Math.round((m * 60 + s) * 10) / 10);
+      }
+      const num = parseFloat(clean);
+      return Number.isFinite(num) ? Math.max(0, Math.round(num * 10) / 10) : 0;
+    }
+
+    function round1(num) {
+      return Math.round(num * 10) / 10;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-[#302A26] text-[#F5F0EA] border-[#473E38]',
+        success: 'bg-emerald-950 text-emerald-200 border-emerald-700/60',
+        warning: 'bg-[#3B2E1E] text-[#E3A864] border-[#D69A56]/60',
+        error: 'bg-rose-950 text-rose-200 border-rose-700/60'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function getAllSentencesFlat() {
+      const list = [{
+        paraId: 0,
+        sentenceIdx: 0,
+        label: 'Title',
+        ref: state.titleData,
+        text: state.titleData.text,
+        start: state.titleData.start,
+        end: state.titleData.end
+      }];
+      state.passage.forEach((p) => {
+        p.sentences.forEach((s, idx) => {
+          list.push({
+            paraId: p.id,
+            sentenceIdx: idx,
+            label: `P${p.id} · S${idx + 1}`,
+            ref: s,
+            text: s.text,
+            start: s.start,
+            end: s.end
+          });
+        });
+      });
+      return list;
+    }
+
+    function getParagraphBounds(paraId) {
+      if (paraId === 0) return { start: state.titleData.start, end: state.titleData.end };
+      const p = state.passage.find((x) => x.id === paraId);
+      if (!p || !p.sentences.length) return { start: 0, end: 0 };
+      return { start: p.sentences[0].start, end: p.sentences[p.sentences.length - 1].end };
+    }
+
+    function getPassageEndTime() {
+      const lastPara = state.passage[state.passage.length - 1];
+      return lastPara.sentences[lastPara.sentences.length - 1].end;
+    }
+
+    /*************************************************************************
+     * 4. INDEXEDDB PERSISTENCE FOR REAL AUDIO FILE
+     *************************************************************************/
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveAudioToDB(file) {
+      try {
+        const db = await openAudioDB();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put({ file, name: file.name, type: file.type, savedAt: Date.now() }, IDB_KEY);
+      } catch (err) {
+        console.warn('IndexedDB save failed:', err);
+      }
+    }
+
+    async function loadAudioFromDB() {
+      try {
+        const db = await openAudioDB();
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        return new Promise((resolve, reject) => {
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function removeAudioFromDB() {
+      try {
+        const db = await openAudioDB();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(IDB_KEY);
+      } catch (err) {
+        console.warn('IndexedDB delete failed:', err);
+      }
+    }
+
+    /*************************************************************************
+     * 5. LOAD AUDIO, WARM WAVEFORM WITH PARAGRAPH MARKERS & SILENCE SNAP
+     *************************************************************************/
+    async function loadAudioFile(file, persist = true) {
+      if (!file) return;
+      stopPlayback();
+      if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
+
+      const url = URL.createObjectURL(file);
+      state.audioUrl = url;
+      state.audioFileName = file.name || 'British_Passage_Audio.mp3';
+      audioEl.src = url;
+      applyPlaybackSpeed();
+
+      document.getElementById('audio-loader-banner').classList.add('hidden');
+      const loadedBar = document.getElementById('audio-loaded-bar');
+      loadedBar.classList.remove('hidden');
+      loadedBar.classList.add('flex');
+      document.getElementById('loaded-audio-name').textContent = state.audioFileName;
+      document.getElementById('loaded-audio-meta').textContent = 'Decoding waveform…';
+
+      const wfWrap = document.getElementById('waveform-bar-wrap');
+      wfWrap.classList.remove('hidden');
+      wfWrap.classList.add('flex');
+
+      audioEl.onloadedmetadata = () => {
+        state.audioLoaded = true;
+        state.audioDuration = audioEl.duration || getPassageEndTime();
+        state.segmentStart = 0;
+        state.segmentEnd = Math.min(getPassageEndTime(), state.audioDuration);
+        document.getElementById('loaded-audio-meta').textContent = `Total Duration: ${formatMMSSd(state.audioDuration)} • Passage stops at ${formatMMSSd(getPassageEndTime())}`;
+        document.getElementById('time-total').textContent = formatMMSSd(state.audioDuration);
+        document.getElementById('waveform-segment-label').textContent = `Full Passage (${formatMMSSd(0)} – ${formatMMSSd(getPassageEndTime())})`;
+        drawWaveform();
+      };
+
+      if (persist) {
+        await saveAudioToDB(file);
+        showToast('Audio loaded and saved in IndexedDB!', 'success');
+      }
+
+      try {
+        const arrayBuf = await file.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          state.audioBuffer = await ctx.decodeAudioData(arrayBuf);
+          extractWaveformPeaks(state.audioBuffer, 300);
+          drawWaveform();
+          ctx.close();
+        }
+      } catch (err) {
+        console.warn('Web Audio decode skipped:', err);
+      }
+    }
+
+    function extractWaveformPeaks(buffer, numBars) {
+      const data = buffer.getChannelData(0);
+      const step = Math.max(1, Math.floor(data.length / numBars));
+      const peaks = [];
+      for (let i = 0; i < numBars; i++) {
+        let max = 0;
+        const start = i * step;
+        const end = Math.min(start + step, data.length);
+        for (let j = start; j < end; j += 8) {
+          const val = Math.abs(data[j]);
+          if (val > max) max = val;
+        }
+        peaks.push(max);
+      }
+      state.waveformPeaks = peaks;
+    }
+
+    function drawWaveform() {
+      const canvas = document.getElementById('waveform-canvas');
+      const container = document.getElementById('waveform-container');
+      if (!canvas || !container || container.clientWidth === 0) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const totalDur = Math.max(1, state.audioDuration || getPassageEndTime());
+      const cur = audioEl.currentTime || 0;
+      const progress = Math.max(0, Math.min(1, cur / totalDur));
+
+      // Warm paragraph boundary bands
+      state.passage.forEach((p) => {
+        const b = getParagraphBounds(p.id);
+        const x1 = (b.start / totalDur) * w;
+        const x2 = Math.min(w, (b.end / totalDur) * w);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.14;
+        ctx.fillRect(x1, 0, Math.max(2, x2 - x1), h);
+        ctx.globalAlpha = 0.9;
+        ctx.fillRect(x1, 0, Math.max(2, x2 - x1), 3);
+        ctx.font = '700 9px Inter, sans-serif';
+        ctx.fillText(`P${p.id}`, x1 + 3, 12);
+        ctx.globalAlpha = 1;
+      });
+
+      // Waveform bars
+      const isBright = document.documentElement.getAttribute('data-theme') === 'bright';
+      const peaks = state.waveformPeaks;
+      const barCount = Math.min(160, Math.floor(w / 4));
+      const barW = w / barCount;
+
+      for (let i = 0; i < barCount; i++) {
+        const barRatio = i / barCount;
+        let amp = 0.25;
+        if (peaks.length) {
+          const peakIdx = Math.min(peaks.length - 1, Math.floor(barRatio * peaks.length));
+          amp = Math.max(0.12, peaks[peakIdx]);
+        }
+        const barH = amp * (h * 0.65);
+        const x = i * barW;
+        const y = (h - barH) / 2 + 4;
+
+        ctx.fillStyle = barRatio <= progress
+          ? (isBright ? '#B87333' : '#D69A56')
+          : (isBright ? '#D6CEC4' : '#473E38');
+        ctx.beginPath();
+        ctx.roundRect(x + 1, y, Math.max(1.5, barW - 2), barH, 2);
+        ctx.fill();
+      }
+
+      // Playhead
+      const px = progress * w;
+      ctx.fillStyle = isBright ? '#221D1A' : '#F5F0EA';
+      ctx.fillRect(px - 1, 0, 2, h);
+    }
+
+    async function removeLoadedAudio() {
+      stopPlayback();
+      if (state.audioUrl) {
+        URL.revokeObjectURL(state.audioUrl);
+        state.audioUrl = null;
+      }
+      audioEl.removeAttribute('src');
+      audioEl.load();
+      state.audioLoaded = false;
+      state.audioBuffer = null;
+      state.waveformPeaks = [];
+      state.audioDuration = 0;
+      await removeAudioFromDB();
+
+      document.getElementById('audio-loaded-bar').classList.add('hidden');
+      document.getElementById('audio-loaded-bar').classList.remove('flex');
+      document.getElementById('waveform-bar-wrap').classList.add('hidden');
+      document.getElementById('waveform-bar-wrap').classList.remove('flex');
+      document.getElementById('audio-loader-banner').classList.remove('hidden');
+      document.getElementById('audio-file-input').value = '';
+      document.getElementById('audio-change-input').value = '';
+      showToast('Removed audio from browser storage.', 'info');
+    }
+
+    /*************************************************************************
+     * 6. TIMESTAMP PERSISTENCE, FINE-TUNER MODAL, TAP-TO-SYNC & SILENCE SNAP
+     *************************************************************************/
+    function loadSavedTimestamps() {
+      try {
+        const raw = localStorage.getItem(TIMESTAMPS_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.title) {
+          state.titleData.start = parsed.title.start;
+          state.titleData.end = parsed.title.end;
+        }
+        if (Array.isArray(parsed.paragraphs)) {
+          parsed.paragraphs.forEach((pSaved, pIdx) => {
+            if (state.passage[pIdx] && Array.isArray(pSaved)) {
+              pSaved.forEach((sSaved, sIdx) => {
+                if (state.passage[pIdx].sentences[sIdx]) {
+                  state.passage[pIdx].sentences[sIdx].start = sSaved.start;
+                  state.passage[pIdx].sentences[sIdx].end = sSaved.end;
+                }
+              });
+            }
+          });
+        }
+      } catch (e) {
+        console.warn('Could not load saved timestamps:', e);
+      }
+    }
+
+    function saveTimestampsToLocal() {
+      const payload = {
+        title: { start: state.titleData.start, end: state.titleData.end },
+        paragraphs: state.passage.map((p) => p.sentences.map((s) => ({ start: s.start, end: s.end })))
+      };
+      localStorage.setItem(TIMESTAMPS_STORAGE_KEY, JSON.stringify(payload));
+      refreshTimeBadges();
+      drawWaveform();
+    }
+
+    function resetTimestampsToDefault() {
+      state.titleData = JSON.parse(JSON.stringify(DEFAULT_TITLE));
+      state.passage = JSON.parse(JSON.stringify(DEFAULT_PASSAGE));
+      localStorage.removeItem(TIMESTAMPS_STORAGE_KEY);
+      refreshTimeBadges();
+      renderFineTunerRows();
+      drawWaveform();
+      showToast('Timestamps reset to default MM:SS.d alignment.', 'info');
+    }
+
+    function exportTimestampsJSON() {
+      const payload = {
+        passage: "A dream comes true",
+        title: { start: state.titleData.start, end: state.titleData.end },
+        paragraphs: state.passage.map((p) => p.sentences.map((s) => ({ start: s.start, end: s.end })))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'a_dream_comes_true_timestamps.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported timestamps JSON!', 'success');
+    }
+
+    function importTimestampsJSON(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.title) {
+            state.titleData.start = round1(parsed.title.start);
+            state.titleData.end = round1(parsed.title.end);
+          }
+          if (Array.isArray(parsed.paragraphs)) {
+            parsed.paragraphs.forEach((pSaved, pIdx) => {
+              if (state.passage[pIdx] && Array.isArray(pSaved)) {
+                pSaved.forEach((sSaved, sIdx) => {
+                  if (state.passage[pIdx].sentences[sIdx]) {
+                    state.passage[pIdx].sentences[sIdx].start = round1(sSaved.start);
+                    state.passage[pIdx].sentences[sIdx].end = round1(sSaved.end);
+                  }
+                });
+              }
+            });
+          }
+          saveTimestampsToLocal();
+          renderFineTunerRows();
+          showToast('Imported timestamps JSON successfully!', 'success');
+        } catch (err) {
+          showToast('Invalid JSON file format.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function findNearestSilenceTime(buffer, targetSec, searchWindowSec = 1.5) {
+      const sr = buffer.sampleRate;
+      const data = buffer.getChannelData(0);
+      const winSamples = Math.floor(sr * 0.04);
+      const startSec = Math.max(0, targetSec - searchWindowSec);
+      const endSec = Math.min(buffer.duration, targetSec + searchWindowSec);
+      let bestTime = targetSec;
+      let lowestRms = Infinity;
+
+      for (let t = startSec; t <= endSec; t += 0.04) {
+        const idx = Math.floor(t * sr);
+        let sum = 0;
+        const limit = Math.min(idx + winSamples, data.length);
+        for (let i = idx; i < limit; i++) sum += data[i] * data[i];
+        const rms = Math.sqrt(sum / Math.max(1, limit - idx));
+        if (rms < lowestRms) {
+          lowestRms = rms;
+          bestTime = t;
+        }
+      }
+      return round1(bestTime);
+    }
+
+    function autoSnapAllToSilence() {
+      if (!state.audioBuffer) {
+        showToast('Load your audio file first to use Auto-Snap to Silence.', 'warning');
+        return;
+      }
+      state.titleData.end = findNearestSilenceTime(state.audioBuffer, state.titleData.end, 1.2);
+      state.passage.forEach((p) => {
+        p.sentences.forEach((s) => {
+          const st = findNearestSilenceTime(state.audioBuffer, s.start, 1.4);
+          const en = findNearestSilenceTime(state.audioBuffer, s.end, 1.4);
+          if (en > st + 0.4) {
+            s.start = st;
+            s.end = en;
+          }
+        });
+      });
+      saveTimestampsToLocal();
+      renderFineTunerRows();
+      showToast('Snapped all boundaries to nearest silence pauses!', 'success');
+    }
+
+    function refreshTimeBadges() {
+      const tb = document.getElementById('title-time-badge');
+      if (tb) tb.textContent = `${formatMMSSd(state.titleData.start)} – ${formatMMSSd(state.titleData.end)}`;
+      state.passage.forEach((p) => {
+        const b = getParagraphBounds(p.id);
+        const badge = document.getElementById(`para-time-badge-${p.id}`);
+        if (badge) badge.textContent = `${formatMMSSd(b.start)} – ${formatMMSSd(b.end)}`;
+      });
+    }
+
+    function openFineTuneModal() {
+      renderFineTunerRows();
+      const modal = document.getElementById('finetune-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFineTuneModal() {
+      if (state.tapSyncActive) stopTapSync();
+      const modal = document.getElementById('finetune-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderFineTunerRows() {
+      const container = document.getElementById('finetune-rows-container');
+      container.innerHTML = '';
+      const all = getAllSentencesFlat();
+
+      all.forEach((item, globalIdx) => {
+        const row = document.createElement('div');
+        row.id = `ft-row-${globalIdx}`;
+        row.className = 'bg-[#24201D] rounded-xl border border-[#3D3530] p-3 flex flex-col gap-2 shadow-sm';
+
+        row.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-[#D69A56] text-[#1A1512] text-[10px] font-extrabold mr-2">${item.label}</span>
+              <span class="text-xs text-[#E5DDD5] font-medium">${item.text}</span>
+            </div>
+            <button type="button" data-act="play-slice" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs font-extrabold transition">▶ Play Slice</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#3D3530] text-xs">
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-[#8C8177] font-bold w-10">Start:</span>
+              <button type="button" data-act="s-m5" class="px-1.5 py-1 rounded bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] font-mono text-[11px]">-0.5s</button>
+              <button type="button" data-act="s-m1" class="px-1.5 py-1 rounded bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] font-mono text-[11px]">-0.1s</button>
+              <input type="text" data-field="start" value="${formatMMSSd(item.ref.start)}" class="w-20 px-2 py-1 rounded-lg border border-[#473E38] font-mono font-bold text-center text-[#D69A56] bg-[#1C1816]" />
+              <button type="button" data-act="s-p1" class="px-1.5 py-1 rounded bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] font-mono text-[11px]">+0.1s</button>
+              <button type="button" data-act="s-p5" class="px-1.5 py-1 rounded bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] font-mono text-[11px]">+0.5s</button>
+              <button type="button" data-act="s-now" class="px-2 py-1 rounded-lg bg-[#B86B4B] hover:bg-[#9E583B] text-[#F5F0EA] font-semibold text-[11px]">Set to Now</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-[#8C8177] font-bold w-8">End:</span>
+              <button type="button" data-act="e-m5" class="px-1.5 py-1 rounded bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] font-mono text-[11px]">-0.5s</button>
+              <button type="button" data-act="e-m1" class="px-1.5 py-1 rounded bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] font-mono text-[11px]">-0.1s</button>
+              <input type="text" data-field="end" value="${formatMMSSd(item.ref.end)}" class="w-20 px-2 py-1 rounded-lg border border-[#473E38] font-mono font-bold text-center text-[#D69A56] bg-[#1C1816]" />
+              <button type="button" data-act="e-p1" class="px-1.5 py-1 rounded bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] font-mono text-[11px]">+0.1s</button>
+              <button type="button" data-act="e-p5" class="px-1.5 py-1 rounded bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] font-mono text-[11px]">+0.5s</button>
+              <button type="button" data-act="e-now" class="px-2 py-1 rounded-lg bg-[#B86B4B] hover:bg-[#9E583B] text-[#F5F0EA] font-semibold text-[11px]">Set to Now</button>
+            </div>
+          </div>
+        `;
+
+        const sInput = row.querySelector('[data-field="start"]');
+        const eInput = row.querySelector('[data-field="end"]');
+
+        const setField = (field, sec) => {
+          const val = Math.max(0, round1(sec));
+          item.ref[field] = val;
+          if (field === 'start') sInput.value = formatMMSSd(val);
+          else eInput.value = formatMMSSd(val);
+          saveTimestampsToLocal();
+        };
+
+        sInput.addEventListener('change', (e) => setField('start', parseMMSSd(e.target.value)));
+        eInput.addEventListener('change', (e) => setField('end', parseMMSSd(e.target.value)));
+
+        row.querySelector('[data-act="s-m5"]').addEventListener('click', () => setField('start', item.ref.start - 0.5));
+        row.querySelector('[data-act="s-m1"]').addEventListener('click', () => setField('start', item.ref.start - 0.1));
+        row.querySelector('[data-act="s-p1"]').addEventListener('click', () => setField('start', item.ref.start + 0.1));
+        row.querySelector('[data-act="s-p5"]').addEventListener('click', () => setField('start', item.ref.start + 0.5));
+        row.querySelector('[data-act="s-now"]').addEventListener('click', () => setField('start', audioEl.currentTime || 0));
+
+        row.querySelector('[data-act="e-m5"]').addEventListener('click', () => setField('end', item.ref.end - 0.5));
+        row.querySelector('[data-act="e-m1"]').addEventListener('click', () => setField('end', item.ref.end - 0.1));
+        row.querySelector('[data-act="e-p1"]').addEventListener('click', () => setField('end', item.ref.end + 0.1));
+        row.querySelector('[data-act="e-p5"]').addEventListener('click', () => setField('end', item.ref.end + 0.5));
+        row.querySelector('[data-act="e-now"]').addEventListener('click', () => setField('end', audioEl.currentTime || 0));
+
+        row.querySelector('[data-act="play-slice"]').addEventListener('click', () => playSingleSentence(item.paraId, item.sentenceIdx));
+
+        container.appendChild(row);
+      });
+    }
+
+    function startTapSync() {
+      if (!ensureAudioLoaded()) return;
+      stopPlayback();
+      state.tapSyncActive = true;
+      state.tapSyncIndex = 0;
+
+      document.getElementById('tap-sync-toggle-label').textContent = 'Stop Tap-to-Sync';
+      const banner = document.getElementById('tap-sync-banner');
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+
+      audioEl.currentTime = 0;
+      applyPlaybackSpeed();
+      audioEl.play().catch(() => {});
+      updateTapSyncUI();
+
+      state.isPlaying = true;
+      state.isPaused = false;
+      state.playScope = 'tapsync';
+      startPlaybackLoop();
+    }
+
+    function stopTapSync() {
+      state.tapSyncActive = false;
+      document.getElementById('tap-sync-toggle-label').textContent = 'Start Live Tap-to-Sync';
+      const banner = document.getElementById('tap-sync-banner');
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+      stopPlayback();
+      renderFineTunerRows();
+    }
+
+    function updateTapSyncUI() {
+      const all = getAllSentencesFlat();
+      const idx = state.tapSyncIndex;
+      document.getElementById('tap-sync-progress').textContent = `${idx} / ${all.length}`;
+      if (idx < all.length) {
+        document.getElementById('tap-sync-next-text').textContent = `Tap when "${all[idx].label}" begins: ${all[idx].text}`;
+      } else {
+        document.getElementById('tap-sync-next-text').textContent = `Tap once more when the last sentence (P7 · S2) ends!`;
+      }
+    }
+
+    function markTapSyncBoundary() {
+      if (!state.tapSyncActive) return;
+      const all = getAllSentencesFlat();
+      const now = round1(audioEl.currentTime || 0);
+      const idx = state.tapSyncIndex;
+
+      if (idx < all.length) {
+        all[idx].ref.start = now;
+        if (idx > 0) all[idx - 1].ref.end = now;
+        state.tapSyncIndex++;
+        saveTimestampsToLocal();
+        renderFineTunerRows();
+        updateTapSyncUI();
+      } else {
+        all[all.length - 1].ref.end = now;
+        saveTimestampsToLocal();
+        stopTapSync();
+        showToast('Live Tap-to-Sync complete! All 23 timestamps saved.', 'success');
+      }
+    }
+
+    /*************************************************************************
+     * 7. REAL AUDIO PLAYBACK ENGINE & SHADOWING MODE
+     *************************************************************************/
+    function applyPlaybackSpeed() {
+      audioEl.playbackRate = state.speed;
+      if ('preservesPitch' in audioEl) audioEl.preservesPitch = true;
+      if ('mozPreservesPitch' in audioEl) audioEl.mozPreservesPitch = true;
+      if ('webkitPreservesPitch' in audioEl) audioEl.webkitPreservesPitch = true;
+    }
+
+    function clearCountdown() {
+      if (state.countdownTimer) {
+        clearInterval(state.countdownTimer);
+        state.countdownTimer = null;
+      }
+      state.isInShadowPause = false;
+      const wrap = document.getElementById('shadow-countdown-wrap');
+      wrap.classList.add('hidden');
+      wrap.classList.remove('flex');
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.sentence-span').forEach((el) => {
+        el.classList.remove('bg-[#D69A56]/20', 'text-[#F5F0EA]', 'ring-1', 'ring-[#D69A56]/60', 'rounded-md', 'px-1', '-mx-1');
+      });
+      document.querySelectorAll('.para-card').forEach((card) => {
+        card.classList.remove('ring-2', 'ring-[#D69A56]', 'border-[#D69A56]');
+      });
+      document.getElementById('title-card')?.classList.remove('ring-2', 'ring-[#D69A56]', 'border-[#D69A56]');
+    }
+
+    function highlightSentence(paraId, sentenceIdx) {
+      clearHighlights();
+      if (paraId === 0) {
+        document.getElementById('title-card')?.classList.add('ring-2', 'ring-[#D69A56]', 'border-[#D69A56]');
+      } else {
+        document.getElementById(`para-card-${paraId}`)?.classList.add('ring-2', 'ring-[#D69A56]', 'border-[#D69A56]');
+      }
+      const span = document.getElementById(`sent-${paraId}-${sentenceIdx}`);
+      if (span) {
+        span.classList.add('bg-[#D69A56]/20', 'text-[#F5F0EA]', 'ring-1', 'ring-[#D69A56]/60', 'rounded-md', 'px-1', '-mx-1');
+      }
+    }
+
+    function updatePlaybackUI() {
+      const gPlayIcon = document.getElementById('global-play-icon');
+      const gPauseIcon = document.getElementById('global-pause-icon');
+      const gLabel = document.getElementById('global-play-label');
+      const gStop = document.getElementById('global-stop-btn');
+
+      if (state.isPlaying && !state.isPaused) {
+        gPlayIcon.classList.add('hidden');
+        gPauseIcon.classList.remove('hidden');
+        gLabel.textContent = 'Pause';
+        gStop.disabled = false;
+      } else if (state.isPlaying && state.isPaused) {
+        gPlayIcon.classList.remove('hidden');
+        gPauseIcon.classList.add('hidden');
+        gLabel.textContent = 'Resume';
+        gStop.disabled = false;
+      } else {
+        gPlayIcon.classList.remove('hidden');
+        gPauseIcon.classList.add('hidden');
+        gLabel.textContent = 'Play All';
+        gStop.disabled = true;
+      }
+
+      state.passage.forEach((para) => {
+        const playBtn = document.getElementById(`para-play-${para.id}`);
+        const stopBtn = document.getElementById(`para-stop-${para.id}`);
+        const loopBtn = document.getElementById(`para-loop-${para.id}`);
+        if (!playBtn) return;
+
+        const isThisActive = state.isPlaying && state.activeParaId === para.id;
+        if (isThisActive && !state.isPaused) {
+          playBtn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><span>Pause</span>`;
+          playBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D69A56] text-[#1A1512] border border-[#D69A56] text-xs font-extrabold transition';
+          stopBtn.disabled = false;
+        } else if (isThisActive && state.isPaused) {
+          playBtn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Resume</span>`;
+          playBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D69A56] text-[#1A1512] border border-[#D69A56] text-xs font-extrabold transition';
+          stopBtn.disabled = false;
+        } else {
+          playBtn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play</span>`;
+          playBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D69A56]/15 hover:bg-[#D69A56]/25 text-[#D69A56] border border-[#D69A56]/40 text-xs font-bold transition';
+          stopBtn.disabled = true;
+        }
+
+        if (state.loopParaId === para.id) {
+          loopBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#D69A56]/25 text-[#D69A56] border border-[#D69A56]/60 text-xs font-bold transition';
+        } else {
+          loopBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] border border-[#473E38] text-xs font-semibold transition';
+        }
+      });
+    }
+
+    function stopPlayback() {
+      clearCountdown();
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      audioEl.pause();
+      state.isPlaying = false;
+      state.isPaused = false;
+      state.playScope = null;
+      state.activeParaId = null;
+      state.activeSentenceIdx = null;
+      clearHighlights();
+      updatePlaybackUI();
+      drawWaveform();
+    }
+
+    function ensureAudioLoaded() {
+      if (!state.audioLoaded) {
+        showToast('Please load your British English audio file first!', 'warning');
+        document.getElementById('audio-loader-banner')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+      return true;
+    }
+
+    function computeShadowPauseMs(sentenceStart, sentenceEnd) {
+      if (state.pauseSetting === '2') return 2000;
+      if (state.pauseSetting === '4') return 4000;
+      const durSec = Math.max(1.5, (sentenceEnd - sentenceStart) / state.speed);
+      return Math.max(2000, Math.min(10000, Math.round(durSec * 1.2 * 1000)));
+    }
+
+    function startShadowCountdown(durationMs, onComplete) {
+      clearCountdown();
+      state.isInShadowPause = true;
+      audioEl.pause();
+
+      const wrap = document.getElementById('shadow-countdown-wrap');
+      const bar = document.getElementById('shadow-countdown-bar');
+      const secLabel = document.getElementById('shadow-countdown-sec');
+      wrap.classList.remove('hidden');
+      wrap.classList.add('flex');
+
+      state.countdownTotalMs = durationMs;
+      state.countdownRemainingMs = durationMs;
+
+      const tickMs = 50;
+      state.countdownTimer = setInterval(() => {
+        if (state.isPaused) return;
+        state.countdownRemainingMs -= tickMs;
+        if (state.countdownRemainingMs <= 0) {
+          clearCountdown();
+          onComplete();
+          return;
+        }
+        bar.style.width = `${(state.countdownRemainingMs / state.countdownTotalMs) * 100}%`;
+        secLabel.textContent = `${(state.countdownRemainingMs / 1000).toFixed(1)}s`;
+      }, tickMs);
+    }
+
+    function getSentenceObj(paraId, sentenceIdx) {
+      if (paraId === 0) return state.titleData;
+      const p = state.passage.find((x) => x.id === paraId);
+      return p ? p.sentences[sentenceIdx] : null;
+    }
+
+    function findNextSentence(paraId, sentenceIdx) {
+      const all = getAllSentencesFlat();
+      const idx = all.findIndex((s) => s.paraId === paraId && s.sentenceIdx === sentenceIdx);
+      if (idx === -1 || idx + 1 >= all.length) return null;
+      return all[idx + 1];
+    }
+
+    function startPlaybackLoop() {
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+
+      function tick() {
+        if (!state.isPlaying) return;
+
+        const cur = audioEl.currentTime || 0;
+        const formatted = formatMMSSd(cur);
+        document.getElementById('time-current').textContent = formatted;
+        const ftNow = document.getElementById('finetune-now-time');
+        if (ftNow) ftNow.textContent = formatted;
+        drawWaveform();
+
+        if (state.playScope === 'tapsync') {
+          state.rafId = requestAnimationFrame(tick);
+          return;
+        }
+
+        if (!state.isPaused && !state.isInShadowPause) {
+          if (state.shadowingMode || state.playScope === 'sentence') {
+            const curSent = getSentenceObj(state.activeParaId, state.activeSentenceIdx);
+            if (curSent && cur >= curSent.end) {
+              if (state.playScope === 'sentence') {
+                if (state.shadowingMode) {
+                  startShadowCountdown(computeShadowPauseMs(curSent.start, curSent.end), () => stopPlayback());
+                } else {
+                  stopPlayback();
+                }
+                return;
+              }
+              const next = findNextSentence(state.activeParaId, state.activeSentenceIdx);
+              const stayInPara = state.playScope === 'para' && next && next.paraId !== state.activeParaId;
+
+              if (!next || stayInPara) {
+                if (state.playScope === 'para' && state.loopParaId === state.activeParaId) {
+                  startShadowCountdown(computeShadowPauseMs(curSent.start, curSent.end), () => {
+                    if (state.isPlaying) playSentenceStep(state.activeParaId, 0);
+                  });
+                } else {
+                  startShadowCountdown(computeShadowPauseMs(curSent.start, curSent.end), () => stopPlayback());
+                }
+                return;
+              } else {
+                startShadowCountdown(computeShadowPauseMs(curSent.start, curSent.end), () => {
+                  if (state.isPlaying) playSentenceStep(next.paraId, next.sentenceIdx);
+                });
+                return;
+              }
+            }
+          } else {
+            const all = getAllSentencesFlat();
+            const matched = all.find((s) => cur >= s.start - 0.1 && cur <= s.end + 0.1);
+            if (matched && (matched.paraId !== state.activeParaId || matched.sentenceIdx !== state.activeSentenceIdx)) {
+              state.activeParaId = matched.paraId;
+              state.activeSentenceIdx = matched.sentenceIdx;
+              highlightSentence(matched.paraId, matched.sentenceIdx);
+              updatePlaybackUI();
+            }
+
+            if (cur >= state.segmentEnd) {
+              if (state.playScope === 'para' && state.loopParaId === state.activeParaId) {
+                audioEl.currentTime = state.segmentStart;
+                audioEl.play().catch(() => {});
+              } else {
+                stopPlayback();
+                return;
+              }
+            }
+          }
+        }
+
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function playSentenceStep(paraId, sentenceIdx) {
+      const sent = getSentenceObj(paraId, sentenceIdx);
+      if (!sent) return;
+      state.activeParaId = paraId;
+      state.activeSentenceIdx = sentenceIdx;
+      highlightSentence(paraId, sentenceIdx);
+      updatePlaybackUI();
+
+      audioEl.currentTime = sent.start;
+      applyPlaybackSpeed();
+      audioEl.play().catch(() => showToast('Could not play audio.', 'error'));
+      startPlaybackLoop();
+    }
+
+    function playAll() {
+      if (!ensureAudioLoaded()) return;
+      stopPlayback();
+      state.playScope = 'all';
+      state.isPlaying = true;
+      state.isPaused = false;
+      state.segmentStart = state.titleData.start;
+      state.segmentEnd = Math.min(getPassageEndTime(), state.audioDuration || getPassageEndTime());
+      document.getElementById('waveform-segment-label').textContent = `Full Passage (${formatMMSSd(state.segmentStart)} – ${formatMMSSd(state.segmentEnd)})`;
+      playSentenceStep(0, 0);
+    }
+
+    function playParagraph(paraId) {
+      if (!ensureAudioLoaded()) return;
+      stopPlayback();
+      const bounds = getParagraphBounds(paraId);
+      state.playScope = 'para';
+      state.isPlaying = true;
+      state.isPaused = false;
+      state.segmentStart = bounds.start;
+      state.segmentEnd = bounds.end;
+      document.getElementById('waveform-segment-label').textContent = `Paragraph ${paraId} (${formatMMSSd(bounds.start)} – ${formatMMSSd(bounds.end)})`;
+      playSentenceStep(paraId, 0);
+    }
+
+    function playSingleSentence(paraId, sentenceIdx) {
+      if (!ensureAudioLoaded()) return;
+      stopPlayback();
+      const sent = getSentenceObj(paraId, sentenceIdx);
+      if (!sent) return;
+      state.playScope = 'sentence';
+      state.isPlaying = true;
+      state.isPaused = false;
+      state.segmentStart = sent.start;
+      state.segmentEnd = sent.end;
+      const label = paraId === 0 ? 'Title' : `Paragraph ${paraId}, Sentence ${sentenceIdx + 1}`;
+      document.getElementById('waveform-segment-label').textContent = `${label} (${formatMMSSd(sent.start)} – ${formatMMSSd(sent.end)})`;
+      playSentenceStep(paraId, sentenceIdx);
+    }
+
+    function togglePauseResume() {
+      if (!state.isPlaying) return;
+      if (state.isPaused) {
+        state.isPaused = false;
+        if (!state.isInShadowPause) audioEl.play().catch(() => {});
+      } else {
+        state.isPaused = true;
+        audioEl.pause();
+      }
+      updatePlaybackUI();
+    }
+
+    /*************************************************************************
+     * 8. GEMINI API HELPER (EXPONENTIAL BACKOFF) + AI AUDIO ANALYSIS
+     *************************************************************************/
+    async function callGeminiAPI(payload, model = 'gemini-3-flash-preview') {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const delays = [1000, 2000, 4000];
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
+              await new Promise((r) => setTimeout(r, delays[attempt]));
+              continue;
+            }
+            throw new Error(`API HTTP ${response.status}`);
+          }
+          return await response.json();
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise((r) => setTimeout(r, delays[attempt]));
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result || '').split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function analyseRecordingWithAI(paraId) {
+      const rec = state.recordings[paraId];
+      const para = state.passage.find((p) => p.id === paraId);
+      if (!rec || !para) return;
+
+      state.aiFeedback[paraId] = { loading: true, data: null, error: null };
+      renderAIFeedbackUI(paraId);
+
+      try {
+        const base64Audio = await blobToBase64(rec.blob);
+        const mimeType = (rec.mimeType || 'audio/webm').split(';')[0];
+
+        const payload = {
+          contents: [
+            {
+              role: "user",
+              parts: [
+                {
+                  text: `You are an expert British English pronunciation and shadowing coach for Hong Kong secondary school students. Listen carefully to the student's audio recording reading Paragraph ${paraId} of the passage "A dream comes true".\n\nTarget text:\n"${para.text}"\n\nEvaluate their pronunciation, fluency, and intonation against natural British English (RP/Southern British). Return strictly JSON matching the schema.`
+                },
+                {
+                  inlineData: {
+                    mimeType: mimeType,
+                    data: base64Audio
+                  }
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                overallScore: { type: "INTEGER" },
+                pronunciationScore: { type: "INTEGER" },
+                fluencyScore: { type: "INTEGER" },
+                intonationScore: { type: "INTEGER" },
+                britishAccentNotes: { type: "STRING" },
+                wordsToImprove: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      word: { type: "STRING" },
+                      issue: { type: "STRING" },
+                      tip: { type: "STRING" }
+                    },
+                    required: ["word", "issue", "tip"]
+                  }
+                },
+                strengths: {
+                  type: "ARRAY",
+                  items: { type: "STRING" }
+                },
+                encouragementZh: { type: "STRING" }
+              },
+              required: ["overallScore", "pronunciationScore", "fluencyScore", "intonationScore", "britishAccentNotes", "wordsToImprove", "strengths", "encouragementZh"]
+            }
+          }
+        };
+
+        const result = await callGeminiAPI(payload, 'gemini-3-flash-preview');
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Empty AI response');
+        const parsed = JSON.parse(text);
+
+        state.aiFeedback[paraId] = { loading: false, data: parsed, error: null };
+        renderAIFeedbackUI(paraId);
+        showToast(`AI pronunciation analysis complete for Paragraph ${paraId}!`, 'success');
+      } catch (err) {
+        state.aiFeedback[paraId] = {
+          loading: false,
+          data: null,
+          error: 'Could not analyse the recording right now. Please try recording again or check your connection.'
+        };
+        renderAIFeedbackUI(paraId);
+        showToast('AI analysis failed. Please try again.', 'error');
+      }
+    }
+
+    function scoreColorClass(score) {
+      if (score >= 85) return 'text-emerald-300 bg-emerald-950/50 border-emerald-700/50';
+      if (score >= 70) return 'text-[#D69A56] bg-[#D69A56]/15 border-[#D69A56]/40';
+      return 'text-[#E3A864] bg-[#B86B4B]/20 border-[#B86B4B]/50';
+    }
+
+    function renderAIFeedbackUI(paraId) {
+      const container = document.getElementById(`para-ai-feedback-${paraId}`);
+      if (!container) return;
+      const fb = state.aiFeedback[paraId];
+      if (!fb) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      container.classList.remove('hidden');
+
+      if (fb.loading) {
+        container.innerHTML = `
+          <div class="mt-3 p-4 rounded-xl bg-[#1C1816] border border-[#D69A56]/40 flex items-center gap-3">
+            <svg class="w-5 h-5 text-[#D69A56] animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-[#F5F0EA]">Gemini AI is analysing your British English recording…</p>
+              <p class="text-[11px] text-[#B5AAA0]">Checking pronunciation, fluency, intonation, and UK accent features.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (fb.error) {
+        container.innerHTML = `
+          <div class="mt-3 p-4 rounded-xl bg-rose-950/50 border border-rose-800/60 flex items-center justify-between gap-3">
+            <p class="text-xs text-rose-200 font-medium">${fb.error}</p>
+            <button type="button" data-retry-ai="${paraId}" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold transition">Retry</button>
+          </div>
+        `;
+        container.querySelector(`[data-retry-ai="${paraId}"]`)?.addEventListener('click', () => analyseRecordingWithAI(paraId));
+        return;
+      }
+
+      const d = fb.data;
+      const wordsHtml = (d.wordsToImprove || []).length
+        ? d.wordsToImprove.map((w) => `
+            <div class="p-2.5 rounded-xl bg-[#302A26] border border-[#473E38]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-[#D69A56]/20 text-[#D69A56] text-xs font-extrabold">${w.word}</span>
+                <span class="text-xs font-semibold text-[#F5F0EA]">${w.issue}</span>
+              </div>
+              <p class="text-[11px] text-[#B5AAA0] mt-1">💡 ${w.tip}</p>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-emerald-300 font-semibold">Great job — no major pronunciation issues detected!</p>`;
+
+      const strengthsHtml = (d.strengths || []).map((s) => `<li class="text-xs text-[#E5DDD5]">✓ ${s}</li>`).join('');
+
+      container.innerHTML = `
+        <div class="mt-3 rounded-2xl bg-[#1C1816] border border-[#D69A56]/50 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-[#211D1A] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span>✨</span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#D69A56]">AI British Pronunciation Coach Report</span>
+            </div>
+            <button type="button" data-rerecord="${paraId}" class="px-3 py-1 rounded-lg bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] text-xs font-semibold transition">Re-record &amp; Try Again</button>
+          </div>
+
+          <div class="p-4 flex flex-col gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-xl border text-center ${scoreColorClass(d.overallScore)}">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">Overall</div>
+                <div class="text-2xl font-extrabold mt-0.5">${d.overallScore}<span class="text-xs font-semibold">/100</span></div>
+              </div>
+              <div class="p-3 rounded-xl border text-center ${scoreColorClass(d.pronunciationScore)}">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">Pronunciation</div>
+          <div class="px-4 sm:px-6 py-4 bg-[#211D1A] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-[34px] h-[34px] rounded-full text-[#1A1512] font-extrabold text-[18px] flex items-center justify-center shadow-sm shrink-0" style="background-color: ${para.color};">${para.id}</span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-[18px] font-bold text-[#F5F0EA]">Paragraph ${para.id}</h3>
+                  <span id="para-time-badge-${para.id}" class="text-[14px] font-mono font-bold text-[#B5AAA0] bg-[#302A26] border border-[#473E38] px-2.5 py-0.5 rounded-full">${formatMMSSd(bounds.start)} – ${formatMMSSd(bounds.end)}</span>
+                </div>
+                <span class="text-[14px] font-medium text-[#8C8177]">Page ${para.page} • ${para.sentences.length} sentences</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-700/40">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">老師評語 (繁體中文)</span>
+              <p class="text-xs sm:text-sm text-[#F5F0EA] font-semibold mt-0.5 leading-relaxed">${d.encouragementZh}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#24201D] border border-[#3D3530]">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#D69A56]">🇬🇧 British Accent Notes</span>
+              <p class="text-xs text-[#E5DDD5] mt-0.5 leading-relaxed">${d.britishAccentNotes}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-[#8C8177] mb-1.5">Strengths</h4>
+                <ul class="flex flex-col gap-1">${strengthsHtml}</ul>
+              </div>
+              <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-[#8C8177] mb-1.5">Words to Improve</h4>
+                <div class="flex flex-col gap-2">${wordsHtml}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelector(`[data-rerecord="${paraId}"]`)?.addEventListener('click', () => toggleRecordParagraph(paraId));
+    }
+
+    /*************************************************************************
+     * 9. STUDENT SELF-RECORDING (MEDIA RECORDER WITH LIVE TIMER)
+     *************************************************************************/
+    async function toggleRecordParagraph(paraId) {
+      if (state.recordingParaId === paraId && state.mediaRecorder) {
+        state.mediaRecorder.stop();
+        return;
+      }
+      if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+        state.mediaRecorder.stop();
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Microphone recording is not supported in this browser.', 'error');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const recorder = new MediaRecorder(stream);
+        state.mediaRecorder = recorder;
+        state.recordingParaId = paraId;
+        state.recordingChunks = [];
+        state.recordingSeconds = 0;
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) state.recordingChunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          clearInterval(state.recordingTimer);
+          state.recordingTimer = null;
+          stream.getTracks().forEach((t) => t.stop());
+          const mimeType = recorder.mimeType || 'audio/webm';
+          const blob = new Blob(state.recordingChunks, { type: mimeType });
+          if (state.recordings[paraId]?.url) URL.revokeObjectURL(state.recordings[paraId].url);
+          state.recordings[paraId] = { url: URL.createObjectURL(blob), blob, mimeType };
+          state.recordingParaId = null;
+          state.mediaRecorder = null;
+          updateRecordButtonUI(paraId, false);
+          renderRecordingUI(paraId);
+          showToast(`Recording saved! Click "AI Analyse My Recording ✨" for feedback.`, 'success');
+        };
+
+        recorder.start();
+        updateRecordButtonUI(paraId, true);
+        state.recordingTimer = setInterval(() => {
+          state.recordingSeconds += 0.1;
+          const timerEl = document.getElementById(`rec-timer-${paraId}`);
+          if (timerEl) timerEl.textContent = formatMMSSd(state.recordingSeconds);
+        }, 100);
+        showToast(`Recording Paragraph ${paraId}… Speak now!`, 'info');
+      } catch (err) {
+        showToast('Microphone permission denied or unavailable.', 'warning');
+      }
+    }
+
+    function updateRecordButtonUI(paraId, isRecording) {
+      const btn = document.getElementById(`para-rec-${paraId}`);
+      if (!btn) return;
+      if (isRecording) {
+        btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span><span>Stop</span><span id="rec-timer-${paraId}" class="font-mono text-[11px] bg-black/25 px-1.5 rounded">00:00.0</span>`;
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 text-white border border-rose-500 text-xs font-bold transition';
+      } else {
+        btn.innerHTML = `<svg class="w-4 h-4 text-[#B86B4B]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 0014 0h-2zM11 19.93V22h2v-2.07A7.002 7.002 0 0019 13h-2a5 5 0 01-10 0H5a7.002 7.002 0 006 6.93z"/></svg><span>Record Myself</span>`;
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-semibold transition';
+      }
+    }
+
+    function renderRecordingUI(paraId) {
+      const container = document.getElementById(`para-rec-player-${paraId}`);
+      if (!container) return;
+      const rec = state.recordings[paraId];
+      if (!rec) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center gap-3 bg-[#1C1816] border border-[#473E38] rounded-xl px-3.5 py-2.5 mt-3">
+          <span class="text-xs font-bold text-[#D69A56] whitespace-nowrap">Your Recording:</span>
+          <audio controls src="${rec.url}" class="h-8 flex-1 min-w-[170px]"></audio>
+          <button type="button" data-ai-analyse="${paraId}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs font-extrabold shadow-sm transition">
+            <span>AI Analyse My Recording ✨</span>
+          </button>
+          <button type="button" data-delete-rec="${paraId}" class="text-xs font-semibold text-rose-300 hover:text-rose-200 px-2 py-1 rounded-lg hover:bg-rose-950/60 transition">Delete</button>
+        </div>
+      `;
+      container.querySelector(`[data-ai-analyse="${paraId}"]`).addEventListener('click', () => analyseRecordingWithAI(paraId));
+      container.querySelector(`[data-delete-rec="${paraId}"]`).addEventListener('click', () => {
+        URL.revokeObjectURL(rec.url);
+        delete state.recordings[paraId];
+        delete state.aiFeedback[paraId];
+        renderRecordingUI(paraId);
+        renderAIFeedbackUI(paraId);
+      });
+    }
+
+    /*************************************************************************
+     * 10. VOCABULARY HIGHLIGHTING, CAMBRIDGE POPOVER & UK PRONUNCIATION
+     *************************************************************************/
+    function speakUKWord(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis not supported in this browser.', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const ukVoice = voices.find((v) => v.lang === 'en-GB' && /Google UK|Libby|Sonia|Daniel|Arthur|Martha/i.test(v.name))
+        || voices.find((v) => v.lang.startsWith('en-GB'));
+      if (ukVoice) utter.voice = ukVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightVocabInSentence(sentenceText) {
+      const sorted = [...VOCAB_BANK].sort((a, b) => b.word.length - a.word.length);
+      const pattern = new RegExp(`\\b(${sorted.map((v) => escapeRegex(v.word)).join('|')})\\b`, 'gi');
+      return sentenceText.replace(pattern, (match) => {
+        const lower = match.toLowerCase();
+        return `<button type="button" data-vocab="${lower}" class="vocab-word inline font-medium text-[#F5F0EA] bg-[#D69A56]/20 hover:bg-[#D69A56]/35 border-b-2 border-dotted border-[#D69A56] rounded px-0.5 transition-colors cursor-pointer" title="Click for Cambridge Dictionary &amp; UK Pronunciation">${match}</button>`;
+      });
+    }
+
+    function openVocabModal(wordKey) {
+      const item = VOCAB_BANK.find((v) => v.word.toLowerCase() === wordKey.toLowerCase());
+      if (!item) return;
+      state.currentVocabItem = item;
+
+      document.getElementById('vocab-word-title').textContent = item.word;
+      document.getElementById('vocab-pos').textContent = item.pos;
+      document.getElementById('vocab-cefr').textContent = item.cefr;
+      document.getElementById('vocab-ipa').textContent = `UK ${item.ipa}`;
+      document.getElementById('vocab-zh').textContent = item.zh;
+      document.getElementById('vocab-en').textContent = item.en;
+      document.getElementById('vocab-example').textContent = item.example;
+      document.getElementById('vocab-cambridge-link').href = `https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(item.slug)}`;
+
+      updateVocabFlashcardBtn();
+      const modal = document.getElementById('vocab-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVocabModal() {
+      const modal = document.getElementById('vocab-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateVocabFlashcardBtn() {
+      const btn = document.getElementById('vocab-flashcard-btn');
+      if (!state.currentVocabItem) return;
+      const exists = state.flashcards.some((c) => c.word.toLowerCase() === state.currentVocabItem.word.toLowerCase());
+      if (exists) {
+        btn.textContent = '✓ In Flashcards';
+        btn.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-emerald-100 text-xs font-extrabold shadow-sm transition';
+      } else {
+        btn.textContent = '+ Add to Flashcards';
+        btn.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D69A56] hover:bg-[#E3A864] text-[#1A1512] text-xs font-extrabold shadow-sm transition';
+      }
+    }
+
+    /*************************************************************************
+     * 11. INTERACTIVE 3D FLASHCARD DECK + AI CUSTOM WORD AUTO-FILL
+     *************************************************************************/
+    function loadFlashcards() {
+      try {
+        const raw = localStorage.getItem(FLASHCARDS_STORAGE_KEY);
+        if (raw) state.flashcards = JSON.parse(raw);
+      } catch (e) {
+        state.flashcards = [];
+      }
+      updateFlashcardCounts();
+    }
+
+    function saveFlashcards() {
+      localStorage.setItem(FLASHCARDS_STORAGE_KEY, JSON.stringify(state.flashcards));
+      updateFlashcardCounts();
+    }
+
+    function updateFlashcardCounts() {
+      const total = state.flashcards.length;
+      const practice = state.flashcards.filter((c) => c.status !== 'mastered').length;
+      const mastered = state.flashcards.filter((c) => c.status === 'mastered').length;
+      document.getElementById('header-fc-badge').textContent = total;
+      document.getElementById('fc-count-all').textContent = total;
+      document.getElementById('fc-count-practice').textContent = practice;
+      document.getElementById('fc-count-mastered').textContent = mastered;
+    }
+
+    function getFilteredFlashcards() {
+      if (state.fcFilter === 'practice') return state.flashcards.filter((c) => c.status !== 'mastered');
+      if (state.fcFilter === 'mastered') return state.flashcards.filter((c) => c.status === 'mastered');
+      return state.flashcards;
+    }
+
+    function toggleCurrentVocabInFlashcards() {
+      const item = state.currentVocabItem;
+      if (!item) return;
+      const idx = state.flashcards.findIndex((c) => c.word.toLowerCase() === item.word.toLowerCase());
+      if (idx >= 0) {
+        state.flashcards.splice(idx, 1);
+        showToast(`Removed "${item.word}" from Flashcards.`, 'info');
+      } else {
+        state.flashcards.push({ ...item, status: 'practice' });
+        showToast(`Added "${item.word}" to Flashcards!`, 'success');
+      }
+      saveFlashcards();
+      updateVocabFlashcardBtn();
+    }
+
+    function addAllPassageVocabToFlashcards() {
+      let added = 0;
+      VOCAB_BANK.forEach((v) => {
+        if (!state.flashcards.some((c) => c.word.toLowerCase() === v.word.toLowerCase())) {
+          state.flashcards.push({ ...v, status: 'practice' });
+          added++;
+        }
+      });
+      saveFlashcards();
+      renderFlashcardStage();
+      showToast(added > 0 ? `Added ${added} passage vocabulary words to your deck!` : 'All 30 passage words are already in your deck.', 'success');
+    }
+
+    function renderFlashcardStage() {
+      const deck = getFilteredFlashcards();
+      const emptyEl = document.getElementById('fc-empty-state');
+      const stageEl = document.getElementById('fc-stage');
+
+      if (!deck.length) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+
+      if (state.fcIndex >= deck.length) state.fcIndex = 0;
+      if (state.fcIndex < 0) state.fcIndex = deck.length - 1;
+
+      const card = deck[state.fcIndex];
+      state.fcFlipped = false;
+      document.getElementById('fc-card-inner').style.transform = 'rotateY(0deg)';
+
+      document.getElementById('fc-index-label').textContent = `Card ${state.fcIndex + 1} of ${deck.length}`;
+      const pill = document.getElementById('fc-status-pill');
+      if (card.status === 'mastered') {
+        pill.textContent = 'Mastered ✓';
+        pill.className = 'px-2.5 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/50 font-bold';
+      } else {
+        pill.textContent = 'Need Practice';
+        pill.className = 'px-2.5 py-0.5 rounded-full bg-[#D69A56]/20 text-[#D69A56] border border-[#D69A56]/40 font-bold';
+      }
+
+      document.getElementById('fc-front-pos').textContent = `${card.pos || 'word'}${card.cefr ? ' • ' + card.cefr : ''}`;
+      document.getElementById('fc-front-word').textContent = card.word;
+      document.getElementById('fc-front-ipa').textContent = `UK ${card.ipa || ''}`;
+
+      document.getElementById('fc-back-word').textContent = card.word;
+      document.getElementById('fc-back-zh').textContent = card.zh;
+      document.getElementById('fc-back-en').textContent = card.en;
+      document.getElementById('fc-back-example').textContent = card.example || '';
+      const slug = card.slug || card.word.toLowerCase().replace(/\s+/g, '-');
+      document.getElementById('fc-back-link').href = `https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(slug)}`;
+    }
+
+    async function autoFillCustomWordWithAI() {
+      const wordInput = document.getElementById('custom-word');
+      const word = wordInput.value.trim();
+      if (!word) {
+        showToast('Type a word first, then click Auto-Fill with AI ✨', 'warning');
+        wordInput.focus();
+        return;
+      }
+
+      const btn = document.getElementById('fc-ai-autofill-btn');
+      btn.disabled = true;
+      btn.textContent = 'Fetching…';
+
+      try {
+        const payload = {
+          contents: [{
+            parts: [{ text: `Provide Cambridge Dictionary-style learner details for the English word or phrase "${word}" in British English. Return JSON with pos (e.g. n, v, adj, idiom), ipa (UK IPA in slashes), zh (Traditional Chinese explanation for Hong Kong students), en (clear learner English definition), and example (natural example sentence).` }]
+          }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                pos: { type: "STRING" },
+                ipa: { type: "STRING" },
+                zh: { type: "STRING" },
+                en: { type: "STRING" },
+                example: { type: "STRING" }
+              },
+              required: ["pos", "ipa", "zh", "en", "example"]
+            }
+          }
+        };
+        const res = await callGeminiAPI(payload, 'gemini-3-flash-preview');
+        const text = res?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const data = JSON.parse(text);
+        document.getElementById('custom-pos').value = data.pos || '';
+        document.getElementById('custom-ipa').value = data.ipa || '';
+        document.getElementById('custom-zh').value = data.zh || '';
+        document.getElementById('custom-en').value = data.en || '';
+        document.getElementById('custom-example').value = data.example || '';
+        showToast(`Auto-filled "${word}" with Cambridge-style UK details!`, 'success');
+      } catch (err) {
+        showToast('AI auto-fill failed. You can still type the details manually.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Auto-Fill with AI ✨';
+      }
+    }
+
+    /*************************************************************************
+     * 12. BUILT-IN TEXTBOOK CAPTURE CANVAS & AUTO-CROP PAGE 60 / 61
+     *************************************************************************/
+    function generateBuiltInCapture(para) {
+      const dpr = Math.min(window.devicePixelRatio || 2, 2);
+      const width = 760;
+      const paddingX = 48;
+      const paddingTop = 26;
+      const paddingBottom = 26;
+      const textStartX = paddingX + 18;
+      const maxTextWidth = width - textStartX - 32;
+      const lineHeight = 28;
+      const font = '500 17px "Inter", "Segoe UI", Arial, sans-serif';
+
+      const measureCanvas = document.createElement('canvas');
+      const mCtx = measureCanvas.getContext('2d');
+      mCtx.font = font;
+
+      const words = para.text.split(' ');
+      const lines = [];
+      let currentLine = '';
+      const firstLineIndent = 34;
+
+      words.forEach((word) => {
+        const testLine = currentLine ? `${currentLine} ${word}` : word;
+        const limit = lines.length === 0 ? maxTextWidth - firstLineIndent : maxTextWidth;
+        if (mCtx.measureText(testLine).width > limit && currentLine) {
+          lines.push(currentLine);
+          currentLine = word;
+        } else {
+          currentLine = testLine;
+        }
+      });
+      if (currentLine) lines.push(currentLine);
+
+      const height = paddingTop + lines.length * lineHeight + paddingBottom;
+      const canvas = document.createElement('canvas');
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+      bgGrad.addColorStop(0, '#fcfbf7');
+      bgGrad.addColorStop(0.5, '#fdfcf9');
+      bgGrad.addColorStop(1, '#f7f5ee');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = '#e5e1d5';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(1, 1, width - 2, height - 2);
+
+      ctx.font = '600 10px "Inter", sans-serif';
+      ctx.fillStyle = '#a8a29e';
+      ctx.textAlign = 'right';
+      ctx.fillText(`TEXTBOOK CAPTURE • PAGE ${para.page}`, width - 16, 16);
+      ctx.textAlign = 'left';
+
+      const badgeX = textStartX + 11;
+      const badgeY = paddingTop + 12;
+      ctx.beginPath();
+      ctx.arc(badgeX, badgeY, 11, 0, Math.PI * 2);
+      ctx.fillStyle = '#facc15';
+      ctx.fill();
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.font = '800 13px "Inter", sans-serif';
+      ctx.fillStyle = '#1e293b';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(para.id), badgeX, badgeY + 0.5);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+
+      lines.forEach((line, idx) => {
+        const y = paddingTop + 18 + idx * lineHeight;
+        if (para.lineNumbers && para.lineNumbers[idx]) {
+          ctx.font = '500 12px "Inter", sans-serif';
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'right';
+          ctx.fillText(String(para.lineNumbers[idx]), textStartX - 14, y);
+          ctx.textAlign = 'left';
+        }
+        ctx.font = font;
+        ctx.fillStyle = '#1f2937';
+        ctx.fillText(line, idx === 0 ? textStartX + firstLineIndent : textStartX, y);
+      });
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function initBuiltInCaptures() {
+      state.passage.forEach((para) => {
+        state.captureImages[para.id] = generateBuiltInCapture(para);
+      });
+    }
+
+    function handlePageUpload(pageNum, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          state.passage.filter((p) => p.page === pageNum).forEach((para) => {
+            const { x, y, w, h } = para.crop;
+            const sx = Math.round(img.naturalWidth * x);
+            const sy = Math.round(img.naturalHeight * y);
+            const sw = Math.round(img.naturalWidth * w);
+            const sh = Math.round(img.naturalHeight * h);
+            const canvas = document.createElement('canvas');
+            canvas.width = sw;
+            canvas.height = sh;
+            canvas.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            state.captureImages[para.id] = dataUrl;
+            const imgEl = document.getElementById(`capture-img-${para.id}`);
+            if (imgEl) imgEl.src = dataUrl;
+          });
+          state.hasCustomUploads[pageNum] = true;
+          document.getElementById(pageNum === 60 ? 'p60-status' : 'p61-status').textContent = `Page ${pageNum} Loaded ✓`;
+          document.getElementById('reset-captures-btn').classList.remove('hidden');
+          showToast(`Auto-cropped Page ${pageNum} paragraphs!`, 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCapturesToBuiltIn() {
+      initBuiltInCaptures();
+      state.passage.forEach((para) => {
+        const imgEl = document.getElementById(`capture-img-${para.id}`);
+        if (imgEl) imgEl.src = state.captureImages[para.id];
+      });
+      state.hasCustomUploads = { 60: false, 61: false };
+      document.getElementById('p60-status').textContent = 'Page 60 (Paras 1–4)';
+      document.getElementById('p61-status').textContent = 'Page 61 (Paras 5–7)';
+      document.getElementById('upload-p60').value = '';
+      document.getElementById('upload-p61').value = '';
+      document.getElementById('reset-captures-btn').classList.add('hidden');
+      showToast('Restored built-in textbook captures.', 'info');
+    }
+
+    /*************************************************************************
+     * 13. RENDER PARAGRAPH CARDS (1 TO 7)
+     *************************************************************************/
+    function renderParagraphCards() {
+      const container = document.getElementById('paragraphs-container');
+      container.innerHTML = '';
+
+      state.passage.forEach((para) => {
+        const bounds = getParagraphBounds(para.id);
+        const card = document.createElement('article');
+        card.id = `para-card-${para.id}`;
+        card.className = 'para-card bg-[#24201D] rounded-2xl border border-[#3D3530] shadow-md overflow-hidden transition-all duration-200';
+
+        const sentencesHtml = para.sentences
+          .map(
+            (s, idx) =>
+              `<span id="sent-${para.id}-${idx}" data-para="${para.id}" data-sent="${idx}" class="sentence-span cursor-pointer hover:bg-[#D69A56]/15 rounded transition-colors duration-150" title="Click sentence to play (${formatMMSSd(s.start)} – ${formatMMSSd(s.end)})">${highlightVocabInSentence(s.text)}</span>`
+          )
+          .join(' ');
+
+        card.innerHTML = `
+          <!-- Card Header -->
+          <div class="px-4 sm:px-6 py-3.5 bg-[#211D1A] border-b border-[#3D3530] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full text-[#1A1512] font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0" style="background-color: ${para.color};">${para.id}</span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm font-bold text-[#F5F0EA]">Paragraph ${para.id}</h3>
+                  <span id="para-time-badge-${para.id}" class="text-[11px] font-mono font-bold text-[#B5AAA0] bg-[#302A26] border border-[#473E38] px-2 py-0.5 rounded-full">${formatMMSSd(bounds.start)} – ${formatMMSSd(bounds.end)}</span>
+                </div>
+                <span class="text-[11px] font-medium text-[#8C8177]">Page ${para.page} • ${para.sentences.length} sentences</span>
+              </div>
+            </div>
+
+            <!-- Per-Paragraph Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="para-play-${para.id}" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D69A56]/15 hover:bg-[#D69A56]/25 text-[#D69A56] border border-[#D69A56]/40 text-xs font-bold transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Play</span>
+              </button>
+
+              <button id="para-stop-${para.id}" type="button" disabled class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] border border-[#473E38] text-xs font-semibold transition disabled:opacity-40" title="Stop paragraph">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+                <span class="hidden sm:inline">Stop</span>
+              </button>
+
+              <button id="para-loop-${para.id}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] border border-[#473E38] text-xs font-semibold transition" title="Loop this paragraph">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Loop</span>
+              </button>
+
+              <button id="para-rec-${para.id}" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs font-semibold transition">
+                <svg class="w-4 h-4 text-[#B86B4B]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 0014 0h-2zM11 19.93V22h2v-2.07A7.002 7.002 0 0019 13h-2a5 5 0 01-10 0H5a7.002 7.002 0 006 6.93z"/></svg>
+                <span>Record Myself</span>
+              </button>
+
+              <button id="para-toggle-img-${para.id}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#B5AAA0] border border-[#473E38] text-xs font-medium transition" title="Show or hide textbook capture">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <span class="hidden md:inline">Capture</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-4 sm:p-6">
+            <p class="para-passage-text text-[#E5DDD5] font-normal">
+              ${sentencesHtml}
+            </p>
+
+            <!-- Student Self-Recording Playback Area -->
+            <div id="para-rec-player-${para.id}" class="hidden"></div>
+
+            <!-- AI Analysis Feedback Area -->
+            <div id="para-ai-feedback-${para.id}" class="hidden"></div>
+
+            <!-- Captured Paragraph Image Panel -->
+            <div id="capture-wrap-${para.id}" class="${state.showAllImages ? '' : 'hidden'} mt-4 pt-4 border-t border-[#3D3530]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#8C8177]">Textbook Paragraph Capture</span>
+                <span class="text-[11px] text-[#8C8177]">Click image to zoom</span>
+              </div>
+              <div class="group relative rounded-xl overflow-hidden border border-[#3D3530] bg-[#191614] cursor-zoom-in p-1" data-zoom-para="${para.id}">
+                <img id="capture-img-${para.id}" src="${state.captureImages[para.id]}" alt="Captured image of Paragraph ${para.id}" class="w-full max-w-2xl h-auto block mx-auto rounded-lg transition-transform duration-200 group-hover:scale-[1.01]" />
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+
+        if (state.recordings[para.id]) renderRecordingUI(para.id);
+        if (state.aiFeedback[para.id]) renderAIFeedbackUI(para.id);
+
+        document.getElementById(`para-play-${para.id}`).addEventListener('click', () => {
+          if (state.isPlaying && state.activeParaId === para.id) togglePauseResume();
+          else playParagraph(para.id);
+        });
+        document.getElementById(`para-stop-${para.id}`).addEventListener('click', stopPlayback);
+        document.getElementById(`para-loop-${para.id}`).addEventListener('click', () => {
+          state.loopParaId = state.loopParaId === para.id ? null : para.id;
+          updatePlaybackUI();
+          showToast(state.loopParaId === para.id ? `Loop enabled for Paragraph ${para.id}.` : 'Loop disabled.', 'info');
+        });
+        document.getElementById(`para-rec-${para.id}`).addEventListener('click', () => toggleRecordParagraph(para.id));
+        document.getElementById(`para-toggle-img-${para.id}`).addEventListener('click', () => {
+          document.getElementById(`capture-wrap-${para.id}`).classList.toggle('hidden');
+        });
+        card.querySelector(`[data-zoom-para="${para.id}"]`).addEventListener('click', () => openLightbox(para.id));
+
+        card.querySelectorAll('.sentence-span').forEach((span) => {
+          span.addEventListener('click', (e) => {
+            const vocabBtn = e.target.closest('.vocab-word');
+            if (vocabBtn) {
+              e.stopPropagation();
+              openVocabModal(vocabBtn.dataset.vocab);
+              return;
+            }
+            playSingleSentence(Number(span.dataset.para), Number(span.dataset.sent));
+          });
+        });
+      });
+
+      updatePlaybackUI();
+    }
+
+    /*************************************************************************
+     * 14. LIGHTBOX & GLOBAL EVENT LISTENERS
+     *************************************************************************/
+    function openLightbox(paraId) {
+      document.getElementById('lightbox-img').src = state.captureImages[paraId];
+      document.getElementById('lightbox-title').textContent = `Paragraph ${paraId} — Textbook Capture`;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function initEventListeners() {
+      // Drag-and-drop Audio Loader
+      const banner = document.getElementById('audio-loader-banner');
+      ['dragenter', 'dragover'].forEach((ev) => {
+        banner.addEventListener(ev, (e) => {
+          e.preventDefault();
+          banner.classList.add('bg-[#302A26]', 'border-[#D69A56]');
+        });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        banner.addEventListener(ev, (e) => {
+          e.preventDefault();
+          banner.classList.remove('bg-[#302A26]', 'border-[#D69A56]');
+        });
+      });
+      banner.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) loadAudioFile(file, true);
+      });
+
+      document.getElementById('audio-file-input').addEventListener('change', (e) => {
+        if (e.target.files[0]) loadAudioFile(e.target.files[0], true);
+      });
+      document.getElementById('audio-change-input').addEventListener('change', (e) => {
+        if (e.target.files[0]) loadAudioFile(e.target.files[0], true);
+      });
+      document.getElementById('audio-remove-btn').addEventListener('click', removeLoadedAudio);
+
+      // Interactive Waveform Seeking
+      const wfContainer = document.getElementById('waveform-container');
+      const seekFromEvent = (clientX) => {
+        if (!state.audioLoaded) return;
+        const rect = wfContainer.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const targetTime = ratio * (state.audioDuration || getPassageEndTime());
+        audioEl.currentTime = targetTime;
+        document.getElementById('time-current').textContent = formatMMSSd(targetTime);
+        drawWaveform();
+      };
+      wfContainer.addEventListener('click', (e) => seekFromEvent(e.clientX));
+      wfContainer.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) seekFromEvent(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('resize', drawWaveform);
+
+      // Title click-to-play & Global Play/Pause/Stop
+      document.getElementById('title-play-trigger').addEventListener('click', () => playSingleSentence(0, 0));
+      document.getElementById('global-play-btn').addEventListener('click', () => {
+        if (!state.isPlaying) playAll();
+        else togglePauseResume();
+      });
+      document.getElementById('global-stop-btn').addEventListener('click', stopPlayback);
+
+      // Speed Selector
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.speed = parseFloat(btn.dataset.speed);
+          applyPlaybackSpeed();
+          document.querySelectorAll('.speed-btn').forEach((b) => {
+            b.className = 'speed-btn shrink-0 whitespace-nowrap px-2.5 h-7 rounded-lg text-xs font-bold text-[#B5AAA0] hover:text-[#F5F0EA] transition';
+          });
+          btn.className = 'speed-btn shrink-0 whitespace-nowrap px-2.5 h-7 rounded-lg text-xs font-extrabold bg-[#302A26] text-[#D69A56] shadow-sm transition';
+        });
+      });
+
+      // Normal vs Shadowing Mode
+      const normalBtn = document.getElementById('mode-normal-btn');
+      const shadowBtn = document.getElementById('mode-shadow-btn');
+      const pauseConfigWrap = document.getElementById('pause-config-wrap');
+
+      normalBtn.addEventListener('click', () => {
+        state.shadowingMode = false;
+        normalBtn.className = 'shrink-0 whitespace-nowrap px-2.5 h-7 rounded-lg text-xs font-extrabold bg-[#302A26] text-[#D69A56] shadow-sm transition';
+        shadowBtn.className = 'shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 h-7 rounded-lg text-xs font-bold text-[#B5AAA0] hover:text-[#F5F0EA] transition';
+        pauseConfigWrap.classList.add('hidden');
+        pauseConfigWrap.classList.remove('flex');
+      });
+
+      shadowBtn.addEventListener('click', () => {
+        state.shadowingMode = true;
+        shadowBtn.className = 'shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 h-7 rounded-lg text-xs font-extrabold bg-[#302A26] text-[#D69A56] shadow-sm transition';
+        normalBtn.className = 'shrink-0 whitespace-nowrap px-2.5 h-7 rounded-lg text-xs font-bold text-[#B5AAA0] hover:text-[#F5F0EA] transition';
+        pauseConfigWrap.classList.remove('hidden');
+        pauseConfigWrap.classList.add('flex');
+        showToast('Shadowing Mode ON: Audio will pause after each sentence for you to repeat.', 'info');
+      });
+
+      document.querySelectorAll('.pause-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.pauseSetting = btn.dataset.pause;
+          document.querySelectorAll('.pause-btn').forEach((b) => {
+            b.className = 'pause-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg font-semibold bg-[#24201D] text-[#B5AAA0] hover:text-[#F5F0EA] border border-[#3D3530] transition';
+          });
+          btn.className = 'pause-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg font-bold bg-[#D69A56]/20 text-[#D69A56] ring-1 ring-[#D69A56]/50 transition';
+        });
+      });
+
+      // Fine-Tune Modal Controls
+      document.getElementById('open-finetune-btn').addEventListener('click', openFineTuneModal);
+      document.getElementById('finetune-close').addEventListener('click', closeFineTuneModal);
+      document.getElementById('modal-auto-snap-btn').addEventListener('click', autoSnapAllToSilence);
+      document.getElementById('modal-reset-ts-btn').addEventListener('click', resetTimestampsToDefault);
+      document.getElementById('export-ts-btn').addEventListener('click', exportTimestampsJSON);
+      document.getElementById('import-ts-input').addEventListener('change', (e) => {
+        if (e.target.files[0]) importTimestampsJSON(e.target.files[0]);
+      });
+      document.getElementById('tap-sync-toggle-btn').addEventListener('click', () => {
+        if (state.tapSyncActive) stopTapSync();
+        else startTapSync();
+      });
+      document.getElementById('tap-sync-mark-btn').addEventListener('click', markTapSyncBoundary);
+
+      // Vocab Modal Controls
+      document.getElementById('vocab-close').addEventListener('click', closeVocabModal);
+      document.getElementById('vocab-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'vocab-modal') closeVocabModal();
+      });
+      document.getElementById('vocab-speak-btn').addEventListener('click', () => {
+        if (state.currentVocabItem) speakUKWord(state.currentVocabItem.word);
+      });
+      document.getElementById('vocab-flashcard-btn').addEventListener('click', toggleCurrentVocabInFlashcards);
+
+      // Flashcard Modal Controls
+      document.getElementById('open-flashcards-btn').addEventListener('click', () => {
+        renderFlashcardStage();
+        const m = document.getElementById('flashcard-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+      document.getElementById('fc-close').addEventListener('click', () => {
+        const m = document.getElementById('flashcard-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+      document.getElementById('fc-add-all-btn').addEventListener('click', addAllPassageVocabToFlashcards);
+      document.getElementById('fc-toggle-custom-btn').addEventListener('click', () => {
+        document.getElementById('fc-custom-form-wrap').classList.toggle('hidden');
+      });
+      document.getElementById('fc-custom-cancel').addEventListener('click', () => {
+        document.getElementById('fc-custom-form-wrap').classList.add('hidden');
+      });
+      document.getElementById('fc-ai-autofill-btn').addEventListener('click', autoFillCustomWordWithAI);
+      document.getElementById('fc-custom-save').addEventListener('click', () => {
+        const word = document.getElementById('custom-word').value.trim();
+        const zh = document.getElementById('custom-zh').value.trim();
+        const en = document.getElementById('custom-en').value.trim();
+        if (!word || (!zh && !en)) {
+          showToast('Please enter at least the word and a meaning.', 'warning');
+          return;
+        }
+        state.flashcards.unshift({
+          word,
+          slug: word.toLowerCase().replace(/\s+/g, '-'),
+          pos: document.getElementById('custom-pos').value.trim() || 'word',
+          cefr: '',
+          ipa: document.getElementById('custom-ipa').value.trim() || '',
+          zh: zh || en,
+          en: en || zh,
+          example: document.getElementById('custom-example').value.trim() || '',
+          status: 'practice'
+        });
+        saveFlashcards();
+        state.fcIndex = 0;
+        renderFlashcardStage();
+        ['custom-word', 'custom-pos', 'custom-ipa', 'custom-zh', 'custom-en', 'custom-example'].forEach((id) => {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('fc-custom-form-wrap').classList.add('hidden');
+        showToast(`Added "${word}" to Flashcards!`, 'success');
+      });
+
+      document.querySelectorAll('.fc-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.fcFilter = btn.dataset.fcFilter;
+          state.fcIndex = 0;
+          document.querySelectorAll('.fc-filter-btn').forEach((b) => {
+            b.className = 'fc-filter-btn px-2.5 py-1 rounded-lg text-[#B5AAA0] hover:text-[#F5F0EA] font-semibold transition';
+          });
+          btn.className = 'fc-filter-btn px-2.5 py-1 rounded-lg bg-[#302A26] text-[#D69A56] font-bold shadow-sm transition';
+          renderFlashcardStage();
+        });
+      });
+
+      document.getElementById('fc-card-wrapper').addEventListener('click', (e) => {
+        if (e.target.closest('#fc-front-speak') || e.target.closest('#fc-back-link')) return;
+        state.fcFlipped = !state.fcFlipped;
+        document.getElementById('fc-card-inner').style.transform = state.fcFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+      });
+
+      document.getElementById('fc-front-speak').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const deck = getFilteredFlashcards();
+        if (deck[state.fcIndex]) speakUKWord(deck[state.fcIndex].word);
+      });
+
+      document.getElementById('fc-prev-btn').addEventListener('click', () => {
+        state.fcIndex--;
+        renderFlashcardStage();
+      });
+      document.getElementById('fc-next-btn').addEventListener('click', () => {
+        state.fcIndex++;
+        renderFlashcardStage();
+      });
+      document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+        for (let i = state.flashcards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.flashcards[i], state.flashcards[j]] = [state.flashcards[j], state.flashcards[i]];
+        }
+        state.fcIndex = 0;
+        renderFlashcardStage();
+        showToast('Shuffled flashcard deck!', 'info');
+      });
+
+      document.getElementById('fc-mark-practice').addEventListener('click', () => {
+        const deck = getFilteredFlashcards();
+        if (!deck[state.fcIndex]) return;
+        deck[state.fcIndex].status = 'practice';
+        saveFlashcards();
+        renderFlashcardStage();
+      });
+      document.getElementById('fc-mark-mastered').addEventListener('click', () => {
+        const deck = getFilteredFlashcards();
+        if (!deck[state.fcIndex]) return;
+        deck[state.fcIndex].status = 'mastered';
+        saveFlashcards();
+        renderFlashcardStage();
+      });
+      document.getElementById('fc-remove-btn').addEventListener('click', () => {
+        const deck = getFilteredFlashcards();
+        const target = deck[state.fcIndex];
+        if (!target) return;
+        state.flashcards = state.flashcards.filter((c) => c !== target);
+        saveFlashcards();
+        renderFlashcardStage();
+        showToast(`Removed "${target.word}" from deck.`, 'info');
+      });
+
+      // Show/Hide All Textbook Captures & Page Uploads
+      document.getElementById('toggle-all-images-btn').addEventListener('click', () => {
+        state.showAllImages = !state.showAllImages;
+        document.getElementById('toggle-all-images-label').textContent = state.showAllImages ? 'Hide Captures' : 'Show Captures';
+        state.passage.forEach((p) => {
+          document.getElementById(`capture-wrap-${p.id}`)?.classList.toggle('hidden', !state.showAllImages);
+        });
+      });
+
+      document.getElementById('upload-p60').addEventListener('change', (e) => handlePageUpload(60, e.target.files[0]));
+      document.getElementById('upload-p61').addEventListener('change', (e) => handlePageUpload(61, e.target.files[0]));
+      document.getElementById('reset-captures-btn').addEventListener('click', resetCapturesToBuiltIn);
+
+      // Lightbox & Keyboard shortcuts
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeVocabModal();
+          closeFineTuneModal();
+          closeCustomPassageModal();
+          closeWordDrillModal();
+          const fcm = document.getElementById('flashcard-modal');
+          fcm.classList.add('hidden');
+          fcm.classList.remove('flex');
+        }
+        if (e.code === 'Space' && state.tapSyncActive) {
+          e.preventDefault();
+          markTapSyncBoundary();
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 15. EXAM INDEX PAGE LOGIC (SECTION A 6 BUTTONS + SECTIONS B–D)
+     *************************************************************************/
+    const EXAM_PASSAGES = [
+      { id: 'u1t1', unit: 'LE Edge Unit 1 Text 1', pages: 'P.4-5', title: 'Letter from the President of the Student Association', fullStudio: false },
+      { id: 'u1t2', unit: 'LE Edge Unit 1 Text 2', pages: 'P.8-9', title: 'Do you want to be my pen pal?', fullStudio: false },
+      { id: 'u3t1', unit: 'LE Edge Unit 3 Text 1', pages: 'P.56-57', title: 'Dribble, pass and shoot!', fullStudio: false },
+      { id: 'u3t2', unit: 'LE Edge Unit 3 Text 2', pages: 'P.60-61', title: 'A dream comes true', fullStudio: true },
+      { id: 'u4t1', unit: 'LE Edge Unit 4 Text 1', pages: 'P.82-83', title: 'Get in touch with nature!', fullStudio: false },
+      { id: 'u4t2', unit: 'LE Edge Unit 4 Text 2', pages: 'P.86-87', title: 'A wonderful weekend outing', fullStudio: false }
+    ];
+
+    const CUSTOM_PASSAGES_KEY = 'exam_custom_passages_v1';
+    const SEC_C_NOTES_KEY = 'exam_sec_c_notes_v1';
+    const SEC_D_NOTES_KEY = 'exam_sec_d_notes_v1';
+
+    let customPassagesData = {};
+    let activeCustomPassageId = null;
+
+    function switchView(viewName) {
+      const idxEl = document.getElementById('view-index');
+      const stuEl = document.getElementById('view-studio');
+      const tabIdx = document.getElementById('nav-tab-index');
+
+      if (viewName === 'studio') {
+        idxEl.classList.add('hidden');
+        stuEl.classList.remove('hidden');
+        stuEl.classList.add('flex');
+        tabIdx.className = 'shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#302A26] hover:bg-[#3B342F] text-[#F5F0EA] border border-[#473E38] text-xs sm:text-sm font-bold transition';
+        requestAnimationFrame(() => drawWaveform());
+      } else {
+        stuEl.classList.add('hidden');
+        stuEl.classList.remove('flex');
+        idxEl.classList.remove('hidden');
+        tabIdx.className = 'shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D69A56] text-[#1A1512] text-xs sm:text-sm font-extrabold shadow-sm transition';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadCustomPassages() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_PASSAGES_KEY);
+        if (raw) customPassagesData = JSON.parse(raw);
+      } catch (e) {
+        customPassagesData = {};
+      }
+    }
+
+    function saveCustomPassages() {
+      localStorage.setItem(CUSTOM_PASSAGES_KEY, JSON.stringify(customPassagesData));
+      renderSectionAPassages();
+    }
+
+    function renderSectionAPassages() {
+      const list = document.getElementById('sec-a-passages-list');
+      if (!list) return;
+      list.innerHTML = '';
+
+      EXAM_PASSAGES.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        if (p.fullStudio) {
+          btn.className = 'w-full h-full text-left rounded-2xl border-2 border-[#D69A56] bg-gradient-to-br from-[#302A26] via-[#282320] to-[#3B2E1E] hover:border-[#E3A864] p-5 flex flex-col justify-between gap-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all group';
+          btn.innerHTML = `
+            <div class="flex flex-col gap-2 w-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[15px] font-extrabold text-[#D69A56] tracking-wide">${p.unit} (${p.pages})</span>
+              </div>
+              <span class="text-[18px] font-extrabold text-[#F5F0EA] leading-snug group-hover:text-[#E3A864] transition">${p.title}</span>
+            </div>
+            <div class="pt-1 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#D69A56] text-[#1A1512] text-[14px] font-extrabold shadow-sm">▶ Shadowing</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => switchView('studio'));
+        } else {
+          const hasText = Boolean(customPassagesData[p.id]?.text);
+          btn.className = 'w-full h-full text-left rounded-2xl border border-[#3D3530] bg-[#302A26] hover:bg-[#3B342F] hover:border-[#D69A56]/60 p-5 flex flex-col justify-between gap-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all group';
+          btn.innerHTML = `
+            <div class="flex flex-col gap-2 w-full">
+              <span class="text-[15px] font-bold text-[#B5AAA0] group-hover:text-[#D69A56] transition">${p.unit} (${p.pages})</span>
+              <span class="text-[17px] font-bold text-[#F5F0EA] leading-snug">${p.title}</span>
+            </div>
+            <div class="pt-1 flex items-center">
+              <span class="text-[14px] font-semibold ${hasText ? 'text-emerald-300' : 'text-[#8C8177] group-hover:text-[#D69A56]'} transition">${hasText ? '✓ Text Saved — Practice →' : 'Setup / Practice →'}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => openCustomPassageModal(p.id));
+        }
+
+        list.appendChild(btn);
+      });
+    }
+
+    function openCustomPassageModal(id) {
+      const p = EXAM_PASSAGES.find((x) => x.id === id);
+      if (!p) return;
+      activeCustomPassageId = id;
+      document.getElementById('cp-modal-unit').textContent = `${p.unit} (${p.pages})`;
+      document.getElementById('cp-modal-title').textContent = p.title;
+      document.getElementById('cp-textarea').value = (customPassagesData[id]?.text) || '';
+      const m = document.getElementById('custom-passage-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCustomPassageModal() {
+      const m = document.getElementById('custom-passage-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      activeCustomPassageId = null;
+    }
+
+    function createCountdownTimer(initialSeconds, displayId, toggleBtnId, resetBtnId) {
+      let remaining = initialSeconds;
+      let interval = null;
+
+      const format = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      const render = () => {
+        const el = document.getElementById(displayId);
+        if (el) el.textContent = format(remaining);
+      };
+      const stop = () => {
+        if (interval) { clearInterval(interval); interval = null; }
+        const btn = document.getElementById(toggleBtnId);
+        if (btn) btn.textContent = 'Start';
+      };
+
+      document.getElementById(toggleBtnId)?.addEventListener('click', () => {
+        if (interval) {
+          stop();
+        } else {
+          if (remaining <= 0) remaining = initialSeconds;
+          const btn = document.getElementById(toggleBtnId);
+          if (btn) btn.textContent = 'Pause';
+          interval = setInterval(() => {
+            remaining--;
+            render();
+            if (remaining <= 0) {
+              stop();
+              showToast('Time is up!', 'warning');
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById(resetBtnId)?.addEventListener('click', () => {
+        stop();
+        remaining = initialSeconds;
+        render();
+      });
+
+      render();
+      return { reset: () => { stop(); remaining = initialSeconds; render(); } };
+    }
+
+    let drillTimerCtrl = null;
+
+    function rollTenDrillWords() {
+      const poolMap = new Map();
+      VOCAB_BANK.forEach((v) => poolMap.set(v.word.toLowerCase(), v));
+      state.flashcards.forEach((c) => poolMap.set(c.word.toLowerCase(), c));
+      const pool = Array.from(poolMap.values());
+
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const selected = pool.slice(0, 10);
+
+      const grid = document.getElementById('drill-words-grid');
+      grid.innerHTML = '';
+      selected.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-[#24201D] rounded-xl border border-[#3D3530] p-4 flex items-center justify-between gap-3 shadow-sm';
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-[#D69A56] text-[#1A1512] text-[14px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="text-[22px] sm:text-[24px] font-extrabold text-[#F5F0EA] truncate">${item.word}</span>
+            </div>
+            <div class="text-[15px] font-mono text-[#B5AAA0] mt-1 pl-9">UK ${item.ipa || ''}</div>
+          </div>
+          <button type="button" class="shrink-0 px-3.5 py-2 rounded-lg bg-[#D69A56]/15 hover:bg-[#D69A56]/25 text-[#D69A56] border border-[#D69A56]/40 text-[15px] font-bold transition">🔊 UK</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => speakUKWord(item.word));
+        grid.appendChild(card);
+      });
+    }
+
+    function openWordDrillModal() {
+      rollTenDrillWords();
+      if (drillTimerCtrl) drillTimerCtrl.reset();
+      const m = document.getElementById('word-drill-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeWordDrillModal() {
+      if (drillTimerCtrl) drillTimerCtrl.reset();
+      const m = document.getElementById('word-drill-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function initSectionNotes() {
+      const cFields = ['sec-c-topic', 'sec-c-b1', 'sec-c-b2', 'sec-c-b3', 'sec-c-b4'];
+      try {
+        const savedC = JSON.parse(localStorage.getItem(SEC_C_NOTES_KEY) || '{}');
+        cFields.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && savedC[id]) el.value = savedC[id];
+          el?.addEventListener('input', () => {
+            const data = {};
+            cFields.forEach((k) => { data[k] = document.getElementById(k)?.value || ''; });
+            localStorage.setItem(SEC_C_NOTES_KEY, JSON.stringify(data));
+          });
+        });
+      } catch (e) {}
+
+      const dFields = ['sec-d-title', 'sec-d-chars', 'sec-d-plot', 'sec-d-fav'];
+      try {
+        const savedD = JSON.parse(localStorage.getItem(SEC_D_NOTES_KEY) || '{}');
+        dFields.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && savedD[id]) el.value = savedD[id];
+          el?.addEventListener('input', () => {
+            const data = {};
+            dFields.forEach((k) => { data[k] = document.getElementById(k)?.value || ''; });
+            localStorage.setItem(SEC_D_NOTES_KEY, JSON.stringify(data));
+          });
+        });
+      } catch (e) {}
+    }
+
+    function initExamIndexEvents() {
+      document.getElementById('nav-tab-index').addEventListener('click', () => switchView('index'));
+      document.getElementById('studio-back-btn').addEventListener('click', () => switchView('index'));
+
+      document.getElementById('idx-open-fc-btn').addEventListener('click', () => {
+        document.getElementById('open-flashcards-btn').click();
+      });
+      document.getElementById('idx-open-drill-btn').addEventListener('click', openWordDrillModal);
+
+      document.getElementById('cp-close').addEventListener('click', closeCustomPassageModal);
+      document.getElementById('cp-cancel').addEventListener('click', closeCustomPassageModal);
+      document.getElementById('cp-read-uk-btn').addEventListener('click', () => {
+        const txt = document.getElementById('cp-textarea').value.trim();
+        if (!txt) { showToast('Paste some passage text first to listen.', 'warning'); return; }
+        speakUKWord(txt);
+      });
+      document.getElementById('cp-save').addEventListener('click', () => {
+        if (!activeCustomPassageId) return;
+        const txt = document.getElementById('cp-textarea').value.trim();
+        customPassagesData[activeCustomPassageId] = {
+          text: txt,
+          ready: Boolean(txt) || Boolean(customPassagesData[activeCustomPassageId]?.ready)
+        };
+        saveCustomPassages();
+        closeCustomPassageModal();
+        showToast('Saved passage text to browser storage!', 'success');
+      });
+
+      document.getElementById('drill-close').addEventListener('click', closeWordDrillModal);
+      document.getElementById('drill-reroll-btn').addEventListener('click', rollTenDrillWords);
+      drillTimerCtrl = createCountdownTimer(180, 'drill-timer-display', 'drill-timer-start', 'drill-timer-reset');
+
+      createCountdownTimer(180, 'sec-c-prep-display', 'sec-c-prep-toggle', 'sec-c-prep-reset');
+      createCountdownTimer(60, 'sec-c-speak-display', 'sec-c-speak-toggle', 'sec-c-speak-reset');
+      createCountdownTimer(90, 'sec-d-speak-display', 'sec-d-speak-toggle', 'sec-d-speak-reset');
+    }
+
+    /*************************************************************************
+     * 16. THEME TOGGLE (DARK / BRIGHT) & BOOT APPLICATION
+     *************************************************************************/
+    const THEME_STORAGE_KEY = 'oral_studio_theme';
+
+    function applyTheme(theme) {
+      const isBright = theme === 'bright';
+      if (isBright) {
+        document.documentElement.setAttribute('data-theme', 'bright');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const btn = document.getElementById('theme-toggle-btn');
+      const icon = document.getElementById('theme-toggle-icon');
+      if (btn && icon) {
+        icon.textContent = isBright ? '🌙' : '☀️';
+        const label = isBright ? 'Switch to Dark theme' : 'Switch to Bright theme';
+        btn.title = label;
+        btn.setAttribute('aria-label', label);
+      }
+      drawWaveform();
+    }
+
+    function initTheme() {
+      let saved = 'dark';
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+      } catch (e) {}
+      applyTheme(saved);
+
+      document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'bright' ? 'dark' : 'bright';
+        try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
+        applyTheme(next);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      loadSavedTimestamps();
+      loadFlashcards();
+      loadCustomPassages();
+      initBuiltInCaptures();
+      renderParagraphCards();
+      refreshTimeBadges();
+      initEventListeners();
+
+      renderSectionAPassages();
+      initSectionNotes();
+      initExamIndexEvents();
+
+      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+
+      const saved = await loadAudioFromDB();
+      if (saved && saved.file) {
+        loadAudioFile(saved.file, false);
+      }
+    });
+  </script>
+</body>
+</html>
