@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Section B · Vocabulary Studio (Units 1, 3, 4)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: { extend: { fontFamily: { sans: ['Inter','system-ui','-apple-system','sans-serif'] } } }
+  };
+</script>
+<style>
+  :root{
+    --bg-page:#191614; --bg-header:#201C19; --bg-card:#24201D; --bg-elevated:#2E2925;
+    --bg-hover:#3B342F; --border-main:#3D3530;
+    --text-primary:#F5F0EA; --text-secondary:#B8ACA1; --text-muted:#8E8379;
+    --accent-gold:#D69A56; --accent-gold-hover:#E3A864; --accent-gold-text:#191614;
+    --accent-copper:#B86B4B; --accent-copper-hover:#C87856;
+    --chip-bg:#2E2925; --chip-active-bg:#D69A56; --chip-active-text:#191614;
+    --ring:#D69A56;
+  }
+  [data-theme="bright"]{
+    --bg-page:#FBF8F3; --bg-header:#FFFFFF; --bg-card:#FFFFFF; --bg-elevated:#F2ECE3;
+    --bg-hover:#E7DEC0; --border-main:#E6DDD2;
+    --text-primary:#261F1B; --text-secondary:#63574E; --text-muted:#8A7D73;
+    --accent-gold:#A66224; --accent-gold-hover:#8F521B; --accent-gold-text:#FFFFFF;
+    --accent-copper:#9C5236; --accent-copper-hover:#85432A;
+    --chip-bg:#F2ECE3; --chip-active-bg:#A66224; --chip-active-text:#FFFFFF;
+    --ring:#A66224;
+  }
+  body{
+    background:var(--bg-page); color:var(--text-primary);
+    font-size:17px; line-height:1.6;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .t-bg-page{background:var(--bg-page);}
+  .t-bg-header{background:var(--bg-header);}
+  .t-bg-card{background:var(--bg-card);}
+  .t-bg-elevated{background:var(--bg-elevated);}
+  .t-hover-bg:hover{background:var(--bg-hover);}
+  .t-border{border-color:var(--border-main);}
+  .t-text-primary{color:var(--text-primary);}
+  .t-text-secondary{color:var(--text-secondary);}
+  .t-text-muted{color:var(--text-muted);}
+  .t-accent{color:var(--accent-gold);}
+  .t-bg-gold{background:var(--accent-gold);color:var(--accent-gold-text);}
+  .t-bg-gold:hover{background:var(--accent-gold-hover);}
+  .t-bg-copper{background:var(--accent-copper);color:#fff;}
+  .t-bg-copper:hover{background:var(--accent-copper-hover);}
+
+  .tab-btn{
+    background:var(--chip-bg); color:var(--text-secondary);
+    border:1px solid var(--border-main); transition:all .18s ease;
+  }
+  .tab-btn:hover{background:var(--bg-hover); color:var(--text-primary);}
+  .tab-btn.active{
+    background:var(--chip-active-bg); color:var(--chip-active-text);
+    border-color:var(--chip-active-bg); font-weight:800;
+    box-shadow:0 2px 10px rgba(214,154,86,.25);
+  }
+  .chip{
+    background:var(--bg-card); color:var(--text-secondary);
+    border:1px solid var(--border-main); transition:all .18s ease;
+  }
+  .chip:hover{background:var(--bg-hover); color:var(--text-primary);}
+  .chip.active{
+    background:var(--accent-gold); color:var(--accent-gold-text);
+    border-color:var(--accent-gold); font-weight:800;
+  }
+
+  .word-card{
+    background:var(--bg-card);
+    border:1px solid var(--border-main);
+    border-radius:16px;
+    padding:16px 18px;
+    display:flex; flex-direction:column; gap:10px;
+    transition:all .2s ease;
+    position:relative; overflow:hidden;
+  }
+  .word-card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:var(--accent-gold); opacity:0; transition:opacity .2s ease;
+  }
+  .word-card:hover{border-color:var(--accent-gold); transform:translateY(-1px);}
+  .word-card.active{
+    border-color:var(--accent-gold);
+    box-shadow:0 0 0 2px rgba(214,154,86,.45), 0 6px 20px rgba(0,0,0,.18);
+    background:var(--bg-elevated);
+  }
+  .word-card.active::before{opacity:1;}
+
+  .num-badge{
+    font-variant-numeric:tabular-nums;
+    background:var(--bg-elevated);
+    border:1px solid var(--border-main);
+    color:var(--accent-gold);
+    font-weight:800; font-size:13px;
+    width:30px; height:30px; border-radius:9px;
+    display:inline-flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .word-card.active .num-badge{
+    background:var(--accent-gold); color:var(--accent-gold-text); border-color:var(--accent-gold);
+  }
+  .word-title{
+    font-size:22px; font-weight:800; letter-spacing:-.01em; line-height:1.2;
+    color:var(--text-primary);
+  }
+  .ipa{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:15px; color:var(--text-secondary); }
+  .meaning{ font-size:16px; color:var(--text-primary); line-height:1.55; }
+  .meaning-label{
+    font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text-muted);
+  }
+  .zh-pill{
+    align-self:flex-start;
+    background:rgba(214,154,86,.14);
+    border:1px solid rgba(214,154,86,.35);
+    color:var(--accent-gold);
+    font-size:15px; font-weight:700;
+    padding:3px 10px; border-radius:999px;
+  }
+  [data-theme="bright"] .zh-pill{background:#FEF3C7; border-color:#FDE68A; color:#78350F;}
+
+  .group-tag{
+    font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .play-word-btn{
+    flex-shrink:0;
+    width:42px; height:42px; border-radius:12px;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:rgba(214,154,86,.14);
+    border:1px solid rgba(214,154,86,.45);
+    color:var(--accent-gold);
+    transition:all .18s ease;
+  }
+  .play-word-btn:hover{background:rgba(214,154,86,.28); transform:scale(1.04);}
+  .play-word-btn.playing{
+    background:var(--accent-gold); color:var(--accent-gold-text); border-color:var(--accent-gold);
+    animation:pulseGlow 1.1s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 0 0 0 rgba(214,154,86,.5);}
+    50%{box-shadow:0 0 0 8px rgba(214,154,86,0);}
+  }
+
+  .progress-track{
+    height:8px; border-radius:999px; background:var(--bg-elevated);
+    border:1px solid var(--border-main); overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,var(--accent-gold),var(--accent-copper));
+    transition:width .25s ease;
+  }
+
+  .no-scrollbar::-webkit-scrollbar{display:none;}
+  .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-track{background:var(--bg-page);}
+  ::-webkit-scrollbar-thumb{background:var(--border-main);border-radius:9999px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+<!-- ================= HEADER ================= -->
+<header class="t-bg-header border-b t-border shadow-sm sticky top-0 z-40">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl t-bg-gold font-extrabold flex items-center justify-center text-xl shadow-sm shrink-0">🇬🇧</div>
+      <div class="leading-tight">
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight t-text-primary">Section B · Reading of Words</h1>
+        <p class="text-[13px] sm:text-[14px] t-text-secondary">Units 1, 3 &amp; 4 — British pronunciation with PDF meanings</p>
+      </div>
+    </div>
+    <button id="theme-toggle" type="button" title="Toggle theme"
+      class="w-10 h-10 rounded-full t-bg-elevated t-hover-bg border t-border inline-flex items-center justify-center text-lg shadow-sm transition">
+      <span id="theme-icon">☀️</span>
+    </button>
+  </div>
+</header>
+
+<main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col gap-5">
+
+  <!-- ================= UNIT TABS ================= -->
+  <section class="t-bg-card rounded-2xl border t-border shadow-md p-4 sm:p-5 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" data-unit="u1" class="unit-btn tab-btn active min-h-[46px] px-5 py-2 rounded-xl text-[16px] font-bold">Unit 1</button>
+      <button type="button" data-unit="u3" class="unit-btn tab-btn min-h-[46px] px-5 py-2 rounded-xl text-[16px] font-bold">Unit 3</button>
+      <button type="button" data-unit="u4" class="unit-btn tab-btn min-h-[46px] px-5 py-2 rounded-xl text-[16px] font-bold">Unit 4</button>
+      <span id="unit-count" class="ml-auto text-[14px] font-bold t-accent t-bg-elevated border t-border px-3 py-1.5 rounded-full">0 words</span>
+    </div>
+
+    <div>
+      <h2 id="unit-title" class="text-[22px] sm:text-[26px] font-extrabold t-text-primary tracking-tight leading-tight">Unit 1</h2>
+      <p id="unit-subtitle" class="text-[15px] t-text-secondary mt-0.5"></p>
+    </div>
+
+    <div id="group-chips" class="flex flex-wrap items-center gap-2"></div>
+  </section>
+
+  <!-- ================= PLAYER TOOLBAR ================= -->
+  <section class="t-bg-card rounded-2xl border t-border shadow-md p-4 sm:p-5 flex flex-col gap-4">
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <button id="play-all-btn" type="button"
+        class="min-h-[48px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl t-bg-gold text-[16px] font-extrabold shadow-sm transition">
+        <svg id="play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="pause-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <span id="play-all-label">Play All Words</span>
+      </button>
+
+      <button id="stop-btn" type="button" disabled
+        class="min-h-[48px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl t-bg-elevated t-hover-bg t-text-primary border t-border text-[15px] font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+        <span>Stop</span>
+      </button>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <span class="text-[14px] font-bold t-text-secondary whitespace-nowrap">Pause between words:</span>
+        <div class="inline-flex items-center t-bg-page border t-border p-1 rounded-xl">
+          <button type="button" data-pause="1000" class="pause-btn px-3 h-8 rounded-lg text-[14px] font-bold t-text-secondary transition">1.0s</button>
+          <button type="button" data-pause="1500" class="pause-btn px-3 h-8 rounded-lg text-[14px] font-extrabold t-bg-elevated t-accent shadow-sm transition">1.5s</button>
+          <button type="button" data-pause="2000" class="pause-btn px-3 h-8 rounded-lg text-[14px] font-bold t-text-secondary transition">2.0s</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div class="inline-flex items-center t-bg-page border t-border p-1 rounded-xl">
+        <button type="button" data-rate="0.75" class="rate-btn px-3 h-8 rounded-lg text-[14px] font-bold t-text-secondary transition">0.75x</button>
+        <button type="button" data-rate="0.9" class="rate-btn px-3 h-8 rounded-lg text-[14px] font-extrabold t-bg-elevated t-accent shadow-sm transition">0.9x</button>
+        <button type="button" data-rate="1.0" class="rate-btn px-3 h-8 rounded-lg text-[14px] font-bold t-text-secondary transition">1.0x</button>
+      </div>
+      <span class="text-[13px] t-text-muted hidden sm:inline">UK voice · <span id="voice-status">loading…</span></span>
+    </div>
+
+    <div class="flex flex-col gap-1.5 pt-1 border-t t-border">
+      <div class="flex items-center justify-between text-[14px] font-semibold">
+        <span id="now-playing" class="t-text-secondary truncate">Ready — press “Play All Words”.</span>
+        <span id="play-counter" class="font-mono tabular-nums t-accent font-bold shrink-0">0 / 0</span>
+      </div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= WORD GRID ================= -->
+  <section>
+    <div id="word-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </section>
+
+  <p class="text-[13px] t-text-muted text-center pb-2">
+    Unit 1 meanings are taken word-for-word from the textbook PDF. Unit 3 &amp; 4 meanings are simplified dictionary definitions of the words as used in the passages.
+  </p>
+</main>
+
+<footer class="border-t t-border t-bg-header mt-auto">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-center text-[13px] t-text-muted">
+    Section B Vocabulary Studio — Unit 1 · Unit 3 · Unit 4
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   1. DATA — Unit 1 meanings are EXACT quotes from Unit1.pdf
+   ===================================================================== */
+const DATA = {
+  u1: {
+    label: "Unit 1",
+    title: "Unit 1 — People in School, Parts of a School & Personality",
+    subtitle: "Meanings quoted exactly from the Unit 1 textbook pages.",
+    groups: [
+      {
+        id: "people",
+        label: "People in School",
+        words: [
+          { word: "class teacher", ipa: "/ˈklɑːs ˌtiːtʃə/", zh: "班主任",
+            en: "Our class teacher teaches us Mathematics. She is very kind and patient." },
+          { word: "coach", ipa: "/kəʊtʃ/", zh: "教練",
+            en: "Miss Jones is the new coach training our school basketball team." },
+          { word: "counsellor", ipa: "/ˈkaʊn.səl.ə/", zh: "輔導員",
+            en: "We can talk to the school counsellor when we have study problems." },
+          { word: "janitor", ipa: "/ˈdʒæn.ɪ.tə/", zh: "校工",
+            en: "The school janitor cleans the school every day." },
+          { word: "librarian", ipa: "/laɪˈbreə.ri.ən/", zh: "圖書館管理員",
+            en: "Our school librarian helps us to find any books we need." },
+          { word: "class monitor", ipa: "/ˈklɑːs ˌmɒn.ɪ.tə/", zh: "班長",
+            en: "Our class monitor collects our homework every day." },
+          { word: "principal", ipa: "/ˈprɪn.sə.pəl/", zh: "校長",
+            en: "Our principal greets us at the school entrance every morning." },
+          { word: "school secretary", ipa: "/skuːl ˈsek.rə.tri/", zh: "校務處秘書",
+            en: "The school secretary answers the phone and keeps school records." }
+        ]
+      },
+      {
+        id: "places",
+        label: "Parts of a School",
+        words: [
+          { word: "basketball court", ipa: "/ˈbɑː.skɪt.bɔːl kɔːt/", zh: "籃球場",
+            en: "An outdoor area with hoops where students play basketball." },
+          { word: "canteen", ipa: "/kænˈtiːn/", zh: "食堂",
+            en: "A place at school where students buy and eat their meals." },
+          { word: "classroom", ipa: "/ˈklɑːs.ruːm/", zh: "課室",
+            en: "A room in a school where lessons are taught." },
+          { word: "corridor", ipa: "/ˈkɒr.ɪ.dɔː/", zh: "走廊",
+            en: "A long narrow passage between rooms in a building." },
+          { word: "hall", ipa: "/hɔːl/", zh: "禮堂",
+            en: "A large room used for assemblies, talks and school events." },
+          { word: "laboratory", ipa: "/ləˈbɒr.ə.tri/", zh: "實驗室",
+            en: "A room with special equipment for doing science experiments." },
+          { word: "library", ipa: "/ˈlaɪ.brər.i/", zh: "圖書館",
+            en: "A place with many books that students can read or borrow." },
+          { word: "playground", ipa: "/ˈpleɪ.ɡraʊnd/", zh: "操場",
+            en: "An outdoor area where students play during breaks." },
+          { word: "sick room", ipa: "/ˈsɪk ruːm/", zh: "醫療室",
+            en: "A room where students can rest when they feel unwell." },
+          { word: "tuck shop", ipa: "/ˈtʌk ʃɒp/", zh: "小食部",
+            en: "A small shop at school that sells snacks and drinks." }
+        ]
+      },
+      {
+        id: "personality",
+        label: "Adjectives to Describe Personality",
+        words: [
+          { word: "adventurous", ipa: "/ədˈven.tʃər.əs/", zh: "愛冒險的",
+            en: "Jenny is an adventurous person who loves challenging herself." },
+          { word: "clumsy", ipa: "/ˈklʌm.zi/", zh: "笨手笨腳的",
+            en: "Jeffrey is quite clumsy and often injures himself." },
+          { word: "creative", ipa: "/kriˈeɪ.tɪv/", zh: "有創意的",
+            en: "Kate is very creative and has lots of ideas for new recipes." },
+          { word: "kind", ipa: "/kaɪnd/", zh: "善良的",
+            en: "Jason is a kind person. He cares about others' feelings." },
+          { word: "outgoing", ipa: "/ˌaʊtˈɡəʊ.ɪŋ/", zh: "外向的",
+            en: "Grace is outgoing — she loves making new friends." },
+          { word: "patient", ipa: "/ˈpeɪ.ʃənt/", zh: "有耐心的",
+            en: "Mrs Brown is a patient teacher who answers every question we ask." }
+        ]
+      }
+    ]
+  },
+
+  u3: {
+    label: "Unit 3",
+    title: "Unit 3 — Basketball & A Dream Comes True",
+    subtitle: "Key vocabulary from Unit 3 Text 1 (Dribble, pass and shoot!) and Text 2 (A dream comes true).",
+    groups: [
+      {
+        id: "t1",
+        label: "Text 1 · Basketball",
+        words: [
+          { word: "dribble", ipa: "/ˈdrɪb.əl/", zh: "運球",
+            en: "To move the ball forward by bouncing it with your hand." },
+          { word: "hoop", ipa: "/huːp/", zh: "籃框",
+            en: "A circular ring that players try to shoot the ball through." },
+          { word: "origin", ipa: "/ˈɒr.ɪ.dʒɪn/", zh: "起源",
+            en: "The point or time at which something begins." },
+          { word: "bleak", ipa: "/bliːk/", zh: "陰冷的",
+            en: "Cold, grey and unpleasant, used about weather." },
+          { word: "pastime", ipa: "/ˈpɑːs.taɪm/", zh: "消遣",
+            en: "An activity that you do for enjoyment in your free time." },
+          { word: "popularity", ipa: "/ˌpɒp.jəˈlær.ə.ti/", zh: "受歡迎程度",
+            en: "The state of being liked or enjoyed by many people." },
+          { word: "league", ipa: "/liːɡ/", zh: "聯賽",
+            en: "A group of teams that compete against each other." },
+          { word: "spectators", ipa: "/spekˈteɪ.təz/", zh: "觀眾",
+            en: "People who watch a game or an event." },
+          { word: "variation", ipa: "/ˌveə.riˈeɪ.ʃən/", zh: "變體",
+            en: "A form of something that is slightly different from others." },
+          { word: "veterans", ipa: "/ˈvet.ər.ənz/", zh: "退伍軍人",
+            en: "People who have served in the armed forces, especially in a war." },
+          { word: "rehabilitation", ipa: "/ˌriː.həˌbɪl.ɪˈteɪ.ʃən/", zh: "康復",
+            en: "The process of returning to a normal, healthy life after illness or injury." },
+          { word: "debuted", ipa: "/ˈdeɪ.bjuːd/", zh: "首次亮相",
+            en: "Appeared or was shown in public for the first time." }
+        ]
+      },
+      {
+        id: "t2",
+        label: "Text 2 · A Dream Comes True",
+        words: [
+          { word: "victory", ipa: "/ˈvɪk.tər.i/", zh: "勝利",
+            en: "Success in a game, competition or battle." },
+          { word: "stardom", ipa: "/ˈstɑː.dəm/", zh: "明星地位",
+            en: "The state of being a very famous performer or athlete." },
+          { word: "inherited", ipa: "/ɪnˈher.ɪ.tɪd/", zh: "遺傳",
+            en: "Received a quality, ability or possession from your parents." },
+          { word: "suspended", ipa: "/səˈspen.dɪd/", zh: "暫停",
+            en: "Stopped for a period of time." },
+          { word: "achievement", ipa: "/əˈtʃiːv.mənt/", zh: "成就",
+            en: "Something good that you succeed in doing through effort." },
+          { word: "insisted", ipa: "/ɪnˈsɪs.tɪd/", zh: "堅持",
+            en: "Said firmly that something must happen or be done." },
+          { word: "guidance", ipa: "/ˈɡaɪ.dəns/", zh: "指導",
+            en: "Help and advice given to someone to help them decide or improve." },
+          { word: "nail-biting", ipa: "/ˈneɪlˌbaɪ.tɪŋ/", zh: "緊張刺激的",
+            en: "Very exciting and tense because you do not know what will happen." },
+          { word: "marvelled", ipa: "/ˈmɑː.vəld/", zh: "驚嘆",
+            en: "Felt great wonder or admiration about something." },
+          { word: "household name", ipa: "/ˈhaʊs.həʊld neɪm/", zh: "家喻戶曉的名字",
+            en: "A person or thing that is known by almost everyone." },
+          { word: "regime", ipa: "/reɪˈʒiːm/", zh: "訓練制度",
+            en: "A regular system or plan of training, diet or rules." },
+          { word: "outmanoeuvre", ipa: "/ˌaʊt.məˈnuː.və/", zh: "智取",
+            en: "To gain an advantage over someone by acting more cleverly." }
+        ]
+      }
+    ]
+  },
+
+  u4: {
+    label: "Unit 4",
+    title: "Unit 4 — Camping & A Weekend Outing",
+    subtitle: "Key vocabulary from Unit 4 Text 1 (Get in touch with nature!) and Text 2 (A wonderful weekend outing).",
+    groups: [
+      {
+        id: "t1",
+        label: "Text 1 · Get in Touch with Nature!",
+        words: [
+          { word: "restful", ipa: "/ˈrest.fəl/", zh: "寧靜的",
+            en: "Peaceful and relaxing." },
+          { word: "hectic", ipa: "/ˈhek.tɪk/", zh: "忙碌的",
+            en: "Very busy and full of activity." },
+          { word: "survival", ipa: "/səˈvaɪ.vəl/", zh: "生存",
+            en: "The state of continuing to live in difficult conditions." },
+          { word: "first aid", ipa: "/ˌfɜːst ˈeɪd/", zh: "急救",
+            en: "Basic medical help given to someone before a doctor arrives." },
+          { word: "independent", ipa: "/ˌɪn.dɪˈpen.dənt/", zh: "獨立的",
+            en: "Able to do things by yourself without help from others." },
+          { word: "relieve", ipa: "/rɪˈliːv/", zh: "舒緩",
+            en: "To make a bad feeling or pain less strong." },
+          { word: "hustle and bustle", ipa: "/ˌhʌs.əl ən ˈbʌs.əl/", zh: "熙熙攘攘",
+            en: "Busy, noisy activity with lots of people moving around." },
+          { word: "immerse", ipa: "/ɪˈmɜːs/", zh: "沉浸",
+            en: "To become completely involved in an activity or place." },
+          { word: "rejuvenating", ipa: "/rɪˈdʒuː.və.neɪ.tɪŋ/", zh: "令人恢復活力的",
+            en: "Making you feel young, fresh and full of energy again." },
+          { word: "stargazing", ipa: "/ˈstɑː.ɡeɪ.zɪŋ/", zh: "觀星",
+            en: "Looking at the stars in the night sky." },
+          { word: "cherish", ipa: "/ˈtʃer.ɪʃ/", zh: "珍惜",
+            en: "To love and value something very much." },
+          { word: "spectacular", ipa: "/spekˈtæk.jə.lə/", zh: "壯觀的",
+            en: "Very impressive, exciting or beautiful to look at." }
+        ]
+      },
+      {
+        id: "t2",
+        label: "Text 2 · A Wonderful Weekend Outing",
+        words: [
+          { word: "skyline", ipa: "/ˈskaɪ.laɪn/", zh: "天際線",
+            en: "The outline of buildings against the sky." },
+          { word: "destination", ipa: "/ˌdes.tɪˈneɪ.ʃən/", zh: "目的地",
+            en: "The place where someone is going." },
+          { word: "glimpse", ipa: "/ɡlɪmps/", zh: "一瞥",
+            en: "A quick look at something, often without seeing it fully." },
+          { word: "rural", ipa: "/ˈrʊə.rəl/", zh: "鄉村的",
+            en: "Relating to the countryside rather than the city." },
+          { word: "architecture", ipa: "/ˈɑː.kɪ.tek.tʃə/", zh: "建築",
+            en: "The style and design of buildings." },
+          { word: "alleyways", ipa: "/ˈæl.i.weɪz/", zh: "小巷",
+            en: "Narrow passages between or behind buildings." },
+          { word: "heritage", ipa: "/ˈher.ɪ.tɪdʒ/", zh: "文化遺產",
+            en: "Traditions, buildings and culture passed down from the past." },
+          { word: "folklore", ipa: "/ˈfəʊk.lɔː/", zh: "民間傳說",
+            en: "Traditional stories, beliefs and customs of a community." },
+          { word: "handicraft", ipa: "/ˈhæn.dɪ.krɑːft/", zh: "手工藝品",
+            en: "Objects made by hand rather than by machine." },
+          { word: "buzzing", ipa: "/ˈbʌz.ɪŋ/", zh: "熱鬧的",
+            en: "Full of noise, movement and activity." },
+          { word: "upmarket", ipa: "/ˌʌpˈmɑː.kɪt/", zh: "高檔的",
+            en: "Expensive and intended for people with a lot of money." },
+          { word: "bargain hunter", ipa: "/ˈbɑː.ɡən ˌhʌn.tə/", zh: "愛買便宜貨的人",
+            en: "A person who looks for things to buy at low prices." }
+        ]
+      }
+    ]
+  }
+};
+
+const UNIT_ORDER = ["u1", "u3", "u4"];
+
+/* =====================================================================
+   2. STATE
+   ===================================================================== */
+let currentUnit = "u1";
+let currentGroup = "all";          // "all" or a group id
+let visibleWords = [];             // [{...word, groupLabel}]
+let pauseMs = 1500;
+let rate = 0.9;
+let playToken = 0;
+let isPlayingAll = false;
+let pauseTimer = null;
+let currentIndex = -1;
+
+/* =====================================================================
+   3. SPEECH ENGINE (UK voice, promise-based, with safety timeout)
+   ===================================================================== */
+const synth = window.speechSynthesis;
+let ukVoice = null;
+
+function pickVoice() {
+  if (!synth) return;
+  const voices = synth.getVoices();
+  if (!voices.length) return;
+
+  const score = (v) => {
+    let s = 0;
+    const n = (v.name || "").toLowerCase();
+    const l = (v.lang || "").toLowerCase();
+    if (l === "en-gb" || l === "en_gb") s += 100;
+    else if (l.startsWith("en")) s += 40;
+    else return -1;
+    if (/female|woman|serena|kate|sonia|libby|hazel|susan|google uk english female/.test(n)) s += 30;
+    if (/google/.test(n)) s += 20;
+    if (/natural|premium|enhanced/.test(n)) s += 15;
+    if (/daniel|arthur|male/.test(n)) s -= 5;
+    return s;
+  };
+
+  const ranked = voices
+    .map(v => ({ v, s: score(v) }))
+    .filter(x => x.s >= 0)
+    .sort((a, b) => b.s - a.s);
+
+  ukVoice = ranked.length ? ranked[0].v : null;
+
+  const statusEl = document.getElementById("voice-status");
+  if (statusEl) {
+    statusEl.textContent = ukVoice
+      ? `${ukVoice.name} (${ukVoice.lang})`
+      : "device default English voice";
+  }
+}
+
+if (synth) {
+  pickVoice();
+  synth.onvoiceschanged = pickVoice;
+  setTimeout(pickVoice, 400);
+  setTimeout(pickVoice, 1200);
+}
+
+function speak(text, rateValue) {
+  return new Promise((resolve) => {
+    if (!synth) { setTimeout(resolve, 600); return; }
+
+    try { synth.cancel(); } catch (e) {}
+
+    const utter = new SpeechSynthesisUtterance(text);
+    if (ukVoice) utter.voice = ukVoice;
+    utter.lang = "en-GB";
+    utter.rate = rateValue;
+    utter.pitch = 1;
+    utter.volume = 1;
+
+    let finished = false;
+    const done = () => { if (!finished) { finished = true; resolve(); } };
+
+    utter.onend = done;
+    utter.onerror = done;
+
+    // Safety net in case onend never fires on some browsers
+    const estimate = Math.max(1400, text.length * 115 / rateValue + 900);
+    setTimeout(done, estimate);
+
+    try { synth.speak(utter); } catch (e) { done(); }
+  });
+}
+
+function cancelSpeech() {
+  if (synth) { try { synth.cancel(); } catch (e) {} }
+}
+
+/* =====================================================================
+   4. RENDER
+   ===================================================================== */
+function wordsFor(unitKey, groupId) {
+  const unit = DATA[unitKey];
+  const out = [];
+  unit.groups.forEach(g => {
+    if (groupId !== "all" && g.id !== groupId) return;
+    g.words.forEach(w => out.push({ ...w, groupLabel: g.label, groupId: g.id }));
+  });
+  return out;
+}
+
+function renderChips() {
+  const unit = DATA[currentUnit];
+  const wrap = document.getElementById("group-chips");
+  wrap.innerHTML = "";
+
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "chip min-h-[42px] px-4 py-1.5 rounded-xl text-[15px] font-bold" +
+    (currentGroup === "all" ? " active" : "");
+  allBtn.textContent = "All Words";
+  allBtn.addEventListener("click", () => { currentGroup = "all"; refreshUnit(); });
+  wrap.appendChild(allBtn);
+
+  unit.groups.forEach(g => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip min-h-[42px] px-4 py-1.5 rounded-xl text-[15px] font-bold" +
+      (currentGroup === g.id ? " active" : "");
+    btn.textContent = g.label;
+    btn.addEventListener("click", () => { currentGroup = g.id; refreshUnit(); });
+    wrap.appendChild(btn);
+  });
+}
+
+function renderWords() {
+  const grid = document.getElementById("word-grid");
+  grid.innerHTML = "";
+
+  visibleWords.forEach((w, i) => {
+    const card = document.createElement("article");
+    card.className = "word-card";
+    card.dataset.index = String(i);
+
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <span class="num-badge">${String(i + 1).padStart(2, "0")}</span>
+          <div class="min-w-0">
+            <h3 class="word-title break-words">${escapeHtml(w.word)}</h3>
+            <p class="ipa mt-0.5">${escapeHtml(w.ipa)}</p>
+            <p class="group-tag mt-1">${escapeHtml(w.groupLabel)}</p>
+          </div>
+        </div>
+        <button type="button" class="play-word-btn" data-play-index="${i}"
+                aria-label="Play pronunciation of ${escapeHtml(w.word)}">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <span class="meaning-label">English meaning</span>
+        <p class="meaning">${escapeHtml(w.en)}</p>
+      </div>
+
+      <span class="zh-pill">${escapeHtml(w.zh)}</span>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll("[data-play-index]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.playIndex);
+      playSingle(idx);
+    });
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function refreshUnit() {
+  const unit = DATA[currentUnit];
+  document.getElementById("unit-title").textContent = unit.title;
+  document.getElementById("unit-subtitle").textContent = unit.subtitle;
+
+  visibleWords = wordsFor(currentUnit, currentGroup);
+
+  document.getElementById("unit-count").textContent = `${visibleWords.length} words`;
+  renderChips();
+  renderWords();
+  resetPlayerUI();
+}
+
+/* =====================================================================
+   5. PLAYBACK
+   ===================================================================== */
+function setActiveIndex(idx) {
+  currentIndex = idx;
+  const cards = document.querySelectorAll(".word-card");
+  cards.forEach((c, i) => {
+    c.classList.toggle("active", i === idx);
+  });
+  document.querySelectorAll(".play-word-btn").forEach((b, i) => {
+    b.classList.toggle("playing", i === idx);
+  });
+
+  if (idx >= 0 && cards[idx]) {
+    cards[idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+function updateProgress(doneCount) {
+  const total = visibleWords.length;
+  const pct = total ? (doneCount / total) * 100 : 0;
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("play-counter").textContent = `${doneCount} / ${total}`;
+}
+
+function setNowPlaying(text) {
+  document.getElementById("now-playing").textContent = text;
+}
+
+function setPlayingUI(playing) {
+  isPlayingAll = playing;
+  document.getElementById("play-icon").classList.toggle("hidden", playing);
+  document.getElementById("pause-icon").classList.toggle("hidden", !playing);
+  document.getElementById("play-all-label").textContent = playing ? "Playing…" : "Play All Words";
+  document.getElementById("stop-btn").disabled = !playing;
+}
+
+function resetPlayerUI() {
+  playToken++;
+  isPlayingAll = false;
+  if (pauseTimer) { clearTimeout(pauseTimer); pauseTimer = null; }
+  cancelSpeech();
+  setActiveIndex(-1);
+  setPlayingUI(false);
+  updateProgress(0);
+  setNowPlaying("Ready — press “Play All Words”.");
+}
+
+function waitPause(ms, token) {
+  return new Promise((resolve) => {
+    pauseTimer = setTimeout(() => {
+      pauseTimer = null;
+      resolve(token === playToken);
+    }, ms);
+  });
+}
+
+async function playAll() {
+  if (!visibleWords.length) return;
+
+  const token = ++playToken;
+  setPlayingUI(true);
+  updateProgress(0);
+
+  for (let i = 0; i < visibleWords.length; i++) {
+    if (token !== playToken) return;         // stopped / restarted
+
+    const w = visibleWords[i];
+    setActiveIndex(i);
+    setNowPlaying(`Playing: ${w.word}`);
+    updateProgress(i);
+
+    await speak(w.word, rate);
+
+    if (token !== playToken) return;
+
+    updateProgress(i + 1);
+
+    if (i < visibleWords.length - 1) {
+      setNowPlaying(`Pause ${(pauseMs / 1000).toFixed(1)}s — next: ${visibleWords[i + 1].word}`);
+      const stillValid = await waitPause(pauseMs, token);
+      if (!stillValid) return;
+    }
+  }
+
+  if (token !== playToken) return;
+
+  setActiveIndex(-1);
+  setPlayingUI(false);
+  setNowPlaying("Finished — all words played.");
+}
+
+async function playSingle(idx) {
+  // Stop any running "Play All" first
+  playToken++;
+  if (pauseTimer) { clearTimeout(pauseTimer); pauseTimer = null; }
+  cancelSpeech();
+  setPlayingUI(false);
+
+  const token = playToken;
+  const w = visibleWords[idx];
+  if (!w) return;
+
+  setActiveIndex(idx);
+  setNowPlaying(`Playing: ${w.word}`);
+
+  await speak(w.word, rate);
+
+  if (token === playToken) {
+    setActiveIndex(-1);
+    setNowPlaying("Ready — press “Play All Words”.");
+  }
+}
+
+function stopAll() {
+  playToken++;
+  isPlayingAll = false;
+  if (pauseTimer) { clearTimeout(pauseTimer); pauseTimer = null; }
+  cancelSpeech();
+  setActiveIndex(-1);
+  setPlayingUI(false);
+  setNowPlaying("Stopped.");
+}
+
+/* =====================================================================
+   6. EVENT WIRING
+   ===================================================================== */
+document.querySelectorAll(".unit-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.unit;
+    if (key === currentUnit) return;
+    currentUnit = key;
+    currentGroup = "all";
+    document.querySelectorAll(".unit-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === key);
+    });
+    resetPlayerUI();
+    refreshUnit();
+  });
+});
+
+document.querySelectorAll(".pause-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    pauseMs = Number(btn.dataset.pause);
+    document.querySelectorAll(".pause-btn").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("t-bg-elevated", on);
+      b.classList.toggle("t-accent", on);
+      b.classList.toggle("font-extrabold", on);
+      b.classList.toggle("shadow-sm", on);
+      b.classList.toggle("t-text-secondary", !on);
+      b.classList.toggle("font-bold", !on);
+    });
+  });
+});
+
+document.querySelectorAll(".rate-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    rate = Number(btn.dataset.rate);
+    document.querySelectorAll(".rate-btn").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("t-bg-elevated", on);
+      b.classList.toggle("t-accent", on);
+      b.classList.toggle("font-extrabold", on);
+      b.classList.toggle("shadow-sm", on);
+      b.classList.toggle("t-text-secondary", !on);
+      b.classList.toggle("font-bold", !on);
+    });
+  });
+});
+
+document.getElementById("play-all-btn").addEventListener("click", () => {
+  if (isPlayingAll) { stopAll(); return; }
+  playAll();
+});
+
+document.getElementById("stop-btn").addEventListener("click", stopAll);
+
+// Theme toggle
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const html = document.documentElement;
+  const isBright = html.getAttribute("data-theme") === "bright";
+  html.setAttribute("data-theme", isBright ? "dark" : "bright");
+  document.getElementById("theme-icon").textContent = isBright ? "☀️" : "🌙";
+});
+
+// Stop speech when leaving the page
+window.addEventListener("beforeunload", cancelSpeech);
+
+/* =====================================================================
+   7. BOOT
+   ===================================================================== */
+refreshUnit();
+</script>
+</body>
+</html>
